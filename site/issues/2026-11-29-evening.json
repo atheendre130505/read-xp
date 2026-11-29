@@ -1,0 +1,241 @@
+{
+ "date": "2026-11-29-evening",
+ "day": "2026-11-29",
+ "edition": "evening",
+ "generated": "2026-11-30T03:44+05:30",
+ "model": "gemini-3.6-flash",
+ "partial": false,
+ "topics": [
+  {
+   "id": "psych",
+   "name": "Psychology & Mind · Science & Technology",
+   "stories": [
+    {
+     "id": "why-exposure-beats-persuasion-in-digital-media",
+     "title": "Why Exposure Beats Persuasion in Digital Media",
+     "dek": "Research shows that audience size drives digital mass persuasion far more than how convincing an individual message is.",
+     "kind": "research",
+     "why": "It challenges conventional assumptions about media messaging, showing that sheer reach outweighs message quality in digital impact.",
+     "rating": {
+      "size": 7,
+      "lasting": 7,
+      "growth": 7,
+      "learning": 8,
+      "relevance": 7,
+      "novelty": 7,
+      "solidity": 8
+     },
+     "score": 7.79,
+     "minutes": 2,
+     "words": 242,
+     "sections": [
+      {
+       "heading": "The exposure advantage",
+       "cue": "",
+       "body": "According to research published in *Nature Human Behaviour*, the overall impact of digital mass persuasion depends on two main factors: how persuasive content is per person, and how many people are exposed to it. The study found that across different pieces of media, there is far greater variability in exposure than in persuasiveness. Because audience reach varies so much more than individual persuasiveness, the researchers concluded that exposure plays a larger role in mass persuasion than how persuasive a message is on its own."
+      },
+      {
+       "heading": "How scale outweighs persuasion",
+       "cue": "Why does exposure matter more than message quality?",
+       "body": "To see why exposure dominates, consider how digital distribution operates. A very well-crafted message might only be slightly more effective at changing an individual's mind than an average message. However, digital platforms can deliver one post to a few dozen people and another to millions. Because the difference in audience size is so wide compared to the difference in message persuasiveness, digital mass persuasion becomes primarily a matter of exposure scale."
+      },
+      {
+       "heading": "Evaluating digital information",
+       "cue": "How can I apply this when reading online?",
+       "body": "Understanding this pattern can help you evaluate online information more critically. Here are a few practical habits to consider:\n\n- **Audit your feed:** Notice which arguments or viewpoints appear repeatedly, and remind yourself that frequent exposure reflects high distribution rather than stronger logic.\n- **Look past view counts:** When assessing an online debate, evaluate the evidence directly rather than assuming high reach implies credibility.\n- **Seek non-viral perspectives:** Search for well-reasoned analyses on topics of interest, including from sources that do not rely on high-volume viral distribution.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "persuasiveness",
+       "hint": "ability to convince"
+      },
+      {
+       "word": "variability",
+       "hint": "tendency to change"
+      },
+      {
+       "word": "critically",
+       "hint": "closely"
+      },
+      {
+       "word": "dominates",
+       "hint": "takes over"
+      },
+      {
+       "word": "primarily",
+       "hint": "mostly"
+      },
+      {
+       "word": "assessing",
+       "hint": "judging"
+      },
+      {
+       "word": "operates",
+       "hint": "functions"
+      },
+      {
+       "word": "evaluate",
+       "hint": "assess"
+      },
+      {
+       "word": "reflects",
+       "hint": "shows"
+      },
+      {
+       "word": "implies",
+       "hint": "suggests"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Mass persuasion",
+       "meaning": "The process of influencing the attitudes or behaviors of a large population through media."
+      },
+      {
+       "term": "Persuasiveness per person",
+       "meaning": "The degree to which a single piece of content changes the mind of an individual viewer."
+      },
+      {
+       "term": "Exposure variability",
+       "meaning": "The degree of variation in how many people see different pieces of content across a platform."
+      }
+     ],
+     "ask": [
+      "What factors cause digital media exposure to vary so widely across different posts?",
+      "Does exposure matter more than persuasiveness in non-digital media, such as print or broadcast television?",
+      "How do researchers measure individual persuasiveness across different pieces of media?"
+     ],
+     "sources": [
+      {
+       "title": "Exposure matters more than persuasiveness for digital mass persuasion",
+       "url": "https://www.nature.com/articles/s41562-026-02644-9",
+       "source": "Nature Human Behaviour",
+       "date": "2026-11-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ",
+   "name": "Economics & Finance · Business & Companies · Politics & World",
+   "stories": [
+    {
+     "id": "india-overhauls-deepwater-oil-block-bidding-rules-to-attract",
+     "title": "India Overhauls Deepwater Oil Block Bidding Rules to Attract Global Majors",
+     "dek": "India has scrapped revenue-sharing bids for producing basins and introduced exploration support to attract international deepwater drilling expertise.",
+     "kind": "news",
+     "why": "A strategic overhaul of energy exploration policies designed to court specialized global drilling expertise.",
+     "rating": {
+      "size": 7,
+      "lasting": 8,
+      "growth": 5,
+      "learning": 8,
+      "relevance": 8,
+      "novelty": 7,
+      "solidity": 9
+     },
+     "score": 7.43,
+     "minutes": 2,
+     "words": 554,
+     "sections": [
+      {
+       "heading": "The Strategic Overhaul",
+       "cue": "",
+       "body": "The Hindu BusinessLine and Mint report that India's Directorate General of Hydrocarbons has revised the auction framework for 18 unsold deepwater and ultra-deepwater oil and gas blocks. The acreage covers approximately 162,000 square kilometres across India's offshore regions and the Andaman and Nicobar Islands, comprising 13 blocks under Open Acreage Licensing Policy Bid Round X and five under Round XI. After repeated delays—marking eight deadline extensions for Round X and four for Round XI—the government extended the bidding deadline to December 17. The changes aim to attract international energy companies that possess the specialized capital, technology, and deepwater drilling expertise needed for complex offshore prospects."
+      },
+      {
+       "heading": "Work Over Revenue",
+       "cue": "How does the new bidding system work?",
+       "body": "According to reporting from The Hindu BusinessLine and Mint, the government has eliminated revenue-share bidding for deepwater and ultra-deepwater blocks in Category-I basins, which have established commercial hydrocarbon production. Instead of competing on the percentage of revenue offered to the government, bidders will be evaluated on their proposed exploration work programs under a revised 100-point scale.\n\nThe Directorate General of Hydrocarbons notice allocates 80 points to proposed seismic surveys—weighted 25 percent for two-dimensional surveys and 75 percent for three-dimensional surveys. The remaining 20 points are split equally between block originators and companies with deepwater drilling experience, defined as completing at least one deepwater well in the past 10 years. Under the new fiscal terms, the government receives no revenue share during the first five years of production unless annual revenues exceed $2.5 billion in windfall gains. From the sixth year onward, operators will pay whichever is higher: 5 percent of revenue or the applicable windfall-slab amount."
+      },
+      {
+       "heading": "Risk-Sharing and Tech Bars",
+       "cue": "Why were global energy majors reluctant to bid?",
+       "body": "Deepwater exploration involves substantial financial exposure. The Hindu BusinessLine reports that Petroleum Ministry estimates place the cost of drilling a single deepwater well between $125 million and $150 million. To offset these costs, both outlets note that the government is pairing the revised terms with its Samudra Manthan offshore initiative, a Cabinet-approved program with an outlay of 84,084 crore rupees. The scheme earmarks 43,200 crore rupees for accelerated exploration—including 60 deepwater wells—and covers up to 50 percent of eligible drilling costs, capped at 675 crore rupees per well.\n\nAlongside financial incentives, the government eased partnership rules while raising technical qualifications. Foreign energy majors with a net worth of at least $10 billion can partner with state-owned firms like ONGC or Oil India without demonstrating separate financial eligibility if the state firm meets the full net-worth requirement for the block. Parent-company guarantees are also no longer mandatory for solvent bidders. However, to ensure operational capability, designated operators must now show at least three years of offshore experience over the past decade, up from the previous one-year requirement."
+      },
+      {
+       "heading": "Courting Elite Partners",
+       "cue": "How can I use this strategy in my work?",
+       "body": "When attempting to recruit specialized partners for high-risk or uncertain projects, consider shifting contract evaluations from upfront financial terms to concrete work commitments. Demanding high upfront payments or aggressive profit splits before establishing feasibility can deter external experts who are already taking on operational risk.\n\nFor example, if you lead a corporate product team attempting to engage a specialized engineering consultancy for an unproven technical build, demanding steep upfront licensing fees or immediate revenue sharing can derail negotiations. Instead, structure your evaluation around clear work milestones—such as dedicated engineering phases or initial development commitments—while deferring profit-sharing until agreed performance or revenue thresholds are met. This structure reduces their financial downside while holding them to rigorous capability standards.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "ultra-deepwater",
+       "hint": "very deep ocean"
+      },
+      {
+       "word": "comprising",
+       "hint": "made up of"
+      },
+      {
+       "word": "windfall",
+       "hint": "unexpected profit"
+      },
+      {
+       "word": "earmarks",
+       "hint": "sets aside"
+      },
+      {
+       "word": "acreage",
+       "hint": "land area"
+      },
+      {
+       "word": "seismic",
+       "hint": "underground mapping"
+      },
+      {
+       "word": "solvent",
+       "hint": "financially stable"
+      },
+      {
+       "word": "outlay",
+       "hint": "spending budget"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Category-I Basin",
+       "meaning": "A geological basin in India with established commercial production of oil and gas."
+      },
+      {
+       "term": "Open Acreage Licensing Policy",
+       "meaning": "India's licensing framework allowing exploration companies to select and bid for offshore or onshore exploration blocks."
+      },
+      {
+       "term": "Windfall Gain",
+       "meaning": "Higher-than-expected revenue resulting from favorable market conditions or price spikes."
+      },
+      {
+       "term": "Seismic Survey",
+       "meaning": "A geophysical exploration method that uses sound waves to map subsurface geological structures."
+      }
+     ],
+     "ask": [
+      "Will international oil majors submit bids before the December 17 deadline?",
+      "How do the drilling support caps under the Samudra Manthan initiative compare with offshore incentives in other countries?",
+      "What penalties apply if a winning bidder fails to complete its committed seismic survey program?"
+     ],
+     "sources": [
+      {
+       "title": "India overhauls deepwater oil block auctions to woo global majors, scraps revenue-share bidding",
+       "url": "https://www.thehindubusinessline.com/markets/commodities/india-overhauls-deepwater-oil-block-auctions-to-woo-global-majors-scraps-revenue-share-bidding/article71756896.ece",
+       "source": "The Hindu BusinessLine · Economy",
+       "date": "2026-11-29"
+      },
+      {
+       "title": "India eases deepwater oil block bidding rules, extends deadline to attract global energy majors",
+       "url": "https://www.livemint.com/economy/india-eases-deepwater-oil-block-bidding-rules-extends-deadline-to-attract-global-energy-majors-11795948161685.html",
+       "source": "Mint · Economy",
+       "date": "2026-11-29"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
