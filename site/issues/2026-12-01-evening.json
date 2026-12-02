@@ -1,0 +1,883 @@
+{
+ "date": "2026-12-01-evening",
+ "day": "2026-12-01",
+ "edition": "evening",
+ "generated": "2026-12-02T18:44+05:30",
+ "model": "gemini-3.8-flash",
+ "partial": false,
+ "topics": [
+  {
+   "id": "psych",
+   "name": "Psychology & Mind · Science & Technology",
+   "stories": [
+    {
+     "id": "the-15-minute-brain-boot-up-after-a-nap",
+     "title": "The 15-Minute Brain Boot-Up After a Nap",
+     "dek": "New research shows the brain wakes up in waves, leaving complex reasoning sluggish long after you feel alert.",
+     "kind": "news",
+     "why": "Explains the physiological basis of post-nap grogginess and cognitive recovery intervals.",
+     "rating": {
+      "size": 6,
+      "lasting": 8,
+      "growth": 9,
+      "learning": 9,
+      "relevance": 9,
+      "novelty": 8,
+      "solidity": 9
+     },
+     "score": 8.79,
+     "minutes": 2,
+     "words": 292,
+     "sections": [
+      {
+       "heading": "The sequential reboot",
+       "cue": "",
+       "body": "Neuroscience News reports that waking from a nap is not like flipping a light switch, but more like a computer booting up in stages. Researchers at the Kochi University of Technology tracked participants in 20-second intervals after a 45-minute nap to understand sleep inertia—the heavy-headed disorientation we feel upon waking. They found that different brain regions recover on a strict 15-minute timeline, moving in a cascade from the front of the brain to the back."
+      },
+      {
+       "heading": "The 15-minute timeline",
+       "cue": "What is the order of the 'boot-up' sequence?",
+       "body": "According to the study, the frontal cortex—responsible for executive function—is the first to recover, returning to baseline within two to three minutes. Visual processing regions follow at five minutes, and working memory (the ability to hold and use information) rebounds by the six-minute mark. However, other areas remain sluggish. Temporal activity and pupil size take eight minutes to normalize, while parietal alpha waves—linked to sensory and spatial processing—require a full 15 minutes to recover."
+      },
+      {
+       "heading": "Hidden grogginess",
+       "cue": "Why is it dangerous to trust your own alertness?",
+       "body": "The researchers found a critical mismatch: subjective alertness is deceptive. Even when working memory scores returned to normal at six minutes, EEG data showed that the temporal and parietal lobes were still experiencing sleep inertia. This suggests that while a person might feel awake and pass a basic memory test, their capacity for complex reasoning or spatial awareness may remain physically impaired for several more minutes."
+      },
+      {
+       "heading": "The 15-minute buffer",
+       "cue": "How can I use this to stay safe?",
+       "body": "If you are an emergency responder, healthcare worker, or anyone using strategic naps to stay sharp, you should treat the first 15 minutes after waking as a high-risk window. Consider a staged return to duty: use the first five minutes for physical movement, the next five for simple communication, and wait for the full 15-minute mark before driving or making high-stakes decisions. This buffer ensures that the back of the brain has caught up with the front.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "subjective",
+       "hint": "personal feeling"
+      },
+      {
+       "word": "normalize",
+       "hint": "become normal"
+      },
+      {
+       "word": "deceptive",
+       "hint": "misleading"
+      },
+      {
+       "word": "baseline",
+       "hint": "normal state"
+      },
+      {
+       "word": "sluggish",
+       "hint": "very slow"
+      },
+      {
+       "word": "impaired",
+       "hint": "damaged or slow"
+      },
+      {
+       "word": "cascade",
+       "hint": "gradual wave"
+      },
+      {
+       "word": "buffer",
+       "hint": "safety period"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Sleep inertia",
+       "meaning": "The temporary state of reduced alertness and impaired cognitive performance immediately after waking."
+      },
+      {
+       "term": "EEG",
+       "meaning": "Electroencephalography, a method of recording electrical activity in the brain via electrodes on the scalp."
+      },
+      {
+       "term": "Working memory",
+       "meaning": "The system responsible for temporarily holding and processing information needed for complex tasks."
+      },
+      {
+       "term": "Parietal alpha rhythms",
+       "meaning": "Brain waves associated with sensory integration and spatial awareness; these were the last to recover in the study."
+      }
+     ],
+     "ask": [
+      "Does the length of the nap (e.g., 20 minutes vs. 45 minutes) change the 15-minute recovery timeline?",
+      "Does the depth of sleep reached during the nap significantly alter how long the parietal regions stay sluggish?",
+      "Are there specific stimuli, like bright light or cold water, that can accelerate this neural boot-up?"
+     ],
+     "sources": [
+      {
+       "title": "Waking From a Nap: How Your Brain Boots Up Over 15 Minutes",
+       "url": "https://neurosciencenews.com/sleep-inertia-neuroscience-32452/",
+       "source": "Neuroscience News",
+       "date": "2026-12-01"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ",
+   "name": "Economics & Finance · Business & Companies",
+   "stories": [
+    {
+     "id": "the-investment-principles-of-warren-buffett",
+     "title": "The Investment Principles of Warren Buffett",
+     "dek": "Following the death of the Berkshire Hathaway leader at age 96, we look at the strategies that built a $1.2 trillion conglomerate.",
+     "kind": "news",
+     "why": "The passing of the world's most influential value investor marks the definitive close of an era in modern market history.",
+     "rating": {
+      "size": 9,
+      "lasting": 9,
+      "growth": 8,
+      "learning": 8,
+      "relevance": 7,
+      "novelty": 9,
+      "solidity": 10
+     },
+     "score": 8.57,
+     "minutes": 2,
+     "words": 300,
+     "sections": [
+      {
+       "heading": "The bedrock of value",
+       "cue": "",
+       "body": "CNBC and the Financial Times report that Warren Buffett, the chairman emeritus of Berkshire Hathaway, died Tuesday at age 96. Over six decades, he built a conglomerate worth $1.2 trillion. His approach was rooted in value investing, a philosophy he learned from Benjamin Graham. As Buffett told shareholders in 2013, Graham taught him to view stocks as \"pieces of businesses\" rather than ticker symbols. This meant the market was there to \"serve\" him by offering prices, not to \"instruct\" him on a business's actual value."
+      },
+      {
+       "heading": "Quality over price",
+       "cue": "How did his strategy change over time?",
+       "body": "Buffett’s strategy shifted from buying \"cigar butts\"—struggling companies priced so low they had one \"free puff\" of profit left—to prioritizing quality. CNBC notes that his late partner, Charlie Munger, convinced him to buy \"wonderful businesses at fair prices.\" The 1972 purchase of See’s Candies served as the turning point. This move away from bargain-hunting for mediocre companies allowed Berkshire to acquire high-performing firms in industries ranging from railroads to insurance."
+      },
+      {
+       "heading": "The engine of compounding",
+       "cue": "Why was he so successful?",
+       "body": "The primary engine of Berkshire’s growth was compounding. CNBC reports that Buffett generated a nearly 20% compounded annual return over 60 years, roughly double the S&P 500. He achieved this through a disciplined \"buy-and-hold\" strategy, ignoring short-term market swings to let business value accumulate. Because Berkshire is a holding company—a firm that owns other companies—he could reinvest cash from one business into another without the pressure of short-term targets."
+      },
+      {
+       "heading": "The quality filter",
+       "cue": "How can I use this?",
+       "body": "You can apply Buffett’s \"quality filter\" by prioritizing durable advantages over temporary gains. When making a career move or business decision, look for a \"moat\"—a unique strength that is hard for others to replicate. For example, instead of competing only on price (the \"cigar butt\" approach), you might invest in specialized training or customer relationships that build long-term loyalty. This creates a value that grows over time rather than one that requires constant effort to replace.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "conglomerate",
+       "hint": "giant multi-business firm"
+      },
+      {
+       "word": "compounding",
+       "hint": "earning on past gains"
+      },
+      {
+       "word": "replicate",
+       "hint": "copy or imitate"
+      },
+      {
+       "word": "emeritus",
+       "hint": "retired with honor"
+      },
+      {
+       "word": "mediocre",
+       "hint": "average or poor"
+      },
+      {
+       "word": "durable",
+       "hint": "long-lasting"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Value investing",
+       "meaning": "An investment strategy that involves picking stocks that appear to be trading for less than their intrinsic or book value."
+      },
+      {
+       "term": "Holding company",
+       "meaning": "A company created to buy and possess the shares of other companies, which it then controls."
+      },
+      {
+       "term": "Compounding",
+       "meaning": "The process where the value of an investment increases because the earnings on an investment, both capital gains and interest, earn interest as time passes."
+      },
+      {
+       "term": "Cigar butt investing",
+       "meaning": "A strategy of buying shares in poor-quality companies at extremely low prices to capture a final bit of value."
+      },
+      {
+       "term": "Market capitalization",
+       "meaning": "The total value of all a company's shares of stock."
+      }
+     ],
+     "ask": [
+      "How will Greg Abel's leadership of Berkshire Hathaway differ from Buffett's?",
+      "What are the specific terms of Buffett's plan to distribute his wealth by 2034?",
+      "How did the 1972 purchase of See's Candies change Berkshire's acquisition strategy?"
+     ],
+     "sources": [
+      {
+       "title": "Warren Buffett, the billionaire sage of investing, dies at age 96",
+       "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+       "source": "CNBC · Finance",
+       "date": "2026-12-02"
+      },
+      {
+       "title": "Warren Buffett, America’s legendary investor, dies at 96",
+       "url": "https://www.ft.com/content/5463b4f8-8a7b-4c5f-88b4-59954944b0a9?syn-25a6b1a6=1",
+       "source": "Financial Times",
+       "date": "2026-12-02"
+      },
+      {
+       "title": "How the ‘Oracle of Omaha’ became the world’s greatest investor",
+       "url": "https://www.ft.com/content/e38103f2-0d1f-4bf6-adc3-6580da897e12?syn-25a6b1a6=1",
+       "source": "Financial Times",
+       "date": "2026-12-02"
+      },
+      {
+       "title": "‘I will miss him terribly’: Bill Gates and Jamie Dimon lead tributes",
+       "url": "https://www.ft.com/content/0dd0b440-8d52-49b8-842c-cf9014ac2e93?syn-25a6b1a6=1",
+       "source": "Financial Times",
+       "date": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biz",
+   "name": "Business & Companies · Science & Technology",
+   "stories": [
+    {
+     "id": "jio-and-accenture-launch-480-million-venture-for-global-ente",
+     "title": "Jio and Accenture Launch $480 Million Venture for Global Enterprise AI",
+     "dek": "This joint venture combines Reliance's massive testing grounds with Accenture's global consulting reach to automate complex business operations.",
+     "kind": "news",
+     "why": "It combines Reliance's massive testing infrastructure with Accenture's global reach to target the Western enterprise AI market.",
+     "rating": {
+      "size": 7,
+      "lasting": 7,
+      "growth": 6,
+      "learning": 8,
+      "relevance": 9,
+      "novelty": 8,
+      "solidity": 9
+     },
+     "score": 7.71,
+     "minutes": 2,
+     "words": 324,
+     "sections": [
+      {
+       "heading": "The $480 Million Partnership",
+       "cue": "",
+       "body": "Reliance Industries’ Jio Platforms and the consulting firm Accenture are forming a $480 million joint venture to build autonomous AI products for large corporations, according to reporting from Mint and TechCrunch. Both companies are investing $240 million each into the equally owned business. Mint reports the venture is expected to begin operations by mid-to-late 2027, initially targeting the US and European markets in the telecommunications, retail, and energy sectors."
+      },
+      {
+       "heading": "The Living Lab Strategy",
+       "cue": "How will they build and test these products?",
+       "body": "The partnership uses Reliance’s diverse business empire as a primary testing ground. Mint reports that the software will first be deployed within Reliance’s own retail chains and mobile networks to prove it can handle large-scale operations. Once these products are refined, Accenture will offer them to its network of 9,000 global clients. TechCrunch notes that these tools are designed to work with a customer's existing technology systems rather than requiring them to replace their current infrastructure. Engineers will work directly with clients to configure the software into existing workflows."
+      },
+      {
+       "heading": "From Domestic Service to Global Exporter",
+       "cue": "Why is this a significant shift for Jio?",
+       "body": "This move marks Jio’s ambition to become a global technology exporter. While Jio has previously worked with Meta and Google on projects for the Indian market, TechCrunch reports this deal focuses specifically on Western enterprise markets. Accenture CEO Julie Sweet told Mint that the products will allow businesses to introduce autonomy gradually, keeping humans in the loop for major decisions while AI handles routine tasks like network management or supply chain logistics. Senthil Ramani, a former Accenture executive, will lead the new company."
+      },
+      {
+       "heading": "The Internal Beta Model",
+       "cue": "How can I use this strategy?",
+       "body": "You can use this \"internal beta\" model when developing a new tool or service. By treating your own organization as the first, most demanding client, you can identify flaws and prove the product works at scale before selling it. For example, if a business develops a custom automated inventory tracker to solve its own warehouse bottlenecks, it creates a \"proven\" case study that reduces risk for future external buyers. This approach ensures you are selling a solution that has already survived real-world conditions.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "infrastructure",
+       "hint": "underlying systems"
+      },
+      {
+       "word": "bottlenecks",
+       "hint": "major delays"
+      },
+      {
+       "word": "autonomous",
+       "hint": "self-operating"
+      },
+      {
+       "word": "configure",
+       "hint": "set up"
+      },
+      {
+       "word": "logistics",
+       "hint": "coordination"
+      },
+      {
+       "word": "deployed",
+       "hint": "put to use"
+      },
+      {
+       "word": "exporter",
+       "hint": "global seller"
+      },
+      {
+       "word": "autonomy",
+       "hint": "independence"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Enterprise AI",
+       "meaning": "Artificial intelligence applications specifically designed to handle the complex, large-scale needs of a major corporation."
+      },
+      {
+       "term": "Autonomous operations",
+       "meaning": "Business processes that can run and make routine decisions independently with minimal human intervention."
+      },
+      {
+       "term": "Joint Venture",
+       "meaning": "A business arrangement in which two or more parties agree to pool their resources for the purpose of accomplishing a specific task."
+      }
+     ],
+     "ask": [
+      "What specific AI models will power these autonomous products?",
+      "How will the venture handle data privacy concerns when moving software from Indian testing grounds to US markets?",
+      "Will this venture compete directly with existing AI services offered by Google or Meta?"
+     ],
+     "sources": [
+      {
+       "title": "Mukesh Ambani's Jio, Accenture launch $480 million AI venture targeting US, Europe in telecom, retail & energy",
+       "url": "https://www.livemint.com/companies/news/mukesh-ambanis-jio-accenture-launch-480-million-ai-venture-targeting-us-europe-in-telecom-retail-and-energy-11796210867321.html",
+       "source": "Mint · Companies",
+       "date": "2026-12-02"
+      },
+      {
+       "title": "Accenture, Jio Platforms to invest $480 million in enterprise AI venture",
+       "url": "https://www.business-standard.com/companies/news/accenture-jio-platforms-to-invest-480-million-in-enterprise-ai-venture-126120200829_1.html",
+       "source": "Business Standard · Companies",
+       "date": "2026-12-02"
+      },
+      {
+       "title": "Ambani’s Jio takes aim at the U.S. enterprise AI market in $480M venture with Accenture",
+       "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+       "source": "TechCrunch",
+       "date": "2026-12-02"
+      },
+      {
+       "title": "India's Jio to form $480 million enterprise AI venture with Accenture - Reuters",
+       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbmY4ZkZiMm5RTEFMbVprekFuWUxvcEFaTklGU1VRWU5WQUlwY3h1RlZCN1Rqa1R3TENmYmhSbUJvR2JWeWZ2YjdtOEZON1BzMWw3RE1VeHpETHpNR2Q2dHczaHJwMjFmcWtTMlB0M1JsUmhENloyRDV1MFRiQjVRNUdDV2hYQ1ZqWUVTOXc3X1VfS3AtbVcyODJqMC1jMzJxejVFV0p0akhIMTBTX0ExMUNzQ1BOUmlEQVE?oc=5",
+       "source": "Reuters · Companies",
+       "date": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biz",
+   "name": "Business & Companies · Politics & World · Science & Technology",
+   "stories": [
+    {
+     "id": "nvidia-ceo-testifies-on-china-chip-diversion-and-security-la",
+     "title": "Nvidia CEO Testifies on China Chip Diversion and Security Lapses",
+     "dek": "In an 11-hour congressional hearing, Jensen Huang faced questions about suspected espionage and how Nvidia chips reach the Chinese military.",
+     "kind": "news",
+     "why": "It details regulatory and national security pressures on Nvidia's chip distribution amid tighter U.S. export controls.",
+     "rating": {
+      "size": 8,
+      "lasting": 8,
+      "growth": 6,
+      "learning": 7,
+      "relevance": 9,
+      "novelty": 5,
+      "solidity": 9
+     },
+     "score": 7.43,
+     "minutes": 3,
+     "words": 750,
+     "sections": [
+      {
+       "heading": "The Marathon Hearing",
+       "cue": "",
+       "body": "On December 1, 2026, Nvidia CEO Jensen Huang underwent more than 11 hours of closed-door questioning by U.S. lawmakers. Mint reports the session was led by the top Republican and Democrat members of the House Foreign Affairs Committee and the Select Committee on China. This scrutiny followed a month of corporate instability: The Economic Times reports Huang resigned in mid-November after admitting to a relationship with Alice Huang, a Chinese businesswoman suspected by U.S. officials of being a spy. He was reinstated as CEO last week following an intervention by President Donald Trump. Lawmakers are investigating whether this relationship compromised national security or helped Nvidia’s advanced artificial intelligence chips bypass export controls—government rules that restrict selling sensitive tech to certain countries—to reach the Chinese military. Rep. John Moolenaar, chair of the House Select Committee on China, told reporters that Huang’s national security credibility has taken a \"serious hit.\""
+      },
+      {
+       "heading": "Security Lapses and Memory Gaps",
+       "cue": "What did the CEO admit regarding security?",
+       "body": "During the testimony, several revelations emerged about Huang’s security habits. Fortune reports that Huang admitted to leaving his smartphone and laptop unattended in the presence of Alice Huang while in China. These devices contained sensitive business information, yet Huang did not check if they had been tampered with. According to a statement from the Foreign Affairs Committee, Huang also struggled to recall details about his security clearance—a status allowing access to classified government data. Despite having 27 days to prepare, he could not remember if he currently held a clearance, what level it was, or if he had disclosed his extramarital relationships to the government as required. Mint reports that Huang claimed he was unaware of FBI warnings regarding Chinese espionage and said he did not know the Chinese military used Nvidia chips."
+      },
+      {
+       "heading": "The Smuggling Mechanism",
+       "cue": "How are chips reaching China despite bans?",
+       "body": "The hearing focused on how Nvidia's chips are ending up in China despite U.S. bans. Mint explains that enforcement is difficult because Nvidia loses physical control of its products after sale; they are often resold by third parties in an \"open market.\" Under oath, Huang admitted that some chips had been diverted to China, according to AFP. A primary focus is Megaspeed International, a Singapore-based company where Alice Huang was an executive. Lawmakers questioned Huang about the volume of chips sold to Megaspeed and the due diligence—the process of vetting a business partner—Nvidia performed. However, Mint reports that Huang told committees he did not know or could not recall basic details, such as the revenue generated from Megaspeed or why Nvidia eventually stopped selling to them. He deferred these questions to Nvidia’s General Counsel, Tim Teter."
+      },
+      {
+       "heading": "National Security Stakes",
+       "cue": "Why is the government so concerned?",
+       "body": "The concern is rooted in the \"dual-use\" nature of AI chips: they power consumer tech but are also essential for advanced military systems. This is similar to how GPS technology, originally developed for the military, became a cornerstone of civilian navigation. The Economic Times notes that the House Foreign Affairs Committee previously found the Commerce Department had approved sales of over 850,000 chips from Nvidia and AMD to Chinese entities, some with military links. Rep. Brian Mast accused Huang of \"willful blindness\" regarding these risks. Fortune reports that political pressure has intensified, noting that Vice President J.D. Vance and President Trump both called Nvidia’s board to urge Huang’s reinstatement. Meanwhile, lawmakers are considering tighter restrictions in a year-end defense package."
+      },
+      {
+       "heading": "The Ongoing Investigation",
+       "cue": "What happens next?",
+       "body": "The 11-hour session was the first of several scheduled engagements. The Economic Times reports that Nvidia’s General Counsel, Tim Teter, was due to meet with House panels on Wednesday to provide the specific business details Huang could not recall. Huang is also scheduled to appear before the Senate Banking Committee on Thursday. Furthermore, Fortune reports that Commerce Secretary Howard Lutnick will testify on December 10. Lawmakers had previously threatened to subpoena Lutnick to explain why his department approved certain export licenses. These hearings will likely determine if the U.S. government imposes stricter oversight on how tech companies track their products after they leave the warehouse."
+      },
+      {
+       "heading": "Apply",
+       "cue": "What should I take from this?",
+       "body": "The Nvidia case highlights the importance of Operational Security (OPSEC) and rigorous documentation. You can apply these lessons to your professional life by practicing better information hygiene. First, adopt a \"Zero-Trust\" approach to hardware: if you handle proprietary data, never leave your devices unattended in public or high-risk environments. If a device is out of your sight, treat it as compromised until it is professionally inspected. Second, maintain a \"due diligence folder\" for all major partnerships. Huang’s inability to recall vetting details damaged his credibility; having a clear, written audit trail of why you approved a vendor or partner protects you if those decisions are questioned years later.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "compromised",
+       "hint": "put at risk"
+      },
+      {
+       "word": "proprietary",
+       "hint": "private company"
+      },
+      {
+       "word": "reinstated",
+       "hint": "given job back"
+      },
+      {
+       "word": "espionage",
+       "hint": "spying"
+      },
+      {
+       "word": "scrutiny",
+       "hint": "close examination"
+      },
+      {
+       "word": "diverted",
+       "hint": "sent elsewhere"
+      },
+      {
+       "word": "dual-use",
+       "hint": "civilian and military"
+      },
+      {
+       "word": "subpoena",
+       "hint": "official legal order"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Export Controls",
+       "meaning": "Government regulations that restrict the sale of specific technologies to foreign countries to protect national security."
+      },
+      {
+       "term": "Security Clearance",
+       "meaning": "A status granted to individuals allowing them access to classified government information after a background check."
+      },
+      {
+       "term": "Due Diligence",
+       "meaning": "The process of investigating a person or business to identify potential risks before entering into a contract."
+      },
+      {
+       "term": "Open Market",
+       "meaning": "A secondary market where goods are resold freely, making it difficult for the original manufacturer to track the final user."
+      },
+      {
+       "term": "Dual-Use Technology",
+       "meaning": "Products or technologies that can be used for both civilian and military purposes."
+      }
+     ],
+     "ask": [
+      "What specific evidence led U.S. officials to suspect Alice Huang of being a spy?",
+      "How does the U.S. government plan to track chips once they enter the 'open market'?",
+      "What are the specific penalties Nvidia could face if found in violation of export controls?"
+     ],
+     "sources": [
+      {
+       "title": "'I don't recall': What Nvidia CEO Jensen Huang couldn't answer in over 11 hours of questioning",
+       "url": "https://www.livemint.com/companies/news/i-dont-recall-what-nvidia-ceo-jensen-huang-couldnt-answer-in-over-11-hours-of-questioning-11796208057887.html",
+       "source": "Mint · Companies",
+       "date": "2026-12-02"
+      },
+      {
+       "title": "Nvidia's Jensen Huang to appear for questioning on Capitol Hill as probes begin",
+       "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/nvidias-jensen-huang-to-appear-for-questioning-on-capitol-hill-as-probes-begin/articleshow/136316216.cms",
+       "source": "The Economic Times · Tech",
+       "date": "2026-12-01"
+      },
+      {
+       "title": "'Huang's national security credibility has taken a hit': US lawmakers criticise Nvidia CEO after marathon questioning",
+       "url": "https://www.livemint.com/companies/news/huangs-national-security-credibility-has-taken-a-hit-us-lawmakers-criticise-nvidia-ceo-after-marathon-questioning-11796180164020.html",
+       "source": "Mint · Companies",
+       "date": "2026-12-02"
+      },
+      {
+       "title": "“Willful blindness”: Huang admits he knew chips were being smuggled to China and that he left his phone unattended with suspected spy",
+       "url": "https://fortune.com/2026/12/02/jensen-huang-chips-smuggled-china-left-phone-unattended-suspected-spy/",
+       "source": "Fortune",
+       "date": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psych",
+   "name": "Psychology & Mind · Science & Technology",
+   "stories": [
+    {
+     "id": "how-the-brain-blends-past-and-present-to-skew-perception",
+     "title": "How the Brain Blends Past and Present to Skew Perception",
+     "dek": "New research shows how the frontal cortex uses recent memories to recalibrate our physical sensations.",
+     "kind": "news",
+     "why": "Uncovers the neural mechanisms behind sensory adaptation and how prior physical context skews perception.",
+     "rating": {
+      "size": 4,
+      "lasting": 8,
+      "growth": 5,
+      "learning": 8,
+      "relevance": 6,
+      "novelty": 8,
+      "solidity": 9
+     },
+     "score": 7.36,
+     "minutes": 2,
+     "words": 311,
+     "sections": [
+      {
+       "heading": "The Repulsive Aftereffect",
+       "cue": "",
+       "body": "PsyPost reports that our perception of the present is quietly shaped by what happened just seconds earlier. This often results in a **repulsive aftereffect**: a strong sensation makes the next one feel weaker, while a weak sensation makes the next feel stronger. A study published in Science Advances by researchers at the International School for Advanced Studies in Trieste, Italy, used rats to pinpoint where the brain merges these past experiences with new sensations."
+      },
+      {
+       "heading": "The Integration Hub",
+       "cue": "Where does this blending actually happen?",
+       "body": "The researchers, including lead author Iacopo Hachen and senior author Mathew E. Diamond, tracked two brain regions. According to PsyPost, the **whisker sensory cortex** acts as a faithful recorder of raw physical data. However, the **frontal whisker area** functions as an integration hub. It blends the current sensation with a **prior**—a mental representation of recent history. This means the frontal area doesn't just record the world; it interprets it through the lens of the immediate past."
+      },
+      {
+       "heading": "The Reward Trigger",
+       "cue": "How does it store that memory?",
+       "body": "The study found that the brain reformats a sensation into a lasting memory trace right around the moment a reward is received. In the experiment, when a rat received juice for a correct choice, its frontal cortex locked in that sensation's intensity to use as a baseline for the next trial. PsyPost reports that by the time the next touch occurs seconds later, the frontal cortex has already shifted its internal scale, biasing the animal's upcoming decision."
+      },
+      {
+       "heading": "Recalibrating Judgments",
+       "cue": "How can I use this?",
+       "body": "You can use this finding to recognize when your brain is subconsciously skewing a comparison. Because the \"repulsive aftereffect\" happens over the span of seconds, your first impression of something—like the weight of a package or the brightness of a screen—will immediately alter your view of the next. To counter this bias when making important back-to-back evaluations, try to **insert a short, neutral break** between them. This allows the recent sensory \"prior\" to fade, helping you judge the new information on its own merits.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "whisker sensory cortex",
+       "hint": "raw touch brain zone"
+      },
+      {
+       "word": "frontal whisker area",
+       "hint": "front processing center"
+      },
+      {
+       "word": "integration hub",
+       "hint": "blending center"
+      },
+      {
+       "word": "reformats",
+       "hint": "converts"
+      },
+      {
+       "word": "pinpoint",
+       "hint": "locate precisely"
+      },
+      {
+       "word": "baseline",
+       "hint": "starting standard"
+      },
+      {
+       "word": "biasing",
+       "hint": "skewing"
+      },
+      {
+       "word": "skewing",
+       "hint": "distorting"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Repulsive aftereffect",
+       "meaning": "A sensory bias where a previous stimulus pushes the perception of the current stimulus in the opposite direction."
+      },
+      {
+       "term": "Prior",
+       "meaning": "An internal baseline or expectation formed by past experiences that shapes how new information is interpreted."
+      },
+      {
+       "term": "Frontal whisker area",
+       "meaning": "A region in the front of the brain that integrates sensory signals with memory to guide decision-making."
+      },
+      {
+       "term": "Population codes",
+       "meaning": "The combined firing patterns of large groups of neurons working together to represent information."
+      }
+     ],
+     "ask": [
+      "Does this same 'repulsive' effect apply to emotional experiences or just physical sensations?",
+      "How long does a sensory 'prior' typically last before the brain resets?",
+      "Would a lack of reward prevent the brain from forming these sensory biases?"
+     ],
+     "sources": [
+      {
+       "title": "Two identical sensations can feel different seconds apart, and neuroscientists found a clue to why",
+       "url": "https://www.psypost.org/two-identical-sensations-can-feel-different-seconds-apart-and-neuroscientists-found-a-clue-to-why/",
+       "source": "PsyPost",
+       "date": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ",
+   "name": "Economics & Finance · Science & Technology",
+   "stories": [
+    {
+     "id": "india-shifts-fertiliser-and-sugar-strategies",
+     "title": "India Shifts Fertiliser and Sugar Strategies",
+     "dek": "How green ammonia trials and a surge in sugar production are reshaping India's import needs and farm economics.",
+     "kind": "news",
+     "why": "Crucial structural shifts in domestic production and green inputs directly impact major commodity import bills and rural economic health.",
+     "rating": {
+      "size": 7,
+      "lasting": 8,
+      "growth": 4,
+      "learning": 7,
+      "relevance": 8,
+      "novelty": 7,
+      "solidity": 8
+     },
+     "score": 7.0,
+     "minutes": 2,
+     "words": 391,
+     "sections": [
+      {
+       "heading": "Policy moves",
+       "cue": "",
+       "body": "**The government is testing green ammonia on farms and sugar mills are booming.**\n\nThe Economic Times reports that the Ministry of New and Renewable Energy is running experiments to inject green ammonia directly into soil on 10,000 acres across six states, involving crops in Uttar Pradesh, Odisha, Madhya Pradesh and Haryana. At the same time, the same outlet notes that India’s sugar output jumped 41% in the first two months of the 2026/27 season, with Maharashtra’s production more than doubling to 3.44 million tons.\n\nBoth initiatives aim to cut reliance on imports: green ammonia could replace imported urea, while higher domestic sugar reduces the need for duty‑free raw‑sugar imports."
+      },
+      {
+       "heading": "Ammonia mechanism",
+       "cue": "How does that work?",
+       "body": "**Green ammonia can substitute nitrogen fertilizer and lower urea imports.**\n\nUrea, a nitrogen source, currently fuels India’s 400 LMT (lakh metric tonnes) annual demand. The Ministry of Agriculture & Farmers Welfare is collaborating with the Department of Agricultural Research and Education to test soil injection of ammonia produced from renewable electricity, avoiding the LNG imports normally needed for conventional ammonia. If trials succeed, the domestic urea production—already up to 293 LMT in 2025‑26—could meet a larger share of demand, shrinking the import bill.\n\nThe cause‑effect chain is: renewable‑powered ammonia → direct soil injection → less urea needed → reduced LNG or urea imports."
+      },
+      {
+       "heading": "Sugar surge",
+       "cue": "What about sugar?",
+       "body": "**Higher sugar yields cut raw‑sugar imports.**\n\nData from the National Federation of Cooperative Sugar Factories shows a 41% rise in output over two months, driven mainly by Maharashtra’s surge. With 446 mills operating (up from 442), domestic supply is expected to exceed consumption, allowing the government to keep duty‑free imports of 1 million tons of raw sugar as a safety net only if production falls short. The immediate effect is a lower import requirement and a tighter balance between domestic production and consumption."
+      },
+      {
+       "heading": "Apply",
+       "cue": "How can I use this?",
+       "body": "**One way to use this insight is to watch input‑cost trends for agribusiness decisions.**\n\nIf green ammonia proves cost‑effective, farms that adopt it could see fertilizer expenses drop, improving profit margins. Likewise, sugar processors may benefit from lower raw‑material prices as domestic output rises. For a small‑scale farmer or agri‑startup, tracking pilot results and sugar‑price movements can guide whether to invest in renewable‑energy‑based fertilisers or to expand processing capacity.\n\nIn broader financial planning, the reduced import exposure suggests a potential easing of India’s trade deficit, which could influence currency stability and loan rates for agricultural borrowers.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "conventional",
+       "hint": "traditional"
+      },
+      {
+       "word": "agribusiness",
+       "hint": "farm industry"
+      },
+      {
+       "word": "substitute",
+       "hint": "replace"
+      },
+      {
+       "word": "safety net",
+       "hint": "backup plan"
+      },
+      {
+       "word": "exposure",
+       "hint": "vulnerability"
+      },
+      {
+       "word": "exceed",
+       "hint": "go beyond"
+      },
+      {
+       "word": "surge",
+       "hint": "sharp rise"
+      },
+      {
+       "word": "pilot",
+       "hint": "initial test"
+      }
+     ],
+     "terms": [
+      {
+       "term": "green ammonia",
+       "meaning": "Ammonia produced using renewable electricity, avoiding fossil‑fuel inputs"
+      },
+      {
+       "term": "urea",
+       "meaning": "A nitrogen fertilizer commonly imported or produced from ammonia"
+      },
+      {
+       "term": "LMT",
+       "meaning": "Lakh metric tonnes, equal to 100,000 tonnes"
+      },
+      {
+       "term": "duty‑free imports",
+       "meaning": "Goods brought in without customs taxes, often to cover shortfalls"
+      }
+     ],
+     "ask": [
+      "Will green ammonia be affordable for small farmers?",
+      "How sustainable is the rapid increase in sugar production?",
+      "What impact could these policies have on India's overall trade balance?"
+     ],
+     "sources": [
+      {
+       "title": "Government explores direct soil application of green ammonia to cut urea imports",
+       "url": "https://economictimes.indiatimes.com/news/economy/agriculture/government-explores-direct-soil-application-of-green-ammonia-to-cut-urea-imports/articleshow/136326452.cms",
+       "source": "The Economic Times · Economy",
+       "date": "2026-12-01"
+      },
+      {
+       "title": "India's sugar output rises 41% in first two months of 2026/27 season",
+       "url": "https://economictimes.indiatimes.com/news/economy/agriculture/indias-sugar-output-rises-41-in-first-two-months-of-2026/27-season/articleshow/136322536.cms",
+       "source": "The Economic Times · Economy",
+       "date": "2026-12-01"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scitech",
+   "name": "Science & Technology",
+   "stories": [
+    {
+     "id": "slow-quakes-and-super-el-ni-o-redefine-risk",
+     "title": "Slow Quakes and Super El Niño Redefine Risk",
+     "dek": "New research shows how silent tectonic slips and extreme climate spikes reshape earthquake and environmental hazard forecasts.",
+     "kind": "analysis",
+     "why": "New geophysical findings connect slow tectonic movements and extreme climate events to tangible environmental hazards.",
+     "rating": {
+      "size": 8,
+      "lasting": 9,
+      "growth": 4,
+      "learning": 7,
+      "relevance": 6,
+      "novelty": 7,
+      "solidity": 8
+     },
+     "score": 7.0,
+     "minutes": 2,
+     "words": 239,
+     "sections": [
+      {
+       "heading": "Slow‑quake insight",
+       "cue": "",
+       "body": "**Slow earthquakes**—months‑long, low‑frequency slip events—are being tracked, according to *Knowable Magazine* (2024‑12‑01). By continuously measuring tiny ground movements, researchers can now locate where a future major quake is likely to nucleate and estimate its approximate magnitude. The advance addresses the long‑standing lack of high‑resolution, real‑time data that limited earthquake forecasts."
+      },
+      {
+       "heading": "Detection method",
+       "cue": "How are they measured?",
+       "body": "Scientists deploy dense networks of GPS stations and strainmeters that record millimetre‑scale crustal shifts. When these instruments detect a sustained slip, algorithms flag a **slow earthquake** and map its slip zone. The chain is:\n1. Tectonic stress accumulates;\n2. Fault creeps slowly;\n3. Instruments record the movement;\n4. Models infer likely rupture location and size. *Knowable Magazine* reports that this approach is now “enabling” precise forecasts of future major events."
+      },
+      {
+       "heading": "Climate shock",
+       "cue": "What about climate?",
+       "body": "A *Nature* news article (2024‑12‑02) links a **super El Niño**—an exceptionally warm Pacific event—to massive animal die‑offs. Unseasonably warm waters disrupted the marine **food web**, leaving seabirds and sea lions starving. Researchers attribute the cascade to rapid temperature spikes that exceed many species’ adaptive capacity, highlighting an immediate ecological hazard tied to extreme climate dynamics."
+      },
+      {
+       "heading": "Apply",
+       "cue": "How can I use this?",
+       "body": "To translate these insights into practice, incorporate **early‑warning signals** into risk‑management plans. A coastal municipality could:\n* Monitor regional GPS data for slow‑quake signatures;\n* Track ocean‑temperature anomalies that signal a super El Niño;\n* If both indicators rise, prioritize emergency drills, reinforce critical infrastructure, and adjust insurance reserves.\nTreating slow, hard‑to‑see signals as precursors and aligning seismic and climate monitoring can improve resilience.\n",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "strainmeters",
+       "hint": "ground stretch sensors"
+      },
+      {
+       "word": "algorithms",
+       "hint": "computer rules"
+      },
+      {
+       "word": "precursors",
+       "hint": "early warning signs"
+      },
+      {
+       "word": "magnitude",
+       "hint": "size or strength"
+      },
+      {
+       "word": "anomalies",
+       "hint": "unusual changes"
+      },
+      {
+       "word": "nucleate",
+       "hint": "start to form"
+      },
+      {
+       "word": "crustal",
+       "hint": "Earth's outer layer"
+      },
+      {
+       "word": "rupture",
+       "hint": "break or fracture"
+      },
+      {
+       "word": "cascade",
+       "hint": "domino effect"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Slow earthquake",
+       "meaning": "A long‑duration, low‑frequency slip on a fault that releases stress without a sharp shaking event."
+      },
+      {
+       "term": "Super El Niño",
+       "meaning": "An exceptionally strong El Niño episode that raises Pacific Ocean temperatures far above normal."
+      },
+      {
+       "term": "Tectonic strain",
+       "meaning": "The deformation of Earth’s crust caused by accumulating stress along fault lines."
+      },
+      {
+       "term": "Food web",
+       "meaning": "The network of feeding relationships among organisms in an ecosystem."
+      }
+     ],
+     "ask": [
+      "Can slow‑quake monitoring predict the exact timing of a big quake?",
+      "How reliable are super El Niño forecasts for planning?",
+      "What other hidden geophysical signals might signal risk?"
+     ],
+     "sources": [
+      {
+       "title": "Slow earthquakes are reshaping how we pinpoint where ‘the big ones’ will happen",
+       "url": "https://knowablemagazine.org/content/article/physical-world/2026/understanding-slow-earthquakes",
+       "source": "Knowable Magazine",
+       "date": "2026-12-01"
+      },
+      {
+       "title": "Second light",
+       "url": "https://www.nature.com/articles/d41586-026-03524-y",
+       "source": "Nature · News",
+       "date": "2026-12-02"
+      },
+      {
+       "title": "‘We are very scared right now’ — super El Niño linked to mass animal die-offs",
+       "url": "https://www.nature.com/articles/d41586-026-03917-z",
+       "source": "Nature · News",
+       "date": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

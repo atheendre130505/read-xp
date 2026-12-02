@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-01-evening",
+  "day": "2026-12-01",
+  "edition": "evening",
+  "stories": 7,
+  "minutes": 15,
+  "headline": "The 15-Minute Brain Boot-Up After a Nap",
+  "partial": false
+ },
+ {
   "date": "2026-11-30-evening",
   "day": "2026-11-30",
   "edition": "evening",
