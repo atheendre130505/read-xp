@@ -1,0 +1,697 @@
+{
+ "date": "2026-12-03-evening",
+ "day": "2026-12-03",
+ "edition": "evening",
+ "generated": "2026-12-03T22:57+05:30",
+ "model": "gemini-3-flash-preview",
+ "partial": false,
+ "topics": [
+  {
+   "id": "psych",
+   "name": "Psychology & Mind",
+   "stories": [
+    {
+     "id": "how-daily-coffee-drinkers-brains-adapt-to-preserve-restorati",
+     "title": "How daily coffee drinkers’ brains adapt to preserve restorative sleep",
+     "dek": "Recent genetic studies suggest the brain compensates for heavy caffeine intake by intensifying deep‑sleep stages.",
+     "kind": "news",
+     "why": "Challenges conventional sleep hygiene dogmas by using genetic data to reassess how the heavy-drinking brain handles caffeine.",
+     "rating": {
+      "size": 6,
+      "lasting": 7,
+      "growth": 9,
+      "learning": 9,
+      "relevance": 8,
+      "novelty": 8,
+      "solidity": 8
+     },
+     "score": 8.36,
+     "minutes": 2,
+     "words": 367,
+     "sections": [
+      {
+       "heading": "The Genetic Shift",
+       "cue": "",
+       "body": "PsyPost reports that two recent genetic investigations challenge the view that a daily coffee habit automatically harms sleep. An April 2026 study from the University of Bristol used Mendelian randomisation – a technique that treats inherited genetic variants linked to coffee and tea consumption as proxies for lifelong intake – and analysed health‑record data from hundreds of thousands of Europeans. The authors, led by Nilabhra R. Das, found that the coffee‑related genes were associated with reduced daytime sleepiness and fewer naps, but they did **not** reduce total sleep time or increase the risk of clinical insomnia."
+      },
+      {
+       "heading": "The Restorative Trade‑off",
+       "cue": "How does the brain compensate?",
+       "body": "A late‑2025 study led by Benjamin Stucky at the University of Zurich, also covered by PsyPost, recorded overnight brain activity in 1,702 Swiss participants who used home sleep monitors. Comparing people who habitually drank four or more caffeinated beverages a day with those who drank three or fewer, the researchers observed a modest reduction in total sleep time – about 11 to 13 minutes per night – but a clear increase in delta‑wave activity, the slow, high‑amplitude waves that mark the deepest stage of non‑REM sleep. Stucky explains that the deeper sleep may offset the slight loss in duration."
+      },
+      {
+       "heading": "Untangling the Data",
+       "cue": "Why were we told otherwise?",
+       "body": "According to the Bristol team, traditional survey research often suffers from reverse causation: people who suffer from poor sleep may reach for more coffee, not the other way round. Moreover, heavy coffee drinkers frequently have co‑occurring lifestyle factors – higher stress, smoking, less exercise – that can independently disrupt sleep. Both studies note that their samples were almost entirely of European ancestry, so the findings may not generalise to other populations, and that genetic causal models rely on statistical assumptions that cannot be proven definitively."
+      },
+      {
+       "heading": "Rethinking Your Mug",
+       "cue": "What should I take from this?",
+       "body": "The evidence suggests that for regular coffee consumers the brain may preserve restorative sleep by deepening the slow‑wave phase, even if total sleep time drops by a few minutes. A practical step is to keep a simple sleep log for a week: record bedtime, wake time, and subjective alertness each morning. If you notice consistent daytime fatigue despite the deeper‑sleep pattern, consider reducing evening caffeine or limiting total daily intake. Monitoring the cumulative loss of 10‑15 minutes per night can help you avoid a gradual sleep debt.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "co‑occurring",
+       "hint": "happening together"
+      },
+      {
+       "word": "definitively",
+       "hint": "without doubt"
+      },
+      {
+       "word": "generalise",
+       "hint": "apply broadly"
+      },
+      {
+       "word": "subjective",
+       "hint": "personal feeling"
+      },
+      {
+       "word": "cumulative",
+       "hint": "total added up"
+      },
+      {
+       "word": "amplitude",
+       "hint": "height or size"
+      },
+      {
+       "word": "proxies",
+       "hint": "stand-ins"
+      },
+      {
+       "word": "offset",
+       "hint": "balance out"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Mendelian randomisation",
+       "meaning": "A research method that uses genetic variants linked to a behavior (such as coffee consumption) as an instrumental variable to test whether that behavior causally influences an outcome, rather than merely correlating with it."
+      },
+      {
+       "term": "Delta‑wave activity",
+       "meaning": "Slow, high‑amplitude brain waves that occur during the deepest stage of non‑REM sleep and are considered a marker of restorative sleep."
+      },
+      {
+       "term": "Reverse causation",
+       "meaning": "A situation in which the presumed effect (e.g., drinking more coffee) is actually a response to the presumed cause (e.g., poor sleep)."
+      },
+      {
+       "term": "Sleep debt",
+       "meaning": "The cumulative shortfall that builds up when a person consistently gets less sleep than their body needs for optimal functioning."
+      }
+     ],
+     "ask": [
+      "How does the timing of the last cup of the day affect this brain‑wave adaptation?",
+      "Do fast versus slow caffeine metabolizers experience this restorative trade‑off differently?",
+      "Could the increased delta‑wave activity be a sign of exhaustion rather than a healthy adaptation?"
+     ],
+     "sources": [
+      {
+       "title": "Neuroscience says your coffee habit isn’t the sleep-wrecker you think — in heavy drinkers, the brain seems to make a trade-off after lights out",
+       "url": "https://www.psypost.org/neuroscience-says-your-coffee-habit-isnt-the-sleep-wrecker-you-think-in-heavy-drinkers-the-brain-seems-to-make-a-trade-off-after-lights-out/",
+       "source": "PsyPost",
+       "date": "2026-12-03"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biz",
+   "name": "Business & Companies",
+   "stories": [
+    {
+     "id": "razorpay-s-2-700-cr-ipo-numbers-investors-and-security-hurdl",
+     "title": "Razorpay’s ₹2,700 cr IPO: Numbers, Investors, and Security Hurdles",
+     "dek": "Explains the financial metrics, selling shareholders and the security incident disclosed in Razorpay’s updated prospectus.",
+     "kind": "news",
+     "why": "Provides a clear window into the valuation and compliance reality facing major Indian fintechs heading public.",
+     "rating": {
+      "size": 7,
+      "lasting": 6,
+      "growth": 7,
+      "learning": 8,
+      "relevance": 9,
+      "novelty": 9,
+      "solidity": 9
+     },
+     "score": 7.86,
+     "minutes": 2,
+     "words": 326,
+     "sections": [
+      {
+       "heading": "What happened",
+       "cue": "",
+       "body": "**Razorpay filed an updated draft red‑herring prospectus (UDRHP) on 2 December** – the filing announced a fresh issue of equity worth up to ₹2,700 cr (about $285 m) and an offer‑for‑sale (OFS) of up to 306.4 million shares by existing investors and founders (Mint). The company also disclosed a possible pre‑IPO placement of up to ₹540 cr, which would reduce the size of the fresh issue (YourStory). **Revenue grew 17% to ₹4,401 cr in FY26**, while the loss narrowed to ₹392 cr from ₹1,225 cr a year earlier (YourStory). Razorpay processed **₹16.17 trillion of payment volume across 4.52 billion transactions in FY26** (YourStory)."
+      },
+      {
+       "heading": "Investor makeup",
+       "cue": "Who is selling?",
+       "body": "The largest selling shareholders are **Tiger Global (114.5 million shares)**, **Ribbit Capital (64.8 million)**, **Matrix Partners India (43.4 million)**, **Viggo Investment (18.15 million)**, **Lightspeed (8.41 million)**, two Alkeon Innovation entities (14.3 million) and **Mastercard Investment Holdings (3.9 million)** (Mint). Together they will sell about 290 million shares; other minority holders will sell an additional 4.27 million shares (Mint). Co‑founders Harshil Mathur and Shashank Kumar will each sell up to 6 million shares, cutting their combined stake from 26.34% of paid‑up capital (Mint). The prospectus also lists Tiger Global, Ribbit, Matrix, Lightspeed, Alkeon and Mastercard as investors who will tender a portion of their shares in the public issue (YourStory)."
+      },
+      {
+       "heading": "Security hurdles",
+       "cue": "What security issue?",
+       "body": "Inc42 reports that Razorpay disclosed a **security breach at its Malaysian subsidiary** and a **technical incident in India** that affected roughly **₹76.9 cr** of transactions shortly before the IPO (Inc42). The prospectus notes that the company is cooperating with regulators and has taken remedial steps, adding a compliance dimension that investors are likely to examine closely."
+      },
+      {
+       "heading": "Apply",
+       "cue": "How can I use this?",
+       "body": "When following an IPO, track the composition of selling shareholders. A high share of early‑stage venture investors (e.g., Tiger Global, Ribbit) can signal confidence in growth but also a desire to cash out, which may increase post‑listing price volatility. Also, note any disclosed security incidents; they highlight operational risk that can depress valuation or trigger tighter regulatory scrutiny.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "subsidiary",
+       "hint": "owned company"
+      },
+      {
+       "word": "compliance",
+       "hint": "rule following"
+      },
+      {
+       "word": "volatility",
+       "hint": "price swings"
+      },
+      {
+       "word": "remedial",
+       "hint": "corrective actions"
+      },
+      {
+       "word": "scrutiny",
+       "hint": "close inspection"
+      },
+      {
+       "word": "tender",
+       "hint": "submit to sell"
+      },
+      {
+       "word": "stake",
+       "hint": "ownership share"
+      }
+     ],
+     "terms": [
+      {
+       "term": "UDRHP",
+       "meaning": "Updated draft red‑herring prospectus, a filing that outlines an IPO’s terms before final approval."
+      },
+      {
+       "term": "Fresh issue",
+       "meaning": "New shares created by the company to raise capital, distinct from existing shares sold by shareholders."
+      },
+      {
+       "term": "Offer‑for‑sale (OFS)",
+       "meaning": "A sale of shares held by existing investors, allowing them to cash out without the company issuing new shares."
+      },
+      {
+       "term": "Pre‑IPO placement",
+       "meaning": "A private sale of shares to selected investors before the public offering, often at a discount."
+      }
+     ],
+     "ask": [
+      "How might the security breach affect Razorpay’s valuation?",
+      "What are the typical pricing impacts of a large OFS in an Indian IPO?",
+      "Could the pre‑IPO placement dilute existing shareholders significantly?"
+     ],
+     "sources": [
+      {
+       "title": "Razorpay files updated DRHP, plans to raise Rs 2,700 Cr through fresh issue",
+       "url": "https://yourstory.com/2026/12/razorpay-updated-drhp-to-raise-rs-2700-cr-fresh-issue",
+       "source": "YourStory",
+       "date": "2026-12-03"
+      },
+      {
+       "title": "Razorpay Discloses Security Breach, Technical Incident Involving ₹76.9 Cr Ahead Of IPO",
+       "url": "https://inc42.com/buzz/razorpay-hit-by-cybersecurity-incidents-involving-%e2%82%b976-9-cr-ahead-of-ipo/",
+       "source": "Inc42",
+       "date": "2026-12-03"
+      },
+      {
+       "title": "Razorpay Files UDRHP, Eyes ₹2,700 Cr Fresh Issue In IPO",
+       "url": "https://inc42.com/buzz/razorpay-files-udrhp-eyes-%e2%82%b92700-cr-fresh-issue-in-ipo/",
+       "source": "Inc42",
+       "date": "2026-12-03"
+      },
+      {
+       "title": "Razorpay files updated papers for IPO, Tiger Global, Ribbit, Mastercard among selling shareholders",
+       "url": "https://www.livemint.com/companies/razorpay-files-updated-papers-for-ipo-tiger-global-ribbit-mastercard-among-selling-shareholders-11796272504856.html",
+       "source": "Mint · Companies",
+       "date": "2026-12-03"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psych",
+   "name": "Psychology & Mind",
+   "stories": [
+    {
+     "id": "why-u-s-midlife-memory-is-falling-while-the-world-improves",
+     "title": "Why U.S. Midlife Memory Is Falling While the World Improves",
+     "dek": "A cross‑national study shows education, wealth, health and depression shape opposite memory trends in America versus other countries.",
+     "kind": "news",
+     "why": "Highlights distinct socioeconomic and psychological factors contributing to cognitive divergence in American middle age compared to other nations.",
+     "rating": {
+      "size": 5,
+      "lasting": 6,
+      "growth": 8,
+      "learning": 8,
+      "relevance": 6,
+      "novelty": 7,
+      "solidity": 8
+     },
+     "score": 7.36,
+     "minutes": 2,
+     "words": 406,
+     "sections": [
+      {
+       "heading": "The finding",
+       "cue": "",
+       "body": "**Midlife episodic memory is rising in 15 of the 16 countries studied but declining in the United States.**  The result comes from a paper published in *Intelligence* that analyzed 339,697 observations of adults aged 45‑65 from the United States, Mexico, China, England and 12 European nations (PsyPost, 2026‑12‑02).  Researchers compared immediate and delayed word‑recall scores across birth cohorts born between 1930 and 1974.  The pattern resembles the classic Flynn effect—generational gains on IQ tests—but shows that the effect does not hold uniformly for all ages or abilities worldwide."
+      },
+      {
+       "heading": "The mechanism",
+       "cue": "How did they explain it?",
+       "body": "**Four variables were examined as mediators: education, wealth, chronic health conditions, and depressive symptoms.**  Using multilevel statistical models, the authors linked a person’s birth year to these variables and then to memory performance (PsyPost, 2026‑12‑02).  Education rose historically in every nation and was positively associated with recall, providing a partial buffer against the U.S. decline.  Wealth, health and depression showed divergent historical trends, helping to explain why the United States diverged from other regions.\n\nIn short, the causal chain is:\n1. Birth cohort → changes in education, wealth, health, mood;\n2. Those changes → better or worse episodic memory;\n3. The net effect differs by country."
+      },
+      {
+       "heading": "U.S. specifics",
+       "cue": "What drove the U.S. decline?",
+       "body": "**In the United States, midlife wealth declined and depressive symptoms increased, while chronic health conditions showed little improvement.**  By contrast, Mediterranean Europe also experienced wealth declines but saw falling depressive symptoms, which softened its memory trend.  Nordic Europe was the only region where rising depressive symptoms did not translate into poorer memory (PsyPost, 2026‑12‑02).\n\nThe authors note that without the historical rise in education, the U.S. memory decline would have been steeper, highlighting education’s protective role."
+      },
+      {
+       "heading": "apply",
+       "cue": "How can I use this?",
+       "body": "To protect midlife cognition, focus on the three factors that showed the strongest links to memory in the study:\n- **Financial security**: Even modest savings can reduce stress and support brain health.\n- **Early treatment of depressive symptoms**: Regular screening and, if needed, therapy or medication can preserve memory.\n- **Lifelong learning**: Courses, new skills, or cognitively demanding hobbies can offset other risk factors.\n\nA simple personal experiment: each month, set aside a small amount of money for a learning activity (e.g., an online class) while tracking mood and everyday memory tasks such as recalling a grocery list.  Over several months you can observe whether the habit coincides with sharper recall.\n\nThe evidence is strongest for education and wealth, moderate for depression, and weaker for chronic health because the health‑memory link varied across countries (PsyPost, 2026‑12‑02).",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "divergent",
+       "hint": "moving in different directions"
+      },
+      {
+       "word": "cognition",
+       "hint": "mental thinking ability"
+      },
+      {
+       "word": "episodic",
+       "hint": "autobiographical or event-based"
+      },
+      {
+       "word": "causal",
+       "hint": "cause-and-effect"
+      }
+     ],
+     "terms": [
+      {
+       "term": "episodic memory",
+       "meaning": "The ability to recall specific events and the context in which they occurred"
+      },
+      {
+       "term": "Flynn effect",
+       "meaning": "The observed rise in average IQ scores across generations"
+      },
+      {
+       "term": "multilevel model",
+       "meaning": "A statistical technique that accounts for data grouped at more than one level, such as individuals within countries"
+      },
+      {
+       "term": "depressive symptoms",
+       "meaning": "Feelings of sadness, loss of interest, and related signs measured by standardized questionnaires"
+      }
+     ],
+     "ask": [
+      "Why did chronic health conditions not improve in the U.S.?",
+      "Could other unmeasured factors explain the U.S. memory decline?",
+      "How might policy address the wealth and mental‑health trends identified?"
+     ],
+     "sources": [
+      {
+       "title": "Midlife memory is improving across much of the world, but a 16-country study hints at why Americans are falling behind",
+       "url": "https://www.psypost.org/midlife-memory-is-improving-across-much-of-the-world-but-a-16-country-study-hints-at-why-americans-are-falling-behind/",
+       "source": "PsyPost",
+       "date": "2026-12-02"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "philo",
+   "name": "Philosophy & Ideas",
+   "stories": [
+    {
+     "id": "arthur-schopenhauer-and-the-blind-will-driving-the-universe",
+     "title": "Arthur Schopenhauer and the Blind Will Driving the Universe",
+     "dek": "An exploration of Schopenhauer's philosophy reveals how a blind, ceaseless will shapes human motivation and challenges rationalism.",
+     "kind": "analysis",
+     "why": "The combination of new analytical scholarship and the Stanford Encyclopedia revision offers a deep intellectual dive into a foundational critique of rationalism.",
+     "rating": {
+      "size": 4,
+      "lasting": 9,
+      "growth": 8,
+      "learning": 8,
+      "relevance": 6,
+      "novelty": 4,
+      "solidity": 9
+     },
+     "score": 7.36,
+     "minutes": 2,
+     "words": 397,
+     "sections": [
+      {
+       "heading": "The Discovery",
+       "cue": "",
+       "body": "Aeon reports that in the autumn of 1865, a 21-year-old Friedrich Nietzsche discovered Arthur Schopenhauer's The World as Will and Representation in a Leipzig second-hand bookshop. Plagued by post-adolescent despair, Nietzsche felt an immediate pull to the book, writing that once he read a page he knew he would read every word. The Stanford Encyclopedia notes that Schopenhauer was born in Danzig in 1788 to a wealthy merchant family of Dutch heritage, initially groomed for business before turning to philosophy at the universities of Göttingen and Berlin."
+      },
+      {
+       "heading": "Slow Reception",
+       "cue": "How did his book actually sell?",
+       "body": "Aeon reports that Schopenhauer's masterwork was not an immediate commercial hit when published in December 1818 with a print run of up to 800 copies. Ten years later, his publisher F A Brockhaus estimated that about 150 copies remained, while a considerable number had been pulped. It took 26 years for a second edition to appear, and it was not until the late 1850s, following the positive reception of his later work Parerga and Paralipomena, that a critical reappraisal sparked widespread demand and multiple printings."
+      },
+      {
+       "heading": "Will and Representation",
+       "cue": "What was the core idea of his philosophy?",
+       "body": "The Stanford Encyclopedia explains that Schopenhauer was among the first 19th-century philosophers to contend that the universe is fundamentally irrational. Building on Immanuel Kant's view that we only perceive the world as representation (how appearances present themselves to our minds), Schopenhauer argued that the inner essence of things—the reality behind those appearances—is a blind, ceaseless will. Rather than a rational cosmos guided by divine order or pure logic, existence is driven by raw, instinctual striving that generates endless strife and pain."
+      },
+      {
+       "heading": "Ascetic Escape",
+       "cue": "How does he suggest we deal with that pain?",
+       "body": "According to the Stanford Encyclopedia, Schopenhauer advocated overcoming this painful human condition through artistic appreciation, moral awareness, and ultimately asceticism. By minimizing our natural desires and quieting the relentless demands of the will, individuals can achieve a tranquil frame of mind, universal beneficence, and a mystically transcendent consciousness."
+      },
+      {
+       "heading": "Apply",
+       "cue": "How can I use this?",
+       "body": "One way to use Schopenhauer's insight is to examine your own moments of frustration or exhaustion as products of biological and psychological striving rather than personal failure. When you find yourself caught in endless cycles of wanting—achieving one goal only to immediately crave the next—you could try treating that urge simply as the will at work, stepping back to observe it without automatically obeying it. While this does not solve practical problems, taking a detached, aesthetic view of your own desires can help quiet the mind and offer brief, calming moments of relief from daily pressure.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "transcendent",
+       "hint": "beyond normal"
+      },
+      {
+       "word": "reappraisal",
+       "hint": "new evaluation"
+      },
+      {
+       "word": "beneficence",
+       "hint": "kindness"
+      },
+      {
+       "word": "commercial",
+       "hint": "financial success"
+      },
+      {
+       "word": "asceticism",
+       "hint": "severe self-discipline"
+      },
+      {
+       "word": "ceaseless",
+       "hint": "never-ending"
+      },
+      {
+       "word": "advocated",
+       "hint": "recommended"
+      },
+      {
+       "word": "contend",
+       "hint": "argue"
+      },
+      {
+       "word": "pulped",
+       "hint": "destroyed for paper"
+      },
+      {
+       "word": "cosmos",
+       "hint": "universe"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Representation",
+       "meaning": "Schopenhauer's term for how the world appears to our senses and mind, rather than how it exists in itself."
+      },
+      {
+       "term": "Will",
+       "meaning": "The blind, ceaseless, and irrational driving force that Schopenhauer argued forms the true inner essence of the universe and all living creatures."
+      },
+      {
+       "term": "Asceticism",
+       "meaning": "The practice of severe self-discipline and minimizing natural desires to achieve spiritual tranquility and freedom from suffering."
+      }
+     ],
+     "ask": [
+      "How did Schopenhauer's troubled relationship with his mother affect his philosophy?",
+      "In what ways did Eastern philosophy influence Schopenhauer's concept of the will?",
+      "Why did Schopenhauer fail to attract students when he lectured at the same time as Hegel?"
+     ],
+     "sources": [
+      {
+       "title": "Striving blind and raw",
+       "url": "https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-representation",
+       "source": "Aeon",
+       "date": "2026-11-30"
+      },
+      {
+       "title": "Arthur Schopenhauer",
+       "url": "https://plato.stanford.edu/entries/schopenhauer/",
+       "source": "Stanford Encyclopedia (new & revised)",
+       "date": "2026-11-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ",
+   "name": "Economics & Finance",
+   "stories": [
+    {
+     "id": "indonesia-unveils-200-billion-rare-earth-find",
+     "title": "Indonesia Unveils $200 Billion Rare‑Earth Find",
+     "dek": "The discovery reshapes global mineral politics and supply‑chain risk.",
+     "kind": "news",
+     "why": "A massive state-backed mineral find directly alters the competitive landscape for tech and energy manufacturing.",
+     "rating": {
+      "size": 8,
+      "lasting": 8,
+      "growth": 5,
+      "learning": 7,
+      "relevance": 7,
+      "novelty": 9,
+      "solidity": 7
+     },
+     "score": 7.29,
+     "minutes": 2,
+     "words": 265,
+     "sections": [
+      {
+       "heading": "Discovery",
+       "cue": "",
+       "body": "**Indonesia announced rare‑earth reserves worth over $200 billion**, Reuters reports on Dec 3, 2026. President Joko Widodo presented the find as a state‑backed effort to tap untapped deposits and reduce reliance on imports. The government hopes to capture more value from its mineral end‑game, but it will need investment in extraction and processing infrastructure."
+      },
+      {
+       "heading": "Strategic Impact",
+       "cue": "Why does this matter?",
+       "body": "Rare‑earth elements are essential for smartphones, electric‑vehicle motors and wind‑turbine generators. **Control of these minerals lets a country influence global technology supply chains**. Adding a massive new source could fragment the current market, which is dominated by China, and give manufacturers alternative sourcing options. This could lower geopolitical risk for firms that fear supply disruptions, prompting them to renegotiate contracts or diversify suppliers."
+      },
+      {
+       "heading": "Supply‑Chain Mechanism",
+       "cue": "How does it work?",
+       "body": "The chain runs as follows:\n1. Discovery → government announces and plans extraction.\n2. Investment flows into mining and processing facilities.\n3. Produced rare‑earths enter global markets, competing with existing exporters.\n4. Buyers (tech firms, automakers) adjust procurement to include Indonesian sources, reducing dependence on any single supplier.\n\nBecause the find is state‑backed, policy can steer export quotas or joint‑venture rules, directly shaping trade flows."
+      },
+      {
+       "heading": "Apply",
+       "cue": "How can I use this?",
+       "body": "One way to use this insight is to **monitor company supply‑chain disclosures** for mentions of Indonesian rare‑earth sourcing. If a firm begins to source from Indonesia, it may signal a strategic move to lower supply risk, which could affect its cost structure and stock performance. In a small‑business context, consider diversifying critical component suppliers early, rather than waiting for a crisis, to build resilience.\n\nA simple habit: set a quarterly reminder to review the origin of key inputs in your industry’s supply‑chain reports.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "infrastructure",
+       "hint": "basic facilities"
+      },
+      {
+       "word": "geopolitical",
+       "hint": "political and geographic"
+      },
+      {
+       "word": "procurement",
+       "hint": "buying process"
+      },
+      {
+       "word": "disclosures",
+       "hint": "public reports"
+      },
+      {
+       "word": "extraction",
+       "hint": "digging up"
+      },
+      {
+       "word": "resilience",
+       "hint": "toughness"
+      },
+      {
+       "word": "diversify",
+       "hint": "spread out"
+      },
+      {
+       "word": "fragment",
+       "hint": "break apart"
+      },
+      {
+       "word": "quotas",
+       "hint": "supply limits"
+      }
+     ],
+     "terms": [
+      {
+       "term": "rare earth",
+       "meaning": "A group of 17 metallic elements used in high‑tech devices and clean‑energy equipment"
+      },
+      {
+       "term": "supply chain fragmentation",
+       "meaning": "The breaking up of a previously concentrated source of goods into multiple, independent suppliers"
+      },
+      {
+       "term": "critical minerals",
+       "meaning": "Minerals essential for national security and economic development, often with limited global sources"
+      }
+     ],
+     "ask": [
+      "Will Indonesia actually develop the processing capacity needed?",
+      "How might China respond to a new competitor in rare‑earths?",
+      "What timeline can we expect before the reserves affect global prices?"
+     ],
+     "sources": [
+      {
+       "title": "Indonesia discovers rare earth reserves worth over $200 billion, president says - Reuters",
+       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxORnJmWVBFS20wLXFIdi1SNWE1Yjl6MjhNY2QxdlIwREJlSmdIME5hX1lMb3lra1EtTVdKRFJ5OHExMF9KVVVHTjNuYzcwbGRIcnowVkxCeGZXTk5CVE92WTc4eVI2djZ5c1BwVld5YUNydTRXS1JuN1p3N3ZQOEUyM2ZUdnVEUXQxc19mXzloaW1Wai12Z0VMWDM5S1pDNERGTWxIRjNiZkQ1VDFSTjVCMF9wNE1PclVhYlBCSW9LdWdxUld4?oc=5",
+       "source": "Reuters · Markets",
+       "date": "2026-12-03"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psych",
+   "name": "Psychology & Mind",
+   "stories": [
+    {
+     "id": "online-sports-betting-linked-to-more-mental-health-visits",
+     "title": "Online Sports Betting Linked to More Mental‑Health Visits",
+     "dek": "A new JAMA Psychiatry study finds legal online sports betting modestly raises outpatient anxiety and depression treatment.",
+     "kind": "news",
+     "why": "Provides large-scale empirical insight into the hidden psychological toll and public health costs of widespread digital gambling access.",
+     "rating": {
+      "size": 5,
+      "lasting": 6,
+      "growth": 8,
+      "learning": 8,
+      "relevance": 4,
+      "novelty": 7,
+      "solidity": 9
+     },
+     "score": 7.21,
+     "minutes": 2,
+     "words": 238,
+     "sections": [
+      {
+       "heading": "What happened",
+       "cue": "",
+       "body": "**State legalization of online sports betting** expanded after the 2018 Supreme Court decision, growing from 1 to 31 states by 2026. Researchers led by Benjamin Westermeyer examined eight years (2016‑2023) of employer‑insured claims for 62 million enrollee‑years, comparing states that legalized betting with 13 states that did not. They tracked prescriptions for antidepressants, anti‑anxiety drugs, and substance‑use meds, as well as outpatient diagnoses of depression and anxiety."
+      },
+      {
+       "heading": "Key findings",
+       "cue": "What did they find?",
+       "body": "The study reports **modest but steady increases** in outpatient mental‑health visits and related prescriptions in legalized states, especially among men. Emergency‑room and inpatient rates did not change significantly. Gambling‑disorder diagnoses rose 61 % in legal states versus a 29 % drop in non‑legal states, suggesting broader spill‑over effects beyond diagnosed gamblers."
+      },
+      {
+       "heading": "",
+       "cue": "Why might betting affect mental health?",
+       "body": "Legal online betting provides 24/7, private access via apps (e.g., FanDuel, DraftKings). This convenience encourages impulsive wagering, which can lead to financial loss, relationship strain, and emotional stress. Those stresses increase demand for routine mental‑health care, even if they do not trigger severe crises that would bring patients to hospitals."
+      },
+      {
+       "heading": "Apply",
+       "cue": "How can I use this?",
+       "body": "One practical step is to **monitor personal betting habits** and set limits before stress builds. For example, use an app’s daily loss cap of $20 and review your spending each week; if you notice mood dips after betting, consider a brief pause or a mental‑health check‑in. The evidence is modest and limited to insured adults, so treat it as a signal rather than proof that every bet harms mental health.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "enrollee‑years",
+       "hint": "member years"
+      },
+      {
+       "word": "outpatient",
+       "hint": "non-hospital"
+      },
+      {
+       "word": "spill‑over",
+       "hint": "secondary"
+      },
+      {
+       "word": "inpatient",
+       "hint": "hospitalized"
+      },
+      {
+       "word": "impulsive",
+       "hint": "reckless"
+      },
+      {
+       "word": "modest",
+       "hint": "small"
+      },
+      {
+       "word": "cap",
+       "hint": "limit"
+      }
+     ],
+     "terms": [
+      {
+       "term": "difference‑in‑differences",
+       "meaning": "A statistical technique that compares changes over time between a group exposed to a policy and a similar group that is not."
+      },
+      {
+       "term": "outpatient",
+       "meaning": "Medical care received without being admitted to a hospital, such as a doctor’s office visit."
+      },
+      {
+       "term": "gambling disorder",
+       "meaning": "A recognized psychiatric condition where persistent gambling causes significant harm to daily life."
+      },
+      {
+       "term": "enrollee‑year",
+       "meaning": "One person’s coverage for one year; used to count total exposure in insurance data."
+      }
+     ],
+     "ask": [
+      "Do the mental‑health effects differ by age or income level?",
+      "Could other factors, like the pandemic, explain the rise in prescriptions?",
+      "What policies might mitigate the mental‑health spill‑over while keeping betting revenue?"
+     ],
+     "sources": [
+      {
+       "title": "Is legal online sports betting tied to rising anxiety and depression treatment? New study finds a distinct pattern",
+       "url": "https://www.psypost.org/is-legal-online-sports-betting-tied-to-rising-anxiety-and-depression-treatment-new-study-finds-a-distinct-pattern/",
+       "source": "PsyPost",
+       "date": "2026-12-03"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

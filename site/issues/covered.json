@@ -1,5 +1,150 @@
 [
 {
+"d": "2026-12-03-evening",
+"id": "anthropic-ai-finds-theoretical-weakness-in-future-encryption",
+"t": "Anthropic AI Finds Theoretical Weakness in Future Encryption",
+"dek": "While Anthropic’s discovery poses no immediate threat, the NSA and major tech firms are urging a shift to new security standards to protect against future AI and quantum risks.",
+"src": [
+"Anthropic Says Its A.I. Found a Theoretical Way to Crack Certain Advanced Encryption Systems. Here's What to Know",
+"Internet security needs urgent ‘post-quantum’ upgrade — what you need to know",
+"The NSA wants everyone handling vital data to get ready for a postquantum encryption world",
+"‘Do Not Ignore This’: Tech Giants Sound Urgent Alarm on New Threats to Encryption"
+],
+"terms": [
+"Lattice-based encryption",
+"Post-quantum cryptography",
+"Quantum computer",
+"RSA and ECC"
+]
+},
+{
+"d": "2026-12-03-evening",
+"id": "how-daily-coffee-drinkers-brains-adapt-to-preserve-restorati",
+"t": "How daily coffee drinkers’ brains adapt to preserve restorative sleep",
+"dek": "Recent genetic studies suggest the brain compensates for heavy caffeine intake by intensifying deep‑sleep stages.",
+"src": [
+"Neuroscience says your coffee habit isn’t the sleep-wrecker you think — in heavy drinkers, the brain seems to make a trade-off after lights out"
+],
+"terms": [
+"Mendelian randomisation",
+"Delta‑wave activity",
+"Reverse causation",
+"Sleep debt"
+]
+},
+{
+"d": "2026-12-03-evening",
+"id": "india-expands-parliament-and-redraws-seats",
+"t": "India Expands Parliament and Redraws Seats",
+"dek": "Parliament passed bills to increase Lok Sabha seats by up to 50 % and start a new delimitation, sparking a political clash over motives.",
+"src": [
+"India's parliament approves bills to expand legislatures, redraw electoral map - Reuters",
+"MPs supported delimitation Bill on their own; gerrymandering just an English word: Amit Shah",
+"Modi's bills to dramatically expand parliament cleared by lawmakers"
+],
+"terms": [
+"Lok Sabha",
+"Rajya Sabha",
+"Delimitation",
+"Gerrymandering",
+"Two‑thirds majority"
+]
+},
+{
+"d": "2026-12-03-evening",
+"id": "nvidia-ceo-jensen-huang-faces-senate-over-chip-diversion-and",
+"t": "Nvidia CEO Jensen Huang Faces Senate Over Chip Diversion and Affair",
+"dek": "Nvidia CEO Jensen Huang testified before the Senate Banking Committee regarding chip smuggling to China and his undisclosed relationship with an executive at a scrutinized firm.",
+"src": [
+"Jensen Huang admits he hid affair with Alice Huang as Nvidia’s October statement comes under scrutiny",
+"Suspected spy, China chip trail and 'willful blindness': What the closed-door Nvidia hearings have revealed",
+"LIVE: Jensen Huang admits ‘I did not share that I had sex with Alice’ with Nvidia colleagues at Senate Banking Committee hearing",
+"Jensen Huang makes big admission on Nvidia chips smuggled into China. What he told US senators"
+],
+"terms": [
+"Export Controls",
+"Chip Diversion",
+"Security Clearance"
+]
+},
+{
+"d": "2026-12-03-evening",
+"id": "razorpay-s-2-700-cr-ipo-numbers-investors-and-security-hurdl",
+"t": "Razorpay’s ₹2,700 cr IPO: Numbers, Investors, and Security Hurdles",
+"dek": "Explains the financial metrics, selling shareholders and the security incident disclosed in Razorpay’s updated prospectus.",
+"src": [
+"Razorpay files updated DRHP, plans to raise Rs 2,700 Cr through fresh issue",
+"Razorpay Discloses Security Breach, Technical Incident Involving ₹76.9 Cr Ahead Of IPO",
+"Razorpay Files UDRHP, Eyes ₹2,700 Cr Fresh Issue In IPO",
+"Razorpay files updated papers for IPO, Tiger Global, Ribbit, Mastercard among selling shareholders"
+],
+"terms": [
+"UDRHP",
+"Fresh issue",
+"Offer‑for‑sale (OFS)",
+"Pre‑IPO placement"
+]
+},
+{
+"d": "2026-12-03-evening",
+"id": "why-u-s-midlife-memory-is-falling-while-the-world-improves",
+"t": "Why U.S. Midlife Memory Is Falling While the World Improves",
+"dek": "A cross‑national study shows education, wealth, health and depression shape opposite memory trends in America versus other countries.",
+"src": [
+"Midlife memory is improving across much of the world, but a 16-country study hints at why Americans are falling behind"
+],
+"terms": [
+"episodic memory",
+"Flynn effect",
+"multilevel model",
+"depressive symptoms"
+]
+},
+{
+"d": "2026-12-03-evening",
+"id": "arthur-schopenhauer-and-the-blind-will-driving-the-universe",
+"t": "Arthur Schopenhauer and the Blind Will Driving the Universe",
+"dek": "An exploration of Schopenhauer's philosophy reveals how a blind, ceaseless will shapes human motivation and challenges rationalism.",
+"src": [
+"Striving blind and raw",
+"Arthur Schopenhauer"
+],
+"terms": [
+"Representation",
+"Will",
+"Asceticism"
+]
+},
+{
+"d": "2026-12-03-evening",
+"id": "indonesia-unveils-200-billion-rare-earth-find",
+"t": "Indonesia Unveils $200 Billion Rare‑Earth Find",
+"dek": "The discovery reshapes global mineral politics and supply‑chain risk.",
+"src": [
+"Indonesia discovers rare earth reserves worth over $200 billion, president says - Reuters"
+],
+"terms": [
+"rare earth",
+"supply chain fragmentation",
+"critical minerals"
+]
+},
+{
+"d": "2026-12-03-evening",
+"id": "online-sports-betting-linked-to-more-mental-health-visits",
+"t": "Online Sports Betting Linked to More Mental‑Health Visits",
+"dek": "A new JAMA Psychiatry study finds legal online sports betting modestly raises outpatient anxiety and depression treatment.",
+"src": [
+"Is legal online sports betting tied to rising anxiety and depression treatment? New study finds a distinct pattern"
+],
+"terms": [
+"difference‑in‑differences",
+"outpatient",
+"gambling disorder",
+"enrollee‑year"
+]
+},
+{
 "d": "2026-12-01-evening",
 "id": "india-s-electoral-overhaul-the-political-mechanics-of-the-de",
 "t": "India's Electoral Overhaul: The Political Mechanics of the Delimitation Bill",
