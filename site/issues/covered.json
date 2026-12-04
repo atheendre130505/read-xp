@@ -1,5 +1,89 @@
 [
 {
+"d": "2026-12-04-evening",
+"id": "why-india-s-central-bank-raised-its-key-interest-rate-to-6",
+"t": "Why India's Central Bank Raised Its Key Interest Rate to 6%",
+"dek": "The Reserve Bank of India raised its policy repo rate by 50 basis points as rising food prices threaten its official legal target.",
+"src": [
+"What RBI’s jumbo interest rate hike means for its fight against inflation",
+"RBI raises repo rate to 6%: Farms, factories and a world full of risks",
+"RBI Governor Sanjay Malhotra announces next MPC meeting date; Dec 2026 policy review minutes to be published on Dec 18",
+"RBI raises repo rate by 50 bps to 6%, retains calibrated tightening stance amid global uncertainties"
+],
+"terms": [
+"Policy Repo Rate",
+"Core Inflation",
+"Flexible Inflation Targeting",
+"Standing Deposit Facility Rate"
+]
+},
+{
+"d": "2026-12-04-evening",
+"id": "can-speed-based-brain-training-lower-dementia-risk-20-years-",
+"t": "Can Speed-Based Brain Training Lower Dementia Risk 20 Years Later?",
+"dek": "A 20-year study reveals that targeted processing speed training with periodic booster sessions reduced long-term dementia diagnoses by 25 percent.",
+"src": [
+"Cognitive processing speed training may have the potential to delay dementia"
+],
+"terms": [
+"Cognitive processing speed",
+"Adaptive training",
+"Divided attention",
+"Booster sessions"
+]
+},
+{
+"d": "2026-12-04-evening",
+"id": "cognition-valued-at-78-billion-in-3-billion-funding-round",
+"t": "Cognition Valued at $78 Billion in $3 Billion Funding Round",
+"dek": "A surge in revenue run-rate helps the maker of AI coding agent Devin triple its valuation in about six months.",
+"src": [
+"AI startup Cognition valued at $78 billion in $3 billion funding round",
+"Cognition reaches $78B valuation just 3 months after hitting $48B",
+"AI startup Cognition valued at $78 billion in $3 billion funding round - Reuters"
+],
+"terms": [
+"Annualized revenue run-rate",
+"Autonomous AI agent",
+"Valuation",
+"Software vulnerability"
+]
+},
+{
+"d": "2026-12-04-evening",
+"id": "psilocybin-s-antidepressant-effects-may-not-require-a-psyche",
+"t": "Psilocybin's Antidepressant Effects May Not Require a Psychedelic Trip",
+"dek": "A rodent study reveals that psilocybin relies on separate brain receptors for mood improvement and hallucinations.",
+"src": [
+"Psilocybin’s antidepressant effects might not require a psychedelic trip"
+],
+"terms": [
+"5-HT2A receptor",
+"5-HT2B receptor",
+"Head-twitch response",
+"Forced swim test"
+]
+},
+{
+"d": "2026-12-04-evening",
+"id": "super-el-ni-o-and-a-global-energy-shock-reshape-climate-mile",
+"t": "Super El Niño and a Global Energy Shock Reshape Climate Milestones",
+"dek": "A record-breaking November temperature spike converges with an unprecedented fossil fuel crisis, accelerating the global pivot toward electrification.",
+"src": [
+"IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
+"Climate change has made powerful El Niño ‘6.5 times more likely’",
+"The super El Niño is peaking — forecasts for 2027 are ominous",
+"November just ‘shattered’ another dire temperature record—the first month above 2 degrees C of warming"
+],
+"terms": [
+"El Niño-Southern Oscillation (ENSO)",
+"Relative Oceanic Niño Index (RONI)",
+"Primary Energy",
+"Useful Energy",
+"Extreme Event Attribution"
+]
+},
+{
 "d": "2026-12-03-evening",
 "id": "anthropic-ai-finds-theoretical-weakness-in-future-encryption",
 "t": "Anthropic AI Finds Theoretical Weakness in Future Encryption",
