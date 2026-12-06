@@ -1,5 +1,106 @@
 [
 {
+"d": "2026-12-06-evening",
+"id": "why-modern-kids-are-more-patient-than-you-think",
+"t": "Why Modern Kids Are More Patient Than You Think",
+"dek": "Research shows childhood self-control is actually rising, while the midlife calm of older generations is a product of age, not an analog upbringing.",
+"src": [
+"Psychology says the patience many 1970s kids feel in their 50s is real — just not for the reason nostalgia tells you"
+],
+"terms": [
+"Marshmallow Test",
+"Flynn Effect",
+"Continuous partial attention",
+"Self-regulation",
+"Meta-analysis"
+]
+},
+{
+"d": "2026-12-06-evening",
+"id": "why-ai-and-quantum-fears-triggered-a-bitcoin-crash",
+"t": "Why AI and Quantum Fears Triggered a Bitcoin Crash",
+"dek": "Bitcoin fell below $42,000 as investors worried that rapid advancements in AI could break the encryption protecting digital assets.",
+"src": [
+"Bitcoin prices plunge below $42,000 for first time in 3 yrs on AI-driven threats; Standard Chartered cuts forecast",
+"Bitcoin plunges below $42,000 for the first time in 3 years on AI-driven encryption fears"
+],
+"terms": [
+"Liquidation",
+"Cryptography",
+"Quantum-resistant",
+"Dormant wallets",
+"Passkey"
+]
+},
+{
+"d": "2026-12-06-evening",
+"id": "ai-tackles-a-century-old-math-mystery",
+"t": "AI tackles a century-old math mystery",
+"dek": "OpenAI claims a breakthrough in topology, while Nobel laureates caution that machine outputs still require human verification.",
+"src": [
+"OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI",
+"AI can be new beginning for science, say Nobel medicine laureates"
+],
+"terms": [
+"Poincaré conjecture",
+"Topology",
+"Optogenetics",
+"Verification"
+]
+},
+{
+"d": "2026-12-06-evening",
+"id": "adolescent-thc-exposure-linked-to-adult-opioid-seeking-in-ra",
+"t": "Adolescent THC Exposure Linked to Adult Opioid Seeking in Rats",
+"dek": "A study in rats suggests adolescent cannabis use may biologically prime the brain for opioid addiction, particularly in females.",
+"src": [
+"New research in rats strengthens the biological case for a THC-to-opioid gateway effect, with one major qualifier"
+],
+"terms": [
+"THC",
+"Self-administration",
+"Amygdala",
+"Prefrontal cortex",
+"c-Fos"
+]
+},
+{
+"d": "2026-12-06-evening",
+"id": "why-streaming-services-are-purging-ai-music-slop",
+"t": "Why Streaming Services Are Purging AI Music Slop",
+"dek": "Major platforms are shifting from hosting everything to aggressively filtering out synthetic content to protect human artists and user experience.",
+"src": [
+"Tidal Is Building a Safe Haven From AI Music Slop",
+"YouTube is demonetizing AI music"
+],
+"terms": [
+"AI Slop",
+"Demonetization",
+"Likeness Detection",
+"False-positive",
+"Royalty Pool"
+]
+},
+{
+"d": "2026-12-06-evening",
+"id": "nvidia-delays-financial-reporting-amid-executive-scandals-an",
+"t": "Nvidia Delays Financial Reporting Amid Executive Scandals and Audit Doubts",
+"dek": "This piece explains why internal control failures and the CEO's undisclosed relationships have triggered a governance crisis at the world's leading AI chipmaker.",
+"src": [
+"Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
+"Why Jensen Huang’s Affair Is Now an Accounting Nightmare for Nvidia",
+"Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
+"Huang said 'I do not recall' and 'I don't know' more than 250 times in closed-door testimony"
+],
+"terms": [
+"Material weakness",
+"Internal controls",
+"10-Q filing",
+"Conflict of interest",
+"Audit integrity"
+]
+},
+{
 "d": "2026-12-05-evening",
 "id": "how-the-shape-of-every-breath-alters-your-brainwaves",
 "t": "How the Shape of Every Breath Alters Your Brainwaves",
