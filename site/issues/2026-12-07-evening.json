@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-07-evening",
+ "day": "2026-12-07",
+ "edition": "evening",
+ "generated": "2026-12-08T10:04+05:30",
+ "model": "gemini-3.6-flash",
+ "partial": false,
+ "topics": [
+  {
+   "id": "scitech",
+   "name": "Science & Technology",
+   "stories": [
+    {
+     "id": "retatrutide-beats-tirzepatide-in-weight-loss-trial",
+     "title": "Retatrutide Beats Tirzepatide in Weight‑Loss Trial",
+     "dek": "Head‑to‑head data show retatrutide cuts more weight than tirzepatide, raising its FDA prospects.",
+     "kind": "news",
+     "why": "New clinical data confirms substantial weight loss efficacy, positioning retatrutide as a leading candidate for upcoming FDA approval.",
+     "rating": {
+      "size": 8,
+      "lasting": 8,
+      "growth": 9,
+      "learning": 8,
+      "relevance": 8,
+      "novelty": 9,
+      "solidity": 9
+     },
+     "score": 8.43,
+     "minutes": 2,
+     "words": 326,
+     "sections": [
+      {
+       "heading": "Trial Results",
+       "cue": "",
+       "body": "**Retatrutide outperformed tirzepatide** in a phase‑3 head‑to‑head study of 863 adults with class 2‑3 obesity conducted in the United States, Argentina, Germany and Poland.  Participants without diabetes lost an average of 29 % of body weight (about 77 lb) on retatrutide versus 24 % (about 62 lb) on tirzepatide.  Among those with type 2 diabetes, the loss was 23 % (about 59 lb) versus 17 % (about 45 lb).  Fifty percent of the retatrutide group fell below a BMI of 30, compared with 33 % on tirzepatide; 19 % reached a healthy BMI (<25) versus 9 %.\n\nThe trial was sponsored by Eli Lilly, which makes both drugs, and participants were randomly assigned and blinded.\n\n*Source: Ars Technica (2026‑12‑07); Wired (2026‑12‑07).*"
+      },
+      {
+       "heading": "Mechanism",
+       "cue": "How does it work?",
+       "body": "Retatrutide is a **triple‑agonist**: it activates three hormone receptors—GLP‑1, GIP and glucagon—at the same time.  GLP‑1 and GIP reduce appetite and improve blood‑sugar control; glucagon raises energy expenditure.  By engaging all three pathways, the drug produces stronger appetite suppression and calorie burning than tirzepatide, which targets only GLP‑1 and GIP.\n\n*Source: Wired (2026‑12‑07).*"
+      },
+      {
+       "heading": "Side Effects & Business",
+       "cue": "What are the trade‑offs?",
+       "body": "Retatrutide caused more gastrointestinal side effects—nausea, vomiting, constipation—and a higher discontinuation rate (8 % vs 4 %).  Other reported events included urinary‑tract infections and dysesthesia (a burning or tingling sensation).  Eli Lilly plans to file for FDA approval in early 2027, positioning retatrutide as a follow‑on blockbuster after its approved daily pill Foundayo.  The strong efficacy data has already spurred illegal copies online, prompting lawsuits and calls for regulatory action.\n\n*Source: Wired (2026‑12‑07).*"
+      },
+      {
+       "heading": "Apply",
+       "cue": "How can I use this?",
+       "body": "When evaluating a new product, look for **multiple mechanisms of action** as a source of both higher performance and higher risk.  Retatrutide’s added glucagon activity delivers greater weight loss but also more side effects and regulatory scrutiny.  In a small‑business context, you might pilot a service that combines two existing features with a third, monitoring customer uptake and operational strain before a full rollout.\n\n*This suggestion is based on the observed trade‑off between greater efficacy and greater adverse events.*",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "mechanisms of action",
+       "hint": "ways they work"
+      },
+      {
+       "word": "gastrointestinal",
+       "hint": "stomach and gut"
+      },
+      {
+       "word": "discontinuation",
+       "hint": "stopping early"
+      },
+      {
+       "word": "outperformed",
+       "hint": "did better than"
+      },
+      {
+       "word": "expenditure",
+       "hint": "burning"
+      },
+      {
+       "word": "suppression",
+       "hint": "reduction"
+      },
+      {
+       "word": "blockbuster",
+       "hint": "huge commercial hit"
+      },
+      {
+       "word": "efficacy",
+       "hint": "effectiveness"
+      }
+     ],
+     "terms": [
+      {
+       "term": "GLP‑1",
+       "meaning": "A hormone that lowers appetite and regulates blood sugar."
+      },
+      {
+       "term": "GIP",
+       "meaning": "Glucose‑dependent insulinotropic polypeptide, another appetite‑modulating hormone."
+      },
+      {
+       "term": "Glucagon",
+       "meaning": "A hormone that raises blood sugar and increases energy expenditure."
+      },
+      {
+       "term": "Triple‑agonist",
+       "meaning": "A drug that activates three different hormone receptors at once."
+      },
+      {
+       "term": "BMI",
+       "meaning": "Body mass index, a measure of body fat based on height and weight."
+      }
+     ],
+     "ask": [
+      "Will retatrutide receive FDA approval despite its side‑effect profile?",
+      "How does the cost of retatrutide compare with existing obesity drugs?",
+      "Could other companies develop similar triple‑agonists and challenge Lilly’s lead?"
+     ],
+     "sources": [
+      {
+       "title": "New obesity drug, retatrutide, confirmed as most powerful yet in head-to-head",
+       "url": "https://arstechnica.com/health/2026/12/new-obesity-drug-retatrutide-confirmed-as-most-powerful-yet-in-head-to-head/",
+       "source": "Ars Technica",
+       "date": "2026-12-07"
+      },
+      {
+       "title": "Eli Lilly’s New Obesity Drug Led to More Weight Loss Than Zepbound",
+       "url": "https://www.wired.com/story/eli-lillys-new-obesity-drug-led-to-more-weight-loss-than-zepbound/",
+       "source": "Wired",
+       "date": "2026-12-07"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
