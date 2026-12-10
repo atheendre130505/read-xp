@@ -1,5 +1,128 @@
 [
 {
+"d": "2026-12-09-evening",
+"id": "what-happens-in-the-brain-when-your-mind-goes-blank",
+"t": "What Happens in the Brain When Your Mind Goes Blank",
+"dek": "Neuroscientists have discovered that 'mind-blanking' is not a single state, but can involve sleep-like brain waves occurring while you are fully awake.",
+"src": [
+"What Happens in the Brain When Your Mind Goes Completely Blank"
+],
+"terms": [
+"fMRI",
+"EEG",
+"Hyperconnectivity",
+"Slow waves",
+"Anticorrelations"
+]
+},
+{
+"d": "2026-12-09-evening",
+"id": "ai-breakthroughs-provide-new-foundations-for-quantum-physics",
+"t": "AI Breakthroughs Provide New Foundations for Quantum Physics and Number Theory",
+"dek": "Recent AI-assisted proofs are addressing decades-old mysteries in how we calculate the fundamental forces of the universe.",
+"src": [
+"AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem",
+"Anthropic researcher claims to have toppled several of math’s most famous problems"
+],
+"terms": [
+"Quantum Field Theory",
+"Millennium Prize Problems",
+"Renormalization",
+"Lean",
+"abc conjecture"
+]
+},
+{
+"d": "2026-12-09-evening",
+"id": "the-india-eu-trade-deal-beyond-lower-tariffs",
+"t": "The India-EU Trade Deal: Beyond Lower Tariffs",
+"dek": "The newly authorized agreement removes most customs duties but requires Indian businesses to adopt high-tech transparency standards.",
+"src": [
+"India-EU FTA gets final nod from EU Council; PM Modi to sign pact on Dec 16",
+"India-EU FTA benefits hinge on exporters meeting European standards: Deloitte",
+"India-EU 'mother of all deals' clears key hurdle; 90% of tariffs set for cuts"
+],
+"terms": [
+"REACH",
+"CE marking",
+"Digital Product Passport",
+"Phytosanitary",
+"Geographical Indications"
+]
+},
+{
+"d": "2026-12-09-evening",
+"id": "the-fed-defies-presidential-pressure-to-combat-persistent-in",
+"t": "The Fed Defies Presidential Pressure to Combat Persistent Inflation",
+"dek": "Federal Reserve officials raised interest rates to cool a fast-growing economy, signaling they prioritize price stability over political demands.",
+"src": [
+"The Federal Reserve raises key interest rate despite pressure from Trump to cut",
+"Here are the five key takeaways from the Fed rate decision and Warsh's press conference",
+"US Federal Reserve raises rates by 25 bps, sees multiple hikes in 2027",
+"Warsh Shrugs Off Trump and Delivers Strong Message on Inflation"
+],
+"terms": [
+"Basis point",
+"Forward guidance",
+"Regressive burden",
+"Deflation",
+"GDP"
+]
+},
+{
+"d": "2026-12-09-evening",
+"id": "nvidia-s-crisis-why-jensen-huang-s-1-salary-matters-less-tha",
+"t": "Nvidia’s Crisis: Why Jensen Huang’s $1 Salary Matters Less Than the Subpoenas",
+"dek": "Nvidia navigates a national security scandal involving Chinese intelligence, executive affairs, and a massive regulatory crackdown on its global chip shipments.",
+"src": [
+"Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
+"Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
+"The Case for Chip Controls",
+"Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes - Reuters"
+],
+"terms": [
+"Export controls",
+"Grand jury subpoena",
+"Retention bonus",
+"Key person risk",
+"Internal controls"
+]
+},
+{
+"d": "2026-12-09-evening",
+"id": "shrinking-optics-and-quantum-tech-to-the-chip-level",
+"t": "Shrinking Optics and Quantum Tech to the Chip Level",
+"dek": "Researchers are using engineered materials and hybrid manufacturing to move bulky lenses and quantum circuits onto thin, flat chips.",
+"src": [
+"Breakthrough ‘metalens’ tech could transform medicine — and your phone",
+"Quantum-photonic circuits made at chip size by combining materials"
+],
+"terms": [
+"Metalens",
+"Metamaterials",
+"Photonic circuit",
+"Silicon nitride",
+"Photodetection"
+]
+},
+{
+"d": "2026-12-09-evening",
+"id": "volkswagen-s-31-billion-restructuring-and-the-battle-over-la",
+"t": "Volkswagen's €31 Billion Restructuring and the Battle Over Labor Costs",
+"dek": "Volkswagen is cutting 100,000 jobs to fund its expensive transition to electric vehicles amid fierce global competition.",
+"src": [
+"Volkswagen to spend €3.5 billion on 7,500 job cuts, plans to eliminate 100,000 positions by 2030",
+"Audi layoffs: Volkswagen’s luxury arm plans 12,500 more job cuts, 20% pay reduction amid weak demand"
+],
+"terms": [
+"Operating margin",
+"Severance programme",
+"Internal combustion engine",
+"Net liquidity",
+"Works council"
+]
+},
+{
 "d": "2026-12-08-evening",
 "id": "why-tesla-and-spacex-called-off-their-proposed-mega-merger",
 "t": "Why Tesla and SpaceX Called Off Their Proposed Mega-Merger",
