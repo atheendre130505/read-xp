@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-11-evening",
+  "day": "2026-12-11",
+  "edition": "evening",
+  "stories": 2,
+  "minutes": 5,
+  "headline": "Inside OpenAI's GPT-6.3 Astra Release",
+  "partial": false
+ },
+ {
   "date": "2026-12-10-evening",
   "day": "2026-12-10",
   "edition": "evening",

@@ -1,5 +1,39 @@
 [
 {
+"d": "2026-12-11-evening",
+"id": "inside-openai-s-gpt-6-3-astra-release",
+"t": "Inside OpenAI's GPT-6.3 Astra Release",
+"dek": "A look at the native multimodal architecture and long-running autonomous features introduced in OpenAI's latest flagship model.",
+"src": [
+"OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic",
+"OpenAI says GPT-6.3 Astra now natively understands video and audio"
+],
+"terms": [
+"Multimodal",
+"Token",
+"Alignment",
+"Persistent mode"
+]
+},
+{
+"d": "2026-12-11-evening",
+"id": "nvidia-replaces-chip-sales-with-rentals-to-stem-smuggling",
+"t": "Nvidia Replaces Chip Sales With Rentals to Stem Smuggling",
+"dek": "Nvidia will retain ownership of AI servers delivered to overseas cloud providers to enforce export controls and shut down illegal diversion.",
+"src": [
+"Nvidia trades chip sales for rentals, taking on risks of aging hardware",
+"Jensen Huang plans to tighten Nvidia's grip on AI chips: What changes and why India's Yotta, Neysa could face hurdles",
+"Here is Jensen Huang’s plan to stop Nvidia chip diversion",
+"Nvidia’s China chip-smuggling probe: How Jensen Huang’s Trump ties allegedly slowed US investigations"
+],
+"terms": [
+"Neocloud",
+"Secondary market",
+"Title retention",
+"Hardware depreciation"
+]
+},
+{
 "d": "2026-12-10-evening",
 "id": "why-nscale-paused-its-multibillion-dollar-ai-campus",
 "t": "Why Nscale Paused Its Multibillion-Dollar AI Campus",
