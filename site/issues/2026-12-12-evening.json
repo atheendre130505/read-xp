@@ -1,0 +1,251 @@
+{
+ "date": "2026-12-12-evening",
+ "day": "2026-12-12",
+ "edition": "evening",
+ "generated": "2026-12-13T11:32+05:30",
+ "model": "gemini-3.7-flash",
+ "partial": false,
+ "topics": [
+  {
+   "id": "psych",
+   "name": "Psychology & Mind · Science & Technology",
+   "stories": [
+    {
+     "id": "how-split-second-dopamine-spikes-warp-our-sense-of-time",
+     "title": "How Split-Second Dopamine Spikes Warp Our Sense of Time",
+     "dek": "Direct measurements in awake surgery show rapid dopamine bursts compress brief moments while steady levels improve accuracy.",
+     "kind": "news",
+     "why": "Directly measures the neurochemical basis of how our brains experience split-second timing during awake surgery.",
+     "rating": {
+      "size": 6,
+      "lasting": 7,
+      "growth": 6,
+      "learning": 8,
+      "relevance": 7,
+      "novelty": 8,
+      "solidity": 8
+     },
+     "score": 7.64,
+     "minutes": 2,
+     "words": 329,
+     "sections": [
+      {
+       "heading": "Measuring the brain's clock",
+       "cue": "",
+       "body": "According to a study published in the journal *Brain* and reported by *Neuroscience News*, researchers have recorded human brain chemistry at millisecond speeds to observe how it alters our sense of time. A team led by Wake Forest University and King's College London worked with five Parkinson's disease patients undergoing awake deep brain stimulation surgery. Using fast-scan cyclic voltammetry, an electrochemical technique that recorded chemical fluctuations every 100 milliseconds, the scientists tracked dopamine as participants judged whether flashing circles lasting between 500 and 1,100 milliseconds were short or long."
+      },
+      {
+       "heading": "Two distinct time shifts",
+       "cue": "How did dopamine change what they felt?",
+       "body": "*Neuroscience News* reports that the recordings revealed two distinct effects. When dopamine surged in rapid, sub-second bursts, participants judged the brief intervals as even shorter than they were, effectively compressing their subjective experience of time. Conversely, when dopamine remained steadily elevated across several seconds, participants judged the intervals with noticeably higher accuracy. The researchers also measured serotonin simultaneously and detected no relationship to interval timing, confirming that dopamine alone governed these shifts."
+      },
+      {
+       "heading": "Timing everyday actions",
+       "cue": "Why does this chemical clock matter?",
+       "body": "As senior author Dr. Kenneth Kishida noted, basic human activities—such as judging when to pull into traffic, walking smoothly, or keeping the rhythm of conversation—rely on split-second coordination. Because dopamine circuits progressively erode in Parkinson's disease and are altered in depression and substance use disorders, erratic chemical dynamics could help explain timing and movement difficulties. The researchers also note that measuring these fluctuations may shed light on why external rhythmic cues, like walking to a metronome or music, help some patients bypass faulty internal timing."
+      },
+      {
+       "heading": "Working with internal clocks",
+       "cue": "What should I take from this?",
+       "body": "Because this research was conducted with five surgical patients performing a specialized laboratory task, these findings describe an underlying biological mechanism rather than immediate lifestyle rules. Still, it provides a useful insight: our internal sense of duration is chemically fluid. If you are handling high-stakes tasks where pacing matters—such as public speaking, athletic drills, or quick decision-making—you might consider leaning on objective external benchmarks, like a visual timer or a steady auditory cadence, rather than relying solely on your internal feel for time.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "fluctuations",
+       "hint": "constant changes"
+      },
+      {
+       "word": "voltammetry",
+       "hint": "electrical testing"
+      },
+      {
+       "word": "Conversely",
+       "hint": "on the other hand"
+      },
+      {
+       "word": "mechanism",
+       "hint": "underlying system"
+      },
+      {
+       "word": "governed",
+       "hint": "controlled"
+      },
+      {
+       "word": "erratic",
+       "hint": "unpredictable"
+      },
+      {
+       "word": "cadence",
+       "hint": "steady rhythm"
+      },
+      {
+       "word": "erode",
+       "hint": "slowly break down"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Fast-scan cyclic voltammetry",
+       "meaning": "An electrochemical technique used to measure rapid fluctuations of specific brain chemicals in living tissue every fraction of a second."
+      },
+      {
+       "term": "Dopamine",
+       "meaning": "A chemical messenger in the brain that coordinates movement, motivation, reward processing, and time perception."
+      },
+      {
+       "term": "Deep brain stimulation",
+       "meaning": "A surgical procedure that implants electrical leads into targeted brain regions to help manage movement symptoms in conditions like Parkinson's disease."
+      }
+     ],
+     "ask": [
+      "Does this chemical compression explain why time feels like it flies during exciting or rewarding activities?",
+      "How could measuring dopamine during rhythmic tasks help design better physical therapy for Parkinson's?",
+      "Could future deep brain stimulation devices adjust their electrical pulses based on real-time dopamine timing signals?"
+     ],
+     "sources": [
+      {
+       "title": "Dopamine Spikes Shape How the Human Brain Perceives Time",
+       "url": "https://neurosciencenews.com/dopamine-spikes-time-perception-32480/",
+       "source": "Neuroscience News",
+       "date": "2026-12-11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "econ",
+   "name": "Economics & Finance · Politics & World",
+   "stories": [
+    {
+     "id": "inside-the-india-canada-cepa-trade-pact",
+     "title": "Inside the India-Canada CEPA Trade Pact",
+     "dek": "A breakthrough agreement slashes tariffs and secures energy ties after years of diplomatic chill.",
+     "kind": "news",
+     "why": "This major bilateral trade pact eliminates tariffs on nearly 98% of Canadian lines for Indian goods and aims for $70 billion in trade by 2030.",
+     "rating": {
+      "size": 8,
+      "lasting": 8,
+      "growth": 4,
+      "learning": 7,
+      "relevance": 9,
+      "novelty": 8,
+      "solidity": 9
+     },
+     "score": 7.57,
+     "minutes": 2,
+     "words": 565,
+     "sections": [
+      {
+       "heading": "The Breakthrough",
+       "cue": "",
+       "body": "After years of stalled negotiations and a severe diplomatic freeze in late 2023, India and Canada have concluded talks on a Comprehensive Economic Partnership Agreement (CEPA). According to *Mint*, the two governments announced the pact in December 2026, targeting a near-tripling of annual bilateral trade to **$50 billion by 2030**, with a formal signing planned for 2027.\n\n*Mint* reports that the breakthrough followed leadership changes in Ottawa under Prime Minister Mark Carney and US tariff pressures, which prompted Canada to diversify trade. As reported by *The Economic Times*, Chamber of Indian Trade and Industry (CTI) Chairman Brijesh Goyal noted that concluding negotiations within 12 months was an unusually rapid turnaround for trade agreements of this scale, which typically take five to seven years."
+      },
+      {
+       "heading": "Tariffs and Carve-Outs",
+       "cue": "What did each side actually give up?",
+       "body": "The deal establishes asymmetrical tariff reductions. *Mint* reports that Canada will eliminate duties on **97.77% of tariff lines** (covering 99.64% of trade value), with 97.16% taking effect immediately upon implementation. CTI told *The Economic Times* that Indian exports of textiles, leather, footwear, and jewellery—previously facing tariffs of 18% to 20%—will enter Canada duty-free.\n\nIn exchange, *Mint* notes, India will reduce duties on roughly 84% of tariff lines over five to ten years. Both nations protected sensitive sectors: India completely excluded dairy, poultry, meat, cereals, and select auto parts, while granting Canada access to yellow peas only under a conditional tariff quota. Canada similarly excluded dairy, poultry, and eggs."
+      },
+      {
+       "heading": "Services, Capital, and Minerals",
+       "cue": "Does the deal go beyond physical goods?",
+       "body": "Like the 1994 North American Free Trade Agreement, where cross-border trade spurred broader market integration, this deal extends well beyond physical cargo. *The Economic Times* reports that Canada is opening **111 services sectors**, enabling Indian professionals in IT, engineering, accounting, and management consultancy to work there without an Economic Needs Test.\n\nInvestment and critical inputs are also central. According to *Mint*, Canada pledged significant foreign direct investment over 15 years; if targets are missed after an additional three-year grace period, India may review its tariff concessions. On the resource front, *Mint* reports Canadian nuclear firm Cameco signed a $1.9 billion uranium contract with India, alongside talks on long-term supplies of liquefied natural gas, fertilizer, and critical minerals."
+      },
+      {
+       "heading": "The Non-Tariff Friction",
+       "cue": "What are the hidden risks to watch?",
+       "body": "Lower duties do not guarantee immediate trade surges. Economists told *Mint* that much of India's industrial goods already faced low Canadian tariffs, meaning immediate gains from duty cuts alone may be modest. Former JNU professor Biswajit Dhar warned in *Mint* that Canada could enforce stringent quality, environmental, and labour standards, which risk operating as **non-tariff barriers**.\n\nDhar also observed that Canada's investment commitments are long-term pledges rather than the immediate capital India seeks. Furthermore, *Mint* notes that investment disputes are barred from formal dispute settlement panels and must instead go through a three-tier consultative process reaching ministerial level."
+      },
+      {
+       "heading": "A Framework for Trade",
+       "cue": "How should I evaluate trade deals like this?",
+       "body": "When analyzing any bilateral trade agreement for business planning or investment decisions, consider three practical checks:\n\n* **Audit the negative list first:** High-level percentages like '97% duty-free' sound comprehensive, but governments routinely carve out politically sensitive industries. Confirm whether your specific product codes fall under excluded lines or quota limits.\n* **Budget for compliance, not just tariffs:** Zero-duty access often arrives alongside stricter technical, environmental, and labour rules. Factor in the cost of certification and testing before forecasting margin growth.\n* **Assess supply-chain security:** A trade pact's most durable value often lies in guaranteed access to raw materials and professional mobility rather than lower consumer import prices. Evaluate how secure input channels buffer your business against wider geopolitical bottlenecks.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "asymmetrical",
+       "hint": "unequal"
+      },
+      {
+       "word": "consultative",
+       "hint": "advisory discussion"
+      },
+      {
+       "word": "integration",
+       "hint": "merging together"
+      },
+      {
+       "word": "concessions",
+       "hint": "trade privileges"
+      },
+      {
+       "word": "bilateral",
+       "hint": "two-country"
+      },
+      {
+       "word": "stringent",
+       "hint": "very strict"
+      },
+      {
+       "word": "tariff",
+       "hint": "import tax"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Tariff line",
+       "meaning": "A specific product entry in a national customs schedule that determines the import duty rate applied to that item."
+      },
+      {
+       "term": "Economic Needs Test",
+       "meaning": "A regulatory barrier requiring employers to prove no qualified domestic worker is available before hiring a foreign specialist."
+      },
+      {
+       "term": "Non-tariff barrier",
+       "meaning": "A regulation, standard, quota, or certification requirement that restricts imports without directly levying a tax at the border."
+      },
+      {
+       "term": "Tariff-rate quota",
+       "meaning": "A trade policy that allows a specified quantity of a product to enter at low or zero duty, while imports above that volume face higher tariffs."
+      }
+     ],
+     "ask": [
+      "How could Canadian environmental and labour rules act as non-tariff barriers against Indian goods?",
+      "What specific terms govern the 15-year foreign direct investment pledge made by Canada?",
+      "Which manufacturing hubs in India are expected to see the fastest gains under the zero-duty access?"
+     ],
+     "sources": [
+      {
+       "title": "India-Canada CEPA to open Rs 4.65 lakh crore market for Indian MSMEs: CTI",
+       "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-canada-cepa-to-open-rs-4-65-lakh-crore-market-for-indian-msmes-cti/articleshow/136694530.cms",
+       "source": "The Economic Times · Economy",
+       "date": "2026-12-13"
+      },
+      {
+       "title": "India-Canada CEPA to open ₹4.65 trillion market for Indian MSMEs: CTI",
+       "url": "https://www.business-standard.com/economy/news/india-canada-cepa-to-open-4-65-trillion-market-for-indian-msmes-cti-126121300206_1.html",
+       "source": "Business Standard · Economy",
+       "date": "2026-12-13"
+      },
+      {
+       "title": "Done deal: India and Canada announce free trade agreement",
+       "url": "https://www.livemint.com/economy/india-canada-free-trade-agreement-bilateral-trade-india-exports-11797003524330.html",
+       "source": "Mint · Economy",
+       "date": "2026-12-12"
+      },
+      {
+       "title": "‘Zero-duty preferential access in Canada’: Piyush Goyal highlights CEPA benefits for manufacturers",
+       "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/zero-duty-preferential-access-in-canada-piyush-goyal-highlights-cepa-benefits-for-manufacturers/videoshow/136692936.cms",
+       "source": "The Economic Times · Economy",
+       "date": "2026-12-13"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
