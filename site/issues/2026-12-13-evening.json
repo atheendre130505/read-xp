@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-13-evening",
+ "day": "2026-12-13",
+ "edition": "evening",
+ "generated": "2026-12-14T11:21+05:30",
+ "model": "gemini-3.7-flash",
+ "partial": false,
+ "topics": [
+  {
+   "id": "psych",
+   "name": "Science & Technology · Psychology & Mind",
+   "stories": [
+    {
+     "id": "psilocybin-triggers-a-temporary-energy-surge-to-rewire-brain",
+     "title": "Psilocybin Triggers a Temporary Energy Surge to Rewire Brain Circuits",
+     "dek": "A study in mice reveals how psilocybin mobilizes cellular powerhouses to fuel structural remodeling in the prefrontal cortex.",
+     "kind": "news",
+     "why": "It uncovers the specific cellular fuel and biological mechanisms driving neuroplasticity after psychedelic intervention.",
+     "rating": {
+      "size": 6,
+      "lasting": 7,
+      "growth": 6,
+      "learning": 8,
+      "relevance": 7,
+      "novelty": 8,
+      "solidity": 8
+     },
+     "score": 7.64,
+     "minutes": 2,
+     "words": 253,
+     "sections": [
+      {
+       "heading": "The metabolic cost",
+       "cue": "",
+       "body": "According to *Neuroscience News*, a study published in the *Journal of Psychopharmacology* by researchers at Columbia and McGill universities reports that psilocybin temporarily boosts cellular energy in the brain. Rewiring synapses and neural circuits is biologically demanding, requiring substantial fuel. In mice given a single dose of psilocybin, activity in mitochondrial respiratory complexes I, II, and IV inside the medial prefrontal cortex rose by 30% to 37% at 24 hours, before subsiding to baseline levels by 72 hours."
+      },
+      {
+       "heading": "Cellular fuel lines",
+       "cue": "How does that energy surge work?",
+       "body": "Using single-cell sequencing, the researchers found that distinct populations of brain cells did not respond uniformly; each cell type recalibrated its mitochondrial energy machinery in its own way. Psilocybin also elevated blood levels of GDF15, a signaling protein that mobilizes energy stores across the body for cellular repair. Senior author Dr. Martin Picard noted that this systemic signal suggests the compound coordinates whole-body energy to support brain remodeling, though he cautioned that human trials are still needed to confirm whether this metabolic shift drives therapeutic recovery."
+      },
+      {
+       "heading": "Budgeting your energy",
+       "cue": "What should I take from this?",
+       "body": "While these findings come from mice, they offer a grounded perspective on cognitive change: neuroplasticity carries a measurable biological cost. Reconfiguring brain circuits—whether you are processing trauma in therapy, learning a complex skill, or breaking entrenched habits—requires genuine metabolic fuel. You might consider treating intensive personal change as a physical project. If you are entering a demanding period of mental or emotional restructuring, actively protect your physical baseline: keep regular sleep hours, maintain stable nutrition, and reduce unnecessary stressors so your brain has the reserves it needs to adapt.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "medial prefrontal cortex",
+       "hint": "front brain area"
+      },
+      {
+       "word": "mitochondrial",
+       "hint": "cell energy"
+      },
+      {
+       "word": "recalibrated",
+       "hint": "adjusted"
+      },
+      {
+       "word": "psilocybin",
+       "hint": "magic mushroom compound"
+      },
+      {
+       "word": "entrenched",
+       "hint": "deeply fixed"
+      },
+      {
+       "word": "subsiding",
+       "hint": "dropping back"
+      },
+      {
+       "word": "metabolic",
+       "hint": "energy-related"
+      },
+      {
+       "word": "synapses",
+       "hint": "brain cell connections"
+      },
+      {
+       "word": "systemic",
+       "hint": "body-wide"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Mitochondria",
+       "meaning": "Microscopic structures inside cells that convert nutrients into usable chemical energy."
+      },
+      {
+       "term": "Neuroplasticity",
+       "meaning": "The brain's ability to reorganize, grow, and alter its synaptic connections."
+      },
+      {
+       "term": "Medial prefrontal cortex",
+       "meaning": "A brain region involved in decision-making, mood regulation, and cognitive flexibility."
+      },
+      {
+       "term": "GDF15",
+       "meaning": "A stress-response signaling protein in the blood that mobilizes whole-body energy reserves for cellular repair."
+      }
+     ],
+     "ask": [
+      "Does this same mitochondrial surge occur in human brains after taking psilocybin?",
+      "Could measuring GDF15 levels help clinicians predict which patients respond best to psychedelic therapy?",
+      "Do other psychedelic substances, like ibogaine or LSD, trigger similar metabolic shifts?"
+     ],
+     "sources": [
+      {
+       "title": "Psilocybin Boosts Mitochondrial Energy to Fuel Neural Rewiring",
+       "url": "https://neurosciencenews.com/psilocybin-mitochondria-neurons-32486/",
+       "source": "Neuroscience News",
+       "date": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
