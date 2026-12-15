@@ -1,5 +1,57 @@
 [
 {
+"d": "2026-12-14-evening",
+"id": "why-ai-predictions-aren-t-always-scientific-explanations",
+"t": "Why AI Predictions Aren't Always Scientific Explanations",
+"dek": "Understanding the difference between AlphaFold's pattern-matching success and the deep physics of how proteins fold.",
+"src": [
+"Structural limits"
+],
+"terms": [
+"Anfinsen’s dogma",
+"Levinthal’s paradox",
+"X-ray crystallography",
+"Pattern matching",
+"Polypeptide"
+]
+},
+{
+"d": "2026-12-14-evening",
+"id": "us-and-india-sign-interim-trade-deal-targeting-500-billion",
+"t": "US and India Sign Interim Trade Deal Targeting $500 Billion",
+"dek": "A preliminary pact signed in Miami sets a bilateral trade target, commits India to aircraft purchases, and preserves key domestic farm protections.",
+"src": [
+"US signs trade deals with Vietnam and India at G20",
+"India-US agree to trade deal, targeting $500 bln trade by 2030 - Reuters",
+"India says US trade deal will benefit textiles, drugs, farm exports - Reuters",
+"India and US sign interim trade deal, eye $500 billion target by 2030"
+],
+"terms": [
+"interim trade agreement",
+"tariff",
+"bilateral trade",
+"genetically modified foods"
+]
+},
+{
+"d": "2026-12-14-evening",
+"id": "nvidia-eases-payment-terms-to-keep-ai-giants-buying",
+"t": "Nvidia Eases Payment Terms to Keep AI Giants Buying",
+"dek": "Nvidia is offering extended financing to major clients like Amazon to help them manage massive AI infrastructure costs.",
+"src": [
+"Nvidia offers Amazon up to a year to pay for AI chips, FT reports - Reuters",
+"Nvidia offers Amazon up to a year to pay for AI chips: FT",
+"Nvidia offers Amazon extended payment window of up to a year for AI chips, Meta gets 90 days; here's why"
+],
+"terms": [
+"Capital expenditure",
+"Graphics Processing Units (GPUs)",
+"Accounts receivable",
+"Days sales outstanding (DSO)",
+"Hyperscalers"
+]
+},
+{
 "d": "2026-12-13-evening",
 "id": "psilocybin-triggers-a-temporary-energy-surge-to-rewire-brain",
 "t": "Psilocybin Triggers a Temporary Energy Surge to Rewire Brain Circuits",

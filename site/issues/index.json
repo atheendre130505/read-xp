@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-14-evening",
+  "day": "2026-12-14",
+  "edition": "evening",
+  "stories": 3,
+  "minutes": 6,
+  "headline": "Why AI Predictions Aren't Always Scientific Explanations",
+  "partial": false
+ },
+ {
   "date": "2026-12-13-evening",
   "day": "2026-12-13",
   "edition": "evening",
