@@ -15,18 +15,18 @@ const I = {   // line icons (no emoji anywhere)
 };
 
 // ───────── storage (device only) ─────────
-const DEF = { settings: { theme: "auto", font: "source", fs: 19, ruler: true, bionic: false, hints: true, awake: true, key: "", groq: "", ntfy: "", sync: "", syncRepo: "atheendre130505/read-xp-sync", model: "", rulerPos: 0.3 },
+const DEF = { settings: { theme: "auto", font: "source", fs: 19, ruler: true, bionic: false, hints: true, awake: true, key: "", groq: "", sync: "", model: "", rulerPos: 0.3 },
               progress: {}, chats: {} };
 let S;
 try { const raw = JSON.parse(localStorage.getItem("rxp") || "{}");
       S = { ...structuredClone(DEF), progress: raw.progress || {}, chats: raw.chats || {}, settings: { ...DEF.settings, ...(raw.settings || {}) } }; }
 catch { S = structuredClone(DEF); }
 // Two Read windows on one device share this storage: never let one window's save wipe what the other set up
-// (keys, sync link) or read. Adopt the other window's keys and reads before writing.
+// (keys) or read. Adopt the other window's keys and reads before writing.
 function adoptStored() {
   try {
     const o = JSON.parse(localStorage.getItem("rxp") || "{}");
-    for (const k of ["sync", "syncRepo", "key", "groq", "ntfy"]) if (o.settings?.[k] && !S.settings[k]) S.settings[k] = o.settings[k];
+    for (const k of ["sync", "key", "groq"]) if (o.settings?.[k] && !S.settings[k]) S.settings[k] = o.settings[k];
     if ((o.settings?.newsSeen || "") > (S.settings.newsSeen || "")) S.settings.newsSeen = o.settings.newsSeen;
     const cut = new Date(Date.now() - 14 * 864e5).toLocaleDateString("en-CA");
     for (const [k, p] of Object.entries(o.progress || {})) {
@@ -40,129 +40,16 @@ function adoptStored() {
 const save = () => { adoptStored(); try { localStorage.setItem("rxp", JSON.stringify(S)); } catch {} };
 addEventListener("storage", e => { if (e.key === "rxp") adoptStored(); });
 const todayKey = () => new Date().toLocaleDateString("en-CA");
-S.rr ||= {};                                               // stories read on your other devices (short hashes)
 (function prune() {                                        // forget stories older than two weeks
   const cut = new Date(Date.now() - 14 * 864e5).toLocaleDateString("en-CA");
   for (const k of Object.keys(S.progress)) if (/^\d{4}-\d\d-\d\d/.test(k) && k.slice(0, 10) < cut) { delete S.progress[k]; delete S.chats[k]; }
-  for (const [h, at] of Object.entries(S.rr)) if (Date.now() - at > 14 * 864e5) delete S.rr[h];
 })();
 
 const h36 = k => { let h = 5381; for (let i = 0; i < k.length; i++) h = (h * 33 ^ k.charCodeAt(i)) >>> 0; return h.toString(36); };
 
-// Phone and laptop stay in step through a small database (Supabase project "read-xp-sync"), with no setup on any
-// device: for every story, how far you've got, exactly where you are, and whether you've read it. Each device sends
-// its changes within a few seconds and checks for the other's every 15 s while open, and at once when you come back.
-// The server merges: "read" is never undone, the furthest section wins, the newer place wins. The key below is
-// Supabase's public site key (meant to live in page code); it can read, and write only through that merge.
+// Your place and what you've read are kept in this browser (Read's laptop window and any Read tab share them).
 const VERSION_N = (document.currentScript?.src.match(/v=(\d+)/) || [])[1];
-const SB = "https://nnaurcreujedzmehadom.supabase.co", SBK = "sb_publishable_65MKC44yF7_IlH10WgmLnA_WjbQo9kP";
-const touch = p => { p.t = Date.now(); sync.soon(); };
-const DEVICE = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? "phone" : "laptop";
-const sync = {
-  dev: {},                              // when each device last sent (so a silent device can be spotted)
-  since: "", sent: {}, dirty: false, busy: null, timer: null, last: 0, err: "",
-  on: () => true,
-  hdr: { apikey: SBK },
-  mine() {
-    const out = {};
-    for (const [k, p] of Object.entries(S.progress)) if (/^\d{4}-\d\d-\d\d/.test(k))
-      out[k] = { sec: p.sec || 1, done: !!p.done, at: p.at || 0, place: p.place || null, t: p.t || 0 };
-    return out;
-  },
-  merge(remote) {                       // returns the story keys that changed here
-    const cut = new Date(Date.now() - 14 * 864e5).toLocaleDateString("en-CA"), changed = new Set();
-    for (const [k, r] of Object.entries(remote || {})) {
-      if (k.slice(0, 10) < cut) continue;
-      const l = S.progress[k];
-      if (!l) { S.progress[k] = { ...r }; changed.add(k); continue; }
-      if ((r.t || 0) > (l.t || 0)) {
-        if (r.sec > (l.sec || 1) || JSON.stringify(r.place) !== JSON.stringify(l.place)) changed.add(k);
-        l.place = r.place; l.t = r.t;
-      }
-      if (r.sec > (l.sec || 1)) { l.sec = r.sec; changed.add(k); }
-      if (r.done && !l.done) { l.done = true; l.at = r.at; changed.add(k); }
-    }
-    if (changed.size) save();
-    return changed;
-  },
-  async pull() {
-    if (this.busy) await this.busy.catch(() => {});
-    const first = !this.since;
-    const q = first ? "" : `&updated_at=gt.${encodeURIComponent(this.since)}`;
-    let r, m;
-    try {
-      [r, m] = await Promise.all([
-        fetch(`${SB}/rest/v1/progress?select=key,sec,done,at,place,t,updated_at&order=updated_at.asc${q}`, { cache: "no-store", headers: this.hdr }),
-        fetch(`${SB}/rest/v1/meta?select=k,v`, { cache: "no-store", headers: this.hdr })]);
-    } catch (e) { this.err = "net"; throw e; }
-    if (!r.ok) { this.err = "net"; throw new Error(r.status); }
-    const rows = await r.json(), meta = m.ok ? await m.json() : [];
-    this.last = Date.now(); this.err = "";
-    const remote = {};
-    for (const x of rows) {
-      remote[x.key] = { sec: x.sec, done: x.done, at: x.at, place: x.place, t: x.t };
-      this.sent[x.key] = JSON.stringify(remote[x.key]);          // the server already has this
-      if (x.updated_at > this.since) this.since = x.updated_at;
-    }
-    for (const { k, v } of meta) {
-      if (k === "dev") this.dev = v || {};
-      if (k === "news" && typeof v === "string" && v > (S.settings.newsSeen || "")) { S.settings.newsSeen = v; save(); }   // announced there
-    }
-    const changed = this.merge(remote);
-    const mine = this.mine();                                   // send what only this device knows (and, at first, say it's here)
-    if (first || Object.entries(mine).some(([k, v]) => this.sent[k] !== JSON.stringify(v))) this.soon();
-    return changed;
-  },
-  soon(ms = 3000) { this.dirty = true; clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), ms); },
-  push(final = false) {
-    if (!this.dirty) return Promise.resolve();
-    clearTimeout(this.timer);
-    const run = async () => {
-      this.dirty = false;
-      const mine = this.mine();
-      const rows = Object.entries(mine).filter(([k, v]) => this.sent[k] !== JSON.stringify(v)).map(([k, v]) => ({ key: k, ...v }));
-      const r = await fetch(`${SB}/rest/v1/rpc/readxp_put`, { method: "POST", keepalive: final, headers: { ...this.hdr, "Content-Type": "application/json" },
-        body: JSON.stringify({ rows, news: S.settings.newsSeen || null, dev: { [DEVICE]: { at: Date.now(), v: VERSION_N } } }) });
-      if (!r.ok) throw new Error(r.status);
-      for (const x of rows) this.sent[x.key] = JSON.stringify(mine[x.key]);
-      this.last = Date.now(); this.err = "";
-    };
-    return (this.busy = run().catch(() => { this.dirty = true; this.err = "net"; this.timer = setTimeout(() => this.push(), 30000); })   // offline: try again
-      .finally(() => { this.busy = null; }));
-  },
-  async check() {                       // look for the other device's changes and show them
-    if (!this.on() || document.visibilityState !== "visible") return;
-    let changed;
-    try { changed = await this.pull(); } catch { return; }
-    if (!changed.size) return;
-    if (location.hash.startsWith("#/settings")) return;
-    if (!R) return route();
-    if ($("#q")?.value.trim() || $("#askpill:not([hidden])")) return;               // don't pull the page from under you
-    if (changed.has(R.key) && R.p.done && !R.wasDone) return (location.hash = "#/");  // read elsewhere: on to the next
-    const up = await nextUp();
-    if (up && pkey(up.date, up.s) !== R.key && !R.p.done)                             // you opened another story there
-      return location.replace(`#/read/${up.date}/${encodeURIComponent(up.s.id)}`);
-    if (changed.has(R.key)) return route();                                           // moved on in this story there
-    R.togo = (await readingQueue()).length; R.next = R.p.done ? up : R.next; drawBottom();
-  },
-};
-setInterval(() => sync.check(), 15000);
-
-// setup link: #setup=<base64 {k: gemini key, t: ntfy topic}>. The fragment never reaches any server.
-(function setupFromLink() {
-  const m = location.hash.match(/setup=([^&]+)/);
-  if (!m) return;
-  try {
-    const cfg = JSON.parse(atob(decodeURIComponent(m[1]).replace(/-/g, "+").replace(/_/g, "/")));
-    if (cfg.k) S.settings.key = cfg.k;
-    if (cfg.g) S.settings.groq = cfg.g;
-    if (cfg.t) S.settings.ntfy = cfg.t;
-    if (cfg.s) S.settings.sync = cfg.s;
-    if (cfg.r) S.settings.syncRepo = cfg.r;
-    save(); setTimeout(() => toast("Set up on this device"), 400);
-  } catch { setTimeout(() => toast("That setup link didn't work"), 400); }
-  history.replaceState(null, "", location.pathname + "#/");
-})();
+const touch = p => { p.t = Date.now(); };
 
 // ───────── look ─────────
 // "auto": dark between 7 pm and 7 am, light in the day
@@ -241,7 +128,7 @@ async function nextUp() { return (await readingQueue())[0] || null; }
 const editionName = iss => iss.day ? new Date(iss.day + "T12:00").toLocaleDateString(undefined, { weekday: "long" })
   + (iss.edition ? ` ${iss.edition}` : "") : "Sample";
 const pkey = (date, s) => `${date}/${s.id}`;
-const isRead = (date, s) => !!S.progress[pkey(date, s)]?.done || !!S.rr[h36(pkey(date, s))];
+const isRead = (date, s) => !!S.progress[pkey(date, s)]?.done;
 const outlets = s => s.sources.map(x => x.source.split(" · ")[0]).filter((v, k, a) => a.indexOf(v) === k);
 const kindLabel = k => ({ news: "Report", analysis: "Analysis", research: "New research" }[k] || k);
 
@@ -311,11 +198,11 @@ async function renderReader(date, id) {
   const newest = Math.max(0, ...Object.entries(S.progress).filter(([k, x]) => k !== pkey(date, s) && !x.done).map(([, x]) => x.t || 0));
   if (!p.done && (p.t || 0) <= newest) touch(p);            // this is now the story you're on: your other device follows
   save();
-  R = { date, iss, s, p, wasDone: !!p.done, togo: (await readingQueue()).length, next: p.done ? await nextUp() : null, key: pkey(date, s), pos: i + 1, total: list.length, used: new Set() };
+  R = { date, iss, s, p, wasDone: !!p.done, next: p.done ? await nextUp() : null, key: pkey(date, s), pos: i + 1, total: list.length, used: new Set() };
   attached = "";
   document.body.classList.add("reading"); wake(true);
   app.innerHTML = `<div class="bar"><div class="in"><a class="ib" href="#/settings" aria-label="Settings">${I.gear}</a>
-      <div class="mid">${esc(s.topic.name)}</div>${sync.on() && sync.err !== "key" ? "" : `<a class="nosync" href="#/settings">Not syncing</a>`}<div class="right" id="left"></div>
+      <div class="mid">${esc(s.topic.name)}</div><div class="right" id="left"></div>
       ${p.done ? "" : `<button class="installbtn" data-act="mark">Mark as read</button>`}</div><div class="prog"><i id="prog"></i></div></div>
     <article class="story">
       <div class="kicker">${esc(s.topic.name)}</div>
@@ -442,9 +329,9 @@ function setPlace() {
   if (old && old.k === pl.k && Math.abs(old.f - pl.f) < 0.02) return;
   R.p.place = pl; save(); touch(R.p);
 }
-const leaving = () => { setPlace(); sync.push(true); };
+const leaving = () => setPlace();
 addEventListener("pagehide", leaving);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leaving(); else sync.check(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leaving(); });
 function restorePlace() {
   const pl = R.p.place;
   R.settle = Date.now() + 1500;
@@ -468,15 +355,14 @@ function cont() {
 }
 function markRead(key) {
   const p = (S.progress[key] ||= { sec: 1 });
-  if (!p.done) { p.done = true; p.at = Date.now(); save(); touch(p); sync.soon(300); }
+  if (!p.done) { p.done = true; p.at = Date.now(); touch(p); save(); }
 }
 let justFinished = null;                                   // the story you just finished stays on screen (its end page)
-async function finish() { justFinished = R.key; markRead(R.key); await sync.push(); R.next = await nextUp(); drawBottom(); setTimeout(() => scrollToEl($("#end")), 60); }
+async function finish() { justFinished = R.key; markRead(R.key); R.next = await nextUp(); drawBottom(); setTimeout(() => scrollToEl($("#end")), 60); }
 async function markAndNext() {
   markRead(R.key);
-  await sync.push();                                         // send it now, so your other device drops it too
   const n = await nextUp();
-  toast(!sync.on() ? "Marked as read on this device only (not syncing)" : sync.dirty ? "Marked as read; will sync when online" : "Marked as read");
+  toast("Marked as read");
   location.hash = n ? `#/read/${n.date}/${encodeURIComponent(n.s.id)}` : "#/";
 }
 
@@ -495,7 +381,7 @@ document.addEventListener("selectionchange", () => {
     selQuote = text; selSec = +sec.dataset.sec;
     const rc = sel.getRangeAt(0).getBoundingClientRect();
     pill.style.left = Math.min(innerWidth - 90, Math.max(90, rc.left + rc.width / 2)) + "px";
-    const below = rc.bottom + 52;                    // under the selection, clear of the phone's own copy menu
+    const below = rc.bottom + 52;                    // just under the selection
     pill.style.top = (below < innerHeight - 200 ? below : Math.max(70, rc.top - 52)) + "px";
     pill.hidden = false;
   }, 250);
@@ -512,7 +398,7 @@ function updateSend() { $("#send").disabled = !$("#q").value.trim(); }
 function bindComposer() {
   const q = $("#q");
   q.addEventListener("input", () => { q.style.height = "auto"; q.style.height = Math.min(150, q.scrollHeight) + "px"; updateSend(); });
-  q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); ask(q.value); } });
+  q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(q.value); } });
   $("#composer").addEventListener("submit", e => { e.preventDefault(); ask(q.value); });
 }
 
@@ -644,7 +530,7 @@ function renderSettings() {
     <div class="row"><label>Theme<small>Auto turns dark from 7 pm to 7 am</small></label>${seg("theme", [["auto", "Auto"], ["light", "Light"], ["sepia", "Sepia"], ["dark", "Dark"]])}</div>
     <div class="row"><label>Typeface</label>${seg("font", [["source", "Serif"], ["literata", "Literata"], ["atkinson", "Atkinson"]])}</div>
     <div class="row"><label>Text size<small>${st.fs}px</small></label><div class="seg"><button data-fs="-1">A−</button><button data-fs="1">A+</button></div></div>
-    <div class="row"><label>Reading ruler<small>A clear band at eye level; tap any line to move it</small></label>${sw("ruler")}</div>
+    <div class="row"><label>Reading ruler<small>A clear band at eye level; click any line to move it</small></label>${sw("ruler")}</div>
     <div class="row"><label>Word hints<small>Short meanings above harder words, like Kindle's Word Wise</small></label>${sw("hints")}</div>
     <div class="row"><label>Fixation bold<small>Bolds the start of each word. The evidence for it is weak; keep it only if you like it.</small></label>${sw("bionic")}</div>
     <div class="row"><label>Keep the screen on while reading</label>${sw("awake")}</div>
@@ -654,14 +540,12 @@ function renderSettings() {
       <input class="field" id="groq" type="password" autocomplete="off" placeholder="gsk_…" value="${esc(st.groq || "")}"></div>
     <div class="row" style="display:block"><label>Gemini API key (optional backup)<small>Free from Google AI Studio.</small></label>
       <input class="field" id="key" type="password" autocomplete="off" placeholder="AIza…" value="${esc(st.key)}"></div>
-    <h3>Ten o'clock reminder</h3>
-    ${st.ntfy ? `<p class="note">Install the free ntfy app, then subscribe below. Each morning at ten it tells you what's in the issue; tapping it opens Read.</p>
-      <p><a class="btn" href="ntfy://ntfy.sh/${esc(st.ntfy)}">Subscribe in ntfy</a> <button class="btn" data-act="copy-topic">Copy topic</button></p>`
-      : `<p class="note">Open your setup link on this device to turn on the reminder.</p>`}
-    <h3>Phone and laptop</h3>
-    <p class="note" id="syncnote">${sync.err ? "Offline right now; changes will be sent when you're back online."
-      : sync.last ? `Your place and what you've read follow you on every device automatically (checked ${Math.max(0, Math.round((Date.now() - sync.last) / 1000))} s ago).`
-      : "Your place and what you've read follow you on every device automatically."}</p>
+    <h3>New stories</h3>
+    <p class="note">${!("Notification" in window) ? "This browser can't show notifications; new stories still appear in a popup inside Read."
+      : Notification.permission === "granted" ? "When new stories come in while Read is open, you get a laptop notification with the best one."
+      : Notification.permission === "denied" ? "Notifications are blocked for Read in this browser's site settings; new stories still appear in a popup inside Read."
+      : "New stories appear in a popup inside Read. Turn on laptop notifications to hear about them while Read is in the background."}</p>
+    ${"Notification" in window && Notification.permission === "default" ? `<p><button class="btn" data-act="notify">Turn on laptop notifications</button></p>` : ""}
     <h3>9 PM stories on time</h3>
     <div class="row" style="display:block"><label>GitHub key (optional)<small>With "Actions: Read and write" on read-xp, opening Read after 9 PM starts the night's stories if GitHub hasn't yet.</small></label>
       <input class="field" id="synckey" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(st.sync || "")}"></div>
@@ -693,7 +577,7 @@ document.addEventListener("click", e => {
     case "finish": return finish();
     case "mark": return markAndNext();
     case "detach": attached = ""; $("#att").innerHTML = ""; return;
-    case "copy-topic": navigator.clipboard?.writeText(S.settings.ntfy); return toast("Copied");
+    case "notify": Notification.requestPermission().then(() => renderSettings()); return;
     case "reset": if (confirm("Clear what you've read and your questions on this device?")) { S.progress = {}; S.chats = {}; try { localStorage.setItem("rxp", JSON.stringify(S)); } catch {} toast("Cleared"); renderSettings(); } return;
   }
 });
@@ -711,21 +595,33 @@ async function checkVersion() {
   try {
     const v = ((await (await fetch("./?check=" + Date.now(), { cache: "no-store" })).text()).match(/app\.js\?v=(\d+)/) || [])[1];
     if (!v || v === VERSION || $("#q")?.value.trim()) return;
-    setPlace(); await sync.push(true); location.reload();
+    setPlace(); location.reload();
   } catch {}
 }
 setInterval(checkVersion, 60000);
 document.addEventListener("visibilitychange", () => setTimeout(checkVersion, 1500));
 navigator.serviceWorker?.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
-// ask the browser to keep this site's storage (the sync key, your place) instead of clearing it when space runs low,
-// so a device stays linked once linked
+// ask the browser to keep this site's storage (your place, what you've read, your keys) instead of clearing it
 navigator.storage?.persist?.().catch(() => {});
 window.caches?.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
-// open where you actually are: get the other device's latest first (but never wait more than a few seconds)
-Promise.race([sync.pull().catch(() => {}), new Promise(r => setTimeout(r, 4000))]).finally(() => loadIndex().then(route).then(nightly).then(newsCheck));
+// once: bring over what was marked read on the phone (from the old phone/laptop sync database), then never again
+async function importPhoneReads() {
+  if (S.settings.phoneImported) return;
+  try {
+    const k = "sb_publishable_65MKC44yF7_IlH10WgmLnA_WjbQo9kP";
+    const r = await fetch("https://nnaurcreujedzmehadom.supabase.co/rest/v1/progress?select=key,at&done=eq.true", { headers: { apikey: k }, cache: "no-store" });
+    if (!r.ok) return;                                   // try again next time Read opens
+    for (const x of await r.json()) {
+      const p = (S.progress[x.key] ||= { sec: 1 });
+      if (!p.done) { p.done = true; p.at = x.at || Date.now(); }
+    }
+    S.settings.phoneImported = true; save();
+  } catch {}
+}
+Promise.race([importPhoneReads(), new Promise(r => setTimeout(r, 4000))]).finally(() => loadIndex().then(route).then(nightly).then(newsCheck));
 
 // GitHub starts its own 9 PM schedule hours late, so opening Read after 9 PM starts tonight's run itself if it
-// hasn't happened yet (once per evening per device, retried after 45 min). Uses the GitHub key in Settings, which needs
+// hasn't happened yet (once per evening, retried after 45 min). Uses the GitHub key in Settings, which needs
 // "Actions: read and write" on read-xp for this; without it nothing happens and GitHub's schedule still runs.
 const SITE_REPO = "atheendre130505/read-xp";
 let nightlyErr = "";
@@ -748,19 +644,15 @@ async function nightly() {
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(() => loadIndex().then(nightly).then(newsCheck), 2000); });
 
-// New stories: one popup per new batch, for its best story, on whichever device sees it first. The batch is marked
-// as announced in the sync file, so the other device doesn't show it again.
+// New stories: one popup per new batch, for its best story; if Read is in the background, a laptop notification too.
 const edKey = e => (e.day || e.date.slice(0, 10)) + (e.edition === "evening" ? "-2" : "-1");
 async function newsCheck() {
-  if (document.visibilityState !== "visible") return;
   const idx = await getJSON("issues/index.json").catch(() => null);
   if (!idx?.length || idx[0].date === "sample") return;
   const e = idx[0], k = edKey(e);
-  if (!S.settings.newsSeen) { S.settings.newsSeen = k; save(); sync.soon(); return; }   // first visit: what's here isn't news
+  if (!S.settings.newsSeen) { S.settings.newsSeen = k; save(); return; }   // first visit: what's here isn't news
   if (k <= S.settings.newsSeen) return;
-  await sync.pull().catch(() => {});
-  if (k <= S.settings.newsSeen) return;                                                // the other device showed it
-  S.settings.newsSeen = k; save(); sync.soon(500);
+  S.settings.newsSeen = k; save();
   INDEX = idx;
   const iss = await getJSON(`issues/${e.date}.json`).catch(() => null);
   if (!iss) return;
@@ -777,5 +669,9 @@ async function newsCheck() {
     if (ev.target.closest("a,.x")) el.remove();
   });
   document.body.append(el);
+  if (document.visibilityState !== "visible" && window.Notification?.permission === "granted") {
+    const n = new Notification("New in Read", { body: best.title, icon: "icon.png", tag: "readxp-new" });
+    n.onclick = () => { window.focus(); el.querySelector("a").click(); n.close(); };
+  }
 }
 setInterval(newsCheck, 60000);

@@ -2,7 +2,7 @@
 
   feeds  ->  candidates (recent, unseen)  ->  the LLM picks the most important stories per topic
          ->  full text of each story's sources  ->  the LLM writes a deep, story-driven piece
-         ->  site/issues/<date>-<morning|evening>.json (+ index.json)  ->  a phone notification (ntfy) if any stories were written
+         ->  site/issues/<date>-<morning|evening>.json (+ index.json)  ->  the app shows new stories (laptop notification while Read is open)
 
 Run:  GEMINI_API_KEY=... python pipeline/build.py [--site site] [--topics econ,philo] [--stories 1]
 """
@@ -506,7 +506,7 @@ KEY_NAMES = {"gemini": ("Gemini", "aistudio.google.com/apikey"), "groq": ("Groq"
 
 
 def alert_keys(site_url, failed=False):
-    """Phone notification when a key's free quota ran out or a key stopped working (once per run)."""
+    """Notification (only if NTFY_TOPIC is set; it isn't any more) when a key ran out or stopped working."""
     topic = os.environ.get("NTFY_TOPIC")
     lines = []
     for prov, what in llm.problems.items():
@@ -526,18 +526,6 @@ def alert_keys(site_url, failed=False):
                                    "Tags": "warning", "Priority": "high", "Click": site_url})
         except requests.RequestException:
             pass
-
-
-def remind(issue, site_url):
-    """One phone notification, right away, only when new stories were written: the best one's title, no counts."""
-    topic = os.environ.get("NTFY_TOPIC")
-    stories = [s for t in issue["topics"] for s in t["stories"]]
-    if not topic or not stories:
-        return
-    best = max(stories, key=lambda s: s.get("score") or 0)
-    r = requests.post(f"https://ntfy.sh/{topic}", data=best["title"].encode(), timeout=20,
-                      headers={"Title": "New in Read", "Tags": "books", "Click": site_url})
-    print("notified:", r.status_code)
 
 
 def rate_existing(out_dir):
@@ -816,7 +804,6 @@ def main():
     print(f"\nissue {date}: {n_stories} stories", flush=True)
     prune(out_dir)                                        # after every run: older stories below the bar go
     alert_keys(site_url)
-    remind(issue, site_url)                               # one notification: new stories are in
 
 
 if __name__ == "__main__":

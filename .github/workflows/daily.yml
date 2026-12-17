@@ -5,7 +5,7 @@ on:
     # The real 9 PM start comes from an outside timer (cron-job.org -> workflow_dispatch with nightly=true),
     # because GitHub starts its own scheduled runs hours late. These two stay as backups; a run that finds
     # tonight's stories already written stops at once.
-    - cron: "30 15 * * *"      # 21:00 IST: the day's stories (a phone notification if any were written)
+    - cron: "30 15 * * *"      # 21:00 IST: the day's stories
     - cron: "47 16 * * *"      # 22:17 IST: backup, in case GitHub skips the 21:00 run
   workflow_dispatch:             # "Run workflow" button: build an issue now
     inputs:
@@ -42,7 +42,6 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           SCHEDULED: ${{ github.event_name == 'schedule' || inputs.nightly == true }}
         run: |
