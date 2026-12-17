@@ -138,9 +138,9 @@
   "date": "2026-11-28-evening",
   "day": "2026-11-28",
   "edition": "evening",
-  "stories": 3,
-  "minutes": 6,
-  "headline": "Wearable Data Links Sleep Stages to Dozens of Disease Risks",
+  "stories": 1,
+  "minutes": 2,
+  "headline": "Global Fashion Brands Shift Millions in Orders From Bangladesh to India",
   "partial": false
  },
  {
@@ -165,72 +165,45 @@
   "date": "2026-11-25-evening",
   "day": "2026-11-25",
   "edition": "evening",
-  "stories": 5,
-  "minutes": 35,
-  "headline": "Stanford AI Scans Reveal Three Hidden Brain Types for ADHD and Anxiety",
-  "partial": false
- },
- {
-  "date": "2026-11-24-evening",
-  "day": "2026-11-24",
-  "edition": "evening",
-  "stories": 1,
-  "minutes": 6,
-  "headline": "Researchers Identify 'Circadian Depression' Linked to Internal Body Clock Disruption",
+  "stories": 3,
+  "minutes": 20,
+  "headline": "The FCC's Billion-Dollar Bet on Orbital AI Data Centers",
   "partial": false
  },
  {
   "date": "2026-11-23-evening",
   "day": "2026-11-23",
   "edition": "evening",
-  "stories": 10,
-  "minutes": 48,
-  "headline": "How Moral Anger Lowers Our Guard Against Online Misinformation",
-  "partial": false
- },
- {
-  "date": "2026-11-22-evening",
-  "day": "2026-11-22",
-  "edition": "evening",
-  "stories": 1,
-  "minutes": 5,
-  "headline": "India and the European Union Prepare to Sign Landmark Free Trade Pact",
+  "stories": 7,
+  "minutes": 26,
+  "headline": "Tobacco Plants Engineered to Make Taxol",
   "partial": false
  },
  {
   "date": "2026-11-21-evening",
   "day": "2026-11-21",
   "edition": "evening",
-  "stories": 2,
-  "minutes": 11,
-  "headline": "How Early Life Stress Rewires the Brain's Stress Response",
+  "stories": 1,
+  "minutes": 6,
+  "headline": "Why UN Talks on Regulating 'Killer Robots' Just Collapsed",
   "partial": false
  },
  {
   "date": "2026-11-20-evening",
   "day": "2026-11-20",
   "edition": "evening",
-  "stories": 3,
-  "minutes": 16,
-  "headline": "Inside Wall Street's $4 Trillion Tech and AI Selloff",
-  "partial": false
- },
- {
-  "date": "2026-11-20-morning",
-  "day": "2026-11-20",
-  "edition": "morning",
   "stories": 2,
-  "minutes": 7,
-  "headline": "Four Insula Regions Explain Pain, Emotion, and Placebo",
+  "minutes": 9,
+  "headline": "Inside Wall Street's $4 Trillion Tech and AI Selloff",
   "partial": false
  },
  {
   "date": "2026-11-19-evening",
   "day": "2026-11-19",
   "edition": "evening",
-  "stories": 4,
-  "minutes": 28,
-  "headline": "How the Brain Regulates Illness and Blood Sugar Through Nerve Networks",
+  "stories": 1,
+  "minutes": 9,
+  "headline": "Microsoft's AI Pivot: Reshaping the Workforce, the Web, and Infrastructure Security",
   "partial": false
  },
  {
@@ -246,17 +219,17 @@
   "date": "2026-11-18-morning",
   "day": "2026-11-18",
   "edition": "morning",
-  "stories": 14,
-  "minutes": 65,
-  "headline": "Nvidia’s AI Dominance Faces Crisis Over Leadership and Export Evasion Probes",
+  "stories": 2,
+  "minutes": 11,
+  "headline": "Bridging the Gap Between AI Ethics and Engineering Compliance",
   "partial": false
  },
  {
   "date": "2026-11-18-evening",
   "day": "2026-11-18",
   "edition": "evening",
-  "stories": 9,
-  "minutes": 47,
+  "stories": 3,
+  "minutes": 15,
   "headline": "What US Chip Rules Mean for the Shenzhen Summit and Asia",
   "partial": false
  }

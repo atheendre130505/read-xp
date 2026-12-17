@@ -30,7 +30,7 @@ function adoptStored() {
     if ((o.settings?.newsSeen || "") > (S.settings.newsSeen || "")) S.settings.newsSeen = o.settings.newsSeen;
     const cut = new Date(Date.now() - 14 * 864e5).toLocaleDateString("en-CA");
     for (const [k, p] of Object.entries(o.progress || {})) {
-      if (k.slice(0, 10) < cut) continue;
+      if (k.slice(0, 10) < cut && !p.done) continue;      // a read mark is kept forever
       const l = S.progress[k];
       if (!l) S.progress[k] = p;
       else { if (p.done && !l.done) { l.done = true; l.at = p.at; } if ((p.t || 0) > (l.t || 0)) { l.place = p.place; l.t = p.t; } l.sec = Math.max(l.sec || 1, p.sec || 1); }
@@ -40,9 +40,12 @@ function adoptStored() {
 const save = () => { adoptStored(); try { localStorage.setItem("rxp", JSON.stringify(S)); } catch {} };
 addEventListener("storage", e => { if (e.key === "rxp") adoptStored(); });
 const todayKey = () => new Date().toLocaleDateString("en-CA");
-(function prune() {                                        // forget stories older than two weeks
+(function prune() {   // after two weeks, forget where you were and your questions; a "read" mark is kept forever
   const cut = new Date(Date.now() - 14 * 864e5).toLocaleDateString("en-CA");
-  for (const k of Object.keys(S.progress)) if (/^\d{4}-\d\d-\d\d/.test(k) && k.slice(0, 10) < cut) { delete S.progress[k]; delete S.chats[k]; }
+  for (const [k, p] of Object.entries(S.progress)) if (/^\d{4}-\d\d-\d\d/.test(k) && k.slice(0, 10) < cut) {
+    delete S.chats[k];
+    if (p.done) S.progress[k] = { done: true, at: p.at || 0 }; else delete S.progress[k];
+  }
 })();
 
 const h36 = k => { let h = 5381; for (let i = 0; i < k.length; i++) h = (h * 33 ^ k.charCodeAt(i)) >>> 0; return h.toString(36); };
