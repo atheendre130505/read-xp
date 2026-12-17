@@ -23,7 +23,7 @@ It's a plain web page, not an installed app, so every visit gets the latest vers
 3. Gemini then acts as **writer**. It reads the full text of the sources and writes a 1,000–1,800-word, story-driven
    piece: a hook, then what happened in order, the mechanism step by step, history and context, what's disputed, and
    what to watch. Facts must come from the sources, which are listed under each story.
-4. **10:00 IST:** after the morning edition, a notification on your phone (ntfy) with the first headline. Tapping it opens the app.
+4. **When new stories are written:** one notification on your phone (ntfy) with the best new headline. Tapping it opens the app. No stories, no notification.
 
 ## Reading
 - A story arrives one section at a time. Tap **Continue** (or press Space / → on a laptop).

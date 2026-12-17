@@ -5,7 +5,7 @@ on:
     # The real 9 PM start comes from an outside timer (cron-job.org -> workflow_dispatch with nightly=true),
     # because GitHub starts its own scheduled runs hours late. These two stay as backups; a run that finds
     # tonight's stories already written stops at once.
-    - cron: "30 15 * * *"      # 21:00 IST: the day's stories (also schedules the next morning's 10:00 reminder)
+    - cron: "30 15 * * *"      # 21:00 IST: the day's stories (a phone notification if any were written)
     - cron: "47 16 * * *"      # 22:17 IST: backup, in case GitHub skips the 21:00 run
   workflow_dispatch:             # "Run workflow" button: build an issue now
     inputs:
@@ -48,12 +48,6 @@ jobs:
         run: |
           pip install -r requirements.txt
           python pipeline/build.py --site site
-      - name: Still remind at 10:00 tomorrow if writing failed
-        if: failure() && (github.event_name == 'schedule' || inputs.nightly == true)
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: pip install -q requests feedparser trafilatura && python pipeline/build.py --remind-only
       - name: Keep the issue in the repo (archive)
         if: github.event_name != 'push'
         run: |

@@ -270,7 +270,6 @@ async function renderHome() {
   if (up) { location.replace(`#/read/${up.date}/${encodeURIComponent(up.s.id)}`); return; }
   const latest = await issue(INDEX[0].date);
   const today = todayKey();
-  const readToday = Object.values(S.progress).filter(p => p.done && p.at && new Date(p.at).toLocaleDateString("en-CA") === today).length;
   const started = up && S.progress[pkey(up.date, up.s)];
   const writing = latest.partial;
   const groups = [];
@@ -280,13 +279,12 @@ async function renderHome() {
   app.innerHTML = `<div class="bar"><div class="in"><div class="word">Read</div>
       <div class="mid"></div><a class="ib" href="#/settings" aria-label="Settings">${I.gear}</a></div></div>
     <div class="col">
-      <div class="hello"><h1>${greeting()}</h1><p>${esc(nice)}</p>
-        <p class="count"><b>${readToday}</b> read today<i class="dot"></i>${q.length}${writing ? "+" : ""} to go<i class="dot"></i>about ${q.reduce((n, x) => n + x.s.minutes, 0)} min</p></div>
+      <div class="hello"><h1>${greeting()}</h1><p>${esc(nice)}</p></div>
       ${up ? `<button class="begin" data-go="#/read/${up.date}/${encodeURIComponent(up.s.id)}"><div>
           <div class="lab">${started ? "Continue reading" : "Begin"}</div><div class="t">${esc(up.s.title)}</div></div><div class="go">${I.right}</div></button>`
            : writing ? `<div class="hello" style="padding:24px 0 34px"><p class="typing">The next story is being written</p></div>`
            : `<div class="hello" style="padding:24px 0 34px"><p>You're all caught up. The next edition is written at nine.</p></div>`}
-      ${groups.map(g => `<section class="topic"><h2><span>${g.date === INDEX[0].date ? "Still to read" : "Carried over · " + esc(editionName(g.iss))}</span><span>${g.items.length}</span></h2>
+      ${groups.map(g => `<section class="topic"><h2><span>${g.date === INDEX[0].date ? "Still to read" : "Carried over · " + esc(editionName(g.iss))}</span></h2>
         ${g.items.map(x => `<div class="item static ${up && up.s.id === x.s.id && up.date === x.date ? "current" : ""}">
           <div class="t">${esc(x.s.title)}</div>
           <div class="m">${esc(x.s.topic.name)}<i class="dot"></i>${x.s.minutes} min<i class="dot"></i>${esc(outlets(x.s).slice(0, 2).join(", "))}</div></div>`).join("")}
@@ -349,7 +347,7 @@ const turnHTML = c => `<div class="turn-you">${c.quote ? `<span class="quote">${
 function drawBottom() {
   const { s, p } = R;
   const left = s.sections.slice(p.sec).reduce((n, x) => n + x.body.split(/\s+/).length, 0);
-  $("#left").textContent = (R.togo ? `${R.togo} to go · ` : "") + (p.done ? "read" : `${Math.max(1, Math.round(left / WPM + .4))} min left`);
+  $("#left").textContent = (p.done ? "read" : `${Math.max(1, Math.round(left / WPM + .4))} min left`);
   $("#prog").style.width = (100 * (p.done ? 1 : p.sec / (s.sections.length + 1))) + "%";
   const c = $("#cont");
   if (p.sec < s.sections.length) {
@@ -669,7 +667,6 @@ function renderSettings() {
       <input class="field" id="synckey" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(st.sync || "")}"></div>
     ${nightlyErr === "perm" ? `<p class="note">This key can't start the run yet: give it "Actions: Read and write" on the read-xp repo (GitHub → Settings → Developer settings → Fine-grained tokens).</p>` : ""}
     <h3>History</h3>
-    <p class="note">${Object.values(S.progress).filter(p => p.done).length} stories read in the last two weeks.</p>
     <p style="margin-bottom:60px"><button class="btn" data-act="reset">Clear reading history</button></p>
   </div>`;
   $("#key").addEventListener("change", e => { st.key = e.target.value.trim(); save(); toast(st.key ? "Key saved" : "Key removed"); });

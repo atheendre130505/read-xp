@@ -2,7 +2,7 @@
 
   feeds  ->  candidates (recent, unseen)  ->  the LLM picks the most important stories per topic
          ->  full text of each story's sources  ->  the LLM writes a deep, story-driven piece
-         ->  site/issues/<date>-<morning|evening>.json (+ index.json)  ->  10:00 reminder scheduled on ntfy
+         ->  site/issues/<date>-<morning|evening>.json (+ index.json)  ->  a phone notification (ntfy) if any stories were written
 
 Run:  GEMINI_API_KEY=... python pipeline/build.py [--site site] [--topics econ,philo] [--stories 1]
 """
@@ -39,7 +39,6 @@ from reader import PROFILE  # noqa: E402
 from sources import MAX_AGE_DAYS, MAX_PER_FEED, TOPICS  # noqa: E402
 
 TZ = ZoneInfo(os.environ.get("READ_TZ", "Asia/Kolkata"))
-REMIND_AT = os.environ.get("REMIND_AT", "10:00")
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
       "Accept": "application/rss+xml, application/xml;q=0.9, text/html;q=0.8, */*;q=0.5"}
 WPM = 230   # adult silent reading speed for non-fiction
@@ -530,26 +529,15 @@ def alert_keys(site_url, failed=False):
 
 
 def remind(issue, site_url):
-    """Schedules the daily nudge on ntfy for REMIND_AT local time (exact delivery, no server of our own)."""
+    """One phone notification, right away, only when new stories were written: the best one's title, no counts."""
     topic = os.environ.get("NTFY_TOPIC")
-    if not topic:
-        return
-    hh, mm = map(int, REMIND_AT.split(":"))
-    now = dt.datetime.now(TZ)
-    at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
-    if at <= now:                                          # written at 9 PM: remind at 10 the next morning
-        at += dt.timedelta(days=1)
     stories = [s for t in issue["topics"] for s in t["stories"]]
-    if stories:
-        mins = sum(s["minutes"] for s in stories)
-        body = f"{len(stories)} stories · ~{mins} min. First up: {stories[0]['title']}"
-    else:
-        body = "Your stories are waiting."
-    headers = {"Title": "Today's read is ready", "Tags": "books", "Priority": "high", "Click": site_url}
-    if at > now + dt.timedelta(minutes=2):
-        headers["At"] = str(int(at.timestamp()))
-    r = requests.post(f"https://ntfy.sh/{topic}", data=body.encode(), headers=headers, timeout=20)
-    print("reminder:", r.status_code, "at", at.strftime("%H:%M %Z") if "At" in headers else "now")
+    if not topic or not stories:
+        return
+    best = max(stories, key=lambda s: s.get("score") or 0)
+    r = requests.post(f"https://ntfy.sh/{topic}", data=best["title"].encode(), timeout=20,
+                      headers={"Title": "New in Read", "Tags": "books", "Click": site_url})
+    print("notified:", r.status_code)
 
 
 def rate_existing(out_dir):
@@ -681,8 +669,7 @@ def main():
         prune(out_dir)
         return
 
-    if a.remind_only:                                      # pipeline failed: still nudge at 10:00
-        remind({"topics": []}, site_url)
+    if a.remind_only:                                      # (old workflow step) nothing to notify about
         return
 
     done_path = out_dir / f"{date}.json"                 # a backup run: the edition is already written
@@ -823,14 +810,13 @@ def main():
     n_stories = sum(len(t["stories"]) for t in issue["topics"])
     if not n_stories:
         print("no stories written; keeping yesterday's issue")
-        alert_keys(site_url, failed=True)
-        remind({"topics": []}, site_url)
+        alert_keys(site_url)                              # only if a key ran out or stopped working
         sys.exit(1)
     publish()
     print(f"\nissue {date}: {n_stories} stories", flush=True)
     prune(out_dir)                                        # after every run: older stories below the bar go
     alert_keys(site_url)
-    remind(issue, site_url)                               # the 10:00 nudge the next morning
+    remind(issue, site_url)                               # one notification: new stories are in
 
 
 if __name__ == "__main__":
