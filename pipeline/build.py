@@ -776,10 +776,15 @@ def main():
         print(f"  {s['score']:4.1f}  {[s['rating'].get(m) for m in importance.METRICS]}  {s['items'][0]['title'][:70]}", flush=True)
     if a.dry_run:
         return
-    chosen = [s for s in chosen if s["score"] >= importance.THRESHOLD]
+    # a busy night raises tonight's bar (7, then 7.2, then 7.5) so only the strongest get written
+    bar = importance.THRESHOLD
+    for bar in importance.night_bars():
+        if sum(s["score"] >= bar for s in chosen) <= importance.NIGHT_MAX:
+            break
+    chosen = [s for s in chosen if s["score"] >= bar]
     if a.stories:
         chosen = chosen[:a.stories]
-    print(f"\nchosen {len(chosen)} (bar {importance.THRESHOLD})", flush=True)
+    print(f"\nchosen {len(chosen)} (bar {bar})", flush=True)
     if not chosen:
         print("nothing important enough this time")
         return

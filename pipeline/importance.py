@@ -6,6 +6,13 @@ import os
 import re
 
 THRESHOLD = float(os.environ.get("IMPORTANCE_THRESHOLD", "7"))     # average out of 10 needed to get in
+NIGHT_MAX = int(os.environ.get("NIGHT_MAX", "4"))                    # more than this pass tonight: raise tonight's bar
+RAISED_BARS = (7.2, 7.5)                                             # ...first to 7.2, then 7.5 (never higher)
+
+
+def night_bars():
+    """Tonight's bar, lowest first: the usual bar, then the raised ones (saved stories are still kept at THRESHOLD)."""
+    return [THRESHOLD] + [b for b in RAISED_BARS if b > THRESHOLD]
 
 METRICS = {
     "size": "how big the story is: how many people, how much money, power or knowledge it changes",
