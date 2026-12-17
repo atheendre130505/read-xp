@@ -204,3 +204,33 @@ body.hints .story { --lh:1.9; }
 /* the last beat: what you can take from the story and use */
 .sec.apply { background:var(--acc-soft); border-left:3px solid var(--acc); border-radius:4px 12px 12px 4px; padding:14px 18px 4px; margin-top:8px; }
 .apply-h { font:600 12px var(--ui); letter-spacing:.08em; text-transform:uppercase; color:var(--acc); margin-bottom:6px; }
+
+/* ── library ── */
+.lib { max-width:1200px; margin:0 auto; padding:0 28px 70px; }
+.lhead { padding:34px 0 6px; } .lhead h1 { font:400 34px/1.15 var(--font); color:var(--fg); margin:0 0 6px; letter-spacing:-.015em; }
+.lhead p { margin:0; color:var(--dim); }
+.lib .begin { margin:22px 0 8px; max-width:720px; text-decoration:none; }
+.lib .writing { margin:16px 0 0; }
+.lbar { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin:24px 0 20px;
+        position:sticky; top:54px; z-index:4; background:var(--bg); padding:10px 0; }
+.lchips, .lsort { display:flex; gap:8px; flex-wrap:wrap; }
+.lchip { border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:999px; padding:6px 13px; font:500 13.5px var(--ui); }
+.lchip:hover { border-color:var(--faint); }
+.lchip.on { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+.lsort .lchip { background:none; } .lsort .lchip.on { background:var(--sunk); color:var(--fg); border-color:var(--line); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:30px 22px; }
+.card { display:block; text-decoration:none; color:inherit; border-radius:14px; }
+.card:hover .cover { transform:translateY(-2px); box-shadow:var(--shadow); } .card:hover .ct { color:var(--acc); }
+.cover { position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; padding:14px 16px; display:flex; flex-direction:column;
+         justify-content:space-between; transition:transform .15s, box-shadow .15s; color:#fff; }
+.cover .cg { font:600 19px/1.2 var(--font); max-width:85%; }
+.cover .ck { font:500 11.5px var(--ui); text-transform:uppercase; letter-spacing:.09em; opacity:.85; }
+.cover .dur { position:absolute; right:10px; bottom:10px; background:rgba(0,0,0,.62); color:#fff; font:600 12px var(--ui); border-radius:6px; padding:2px 7px; }
+.cover .bar-in { position:absolute; left:0; bottom:0; height:4px; background:#fff; opacity:.9; }
+.g0 { background:linear-gradient(135deg, #3f6b5b, #24493c); } .g1 { background:linear-gradient(135deg, #b5653f, #8a4527); }
+.g2 { background:linear-gradient(135deg, #4b5d86, #2e3c5f); } .g3 { background:linear-gradient(135deg, #8b5a86, #613b5e); }
+.g4 { background:linear-gradient(135deg, #3d7488, #234f60); } .g5 { background:linear-gradient(135deg, #7d7342, #5a5129); }
+.g6 { background:linear-gradient(135deg, #8a4a3c, #5e2e24); }
+.ct { font:600 17px/1.32 var(--font); color:var(--fg); margin:12px 2px 5px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.cd { font-size:13.5px; line-height:1.45; color:var(--dim); margin:0 2px 6px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.cm { font-size:12.5px; color:var(--faint); margin:0 2px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }

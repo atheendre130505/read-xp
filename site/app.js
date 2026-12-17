@@ -153,33 +153,56 @@ addEventListener("hashchange", route);
 // ───────── home ─────────
 function greeting() { const h = new Date().getHours(); return h < 5 ? "Good evening" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; }
 
+// the library: every story waiting for you, as cards; filter by genre, sort, and pick what to read
+const GENRES = ["Economics & Finance", "Business & Companies", "Politics & World", "Psychology & Mind",
+                "Science & Technology", "Philosophy & Ideas", "History & Innovators"];
+const genresOf = s => s.topic.name.split(" · ").filter(Boolean);
+const genreClass = g => "g" + Math.max(0, GENRES.indexOf(g));
+const ago = d => {
+  const days = Math.round((Date.now() - new Date(d + "T21:00:00+05:30")) / 864e5);
+  return days <= 0 ? "today" : days === 1 ? "yesterday" : days < 7 ? `${days} days ago` : days < 14 ? "last week" : `${Math.round(days / 7)} weeks ago`;
+};
+const card = (x, pick) => {
+  const g0 = genresOf(x.s), g = pick && g0.includes(pick) ? [pick] : g0, href = `#/read/${x.date}/${encodeURIComponent(x.s.id)}`;
+  const opened = (S.progress[pkey(x.date, x.s)]?.sec || 1) > 1;
+  return `<a class="card" href="${href}">
+    <div class="cover ${genreClass(g[0])}"><span class="cg">${esc(g[0] || "")}</span>
+      <span class="ck">${esc(kindLabel(x.s.kind))}</span><span class="dur">${x.s.minutes} min</span>
+      ${opened ? `<i class="bar-in" style="width:${Math.round(100 * Math.min(1, ((S.progress[pkey(x.date, x.s)].sec || 1) - 1) / x.s.sections.length))}%"></i>` : ""}</div>
+    <div class="ct">${esc(x.s.title)}</div>
+    <div class="cd">${esc(x.s.dek || "")}</div>
+    <div class="cm">${esc(outlets(x.s).slice(0, 2).join(", "))}<i class="dot"></i>${esc(ago(x.date.slice(0, 10)))}${x.s.score ? `<i class="dot"></i>Rated ${Number(x.s.score).toFixed(1)}` : ""}</div>
+  </a>`;
+};
+
 async function renderHome() {
   if (!INDEX.length) await loadIndex();
-  const q = await readingQueue(), up = q[0] || null;
-  // nothing to choose: opening Read goes straight into the next story in line
-  if (up) { location.replace(`#/read/${up.date}/${encodeURIComponent(up.s.id)}`); return; }
-  const latest = await issue(INDEX[0].date);
-  const today = todayKey();
-  const started = up && S.progress[pkey(up.date, up.s)];
-  const writing = latest.partial;
-  const groups = [];
-  for (const x of q) { const g = groups.at(-1); if (g && g.date === x.date) g.items.push(x); else groups.push({ date: x.date, iss: x.iss, items: [x] }); }
-  const nice = INDEX[0].date === "sample" ? "A sample story while your first issue is written"
-    : new Date((latest.day || INDEX[0].date) + "T12:00").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+  const all = await readingQueue();
+  const latest = await issue(INDEX[0].date).catch(() => ({}));
+  const st = S.settings, genre = st.libGenre || "All", sort = st.libSort || "rated";
+  const present = GENRES.filter(g => all.some(x => genresOf(x.s).includes(g)));
+  let list = all.filter(x => genre === "All" || genresOf(x.s).includes(genre));
+  list = list.slice().sort(sort === "new" ? (a, b) => b.date.localeCompare(a.date) || (b.s.score ?? 0) - (a.s.score ?? 0)
+                         : sort === "short" ? (a, b) => a.s.minutes - b.s.minutes || (b.s.score ?? 0) - (a.s.score ?? 0)
+                         : (a, b) => (b.s.score ?? 0) - (a.s.score ?? 0) || b.date.localeCompare(a.date));
+  // a story you started and haven't finished
+  const going = all.filter(x => (S.progress[pkey(x.date, x.s)]?.sec || 1) > 1)
+                   .sort((a, b) => (S.progress[pkey(b.date, b.s)]?.t || 0) - (S.progress[pkey(a.date, a.s)]?.t || 0))[0];
+  const chip = (key, val, label, on) => `<button class="lchip${on ? " on" : ""}" data-lib="${key}" data-val="${esc(val)}">${esc(label)}</button>`;
   app.innerHTML = `<div class="bar"><div class="in"><div class="word">Read</div>
       <div class="mid"></div><a class="ib" href="#/settings" aria-label="Settings">${I.gear}</a></div></div>
-    <div class="col">
-      <div class="hello"><h1>${greeting()}</h1><p>${esc(nice)}</p></div>
-      ${up ? `<button class="begin" data-go="#/read/${up.date}/${encodeURIComponent(up.s.id)}"><div>
-          <div class="lab">${started ? "Continue reading" : "Begin"}</div><div class="t">${esc(up.s.title)}</div></div><div class="go">${I.right}</div></button>`
-           : writing ? `<div class="hello" style="padding:24px 0 34px"><p class="typing">The next story is being written</p></div>`
-           : `<div class="hello" style="padding:24px 0 34px"><p>You're all caught up. The next edition is written at nine.</p></div>`}
-      ${groups.map(g => `<section class="topic"><h2><span>${g.date === INDEX[0].date ? "Still to read" : "Carried over · " + esc(editionName(g.iss))}</span></h2>
-        ${g.items.map(x => `<div class="item static ${up && up.s.id === x.s.id && up.date === x.date ? "current" : ""}">
-          <div class="t">${esc(x.s.title)}</div>
-          <div class="m">${esc(x.s.topic.name)}<i class="dot"></i>${x.s.minutes} min<i class="dot"></i>${esc(outlets(x.s).slice(0, 2).join(", "))}</div></div>`).join("")}
-      </section>`).join("")}
-      ${writing ? `<p class="writing typing">More stories are being written. They'll appear here as they're ready.</p>` : ""}
+    <div class="lib">
+      <div class="lhead"><h1>${greeting()}</h1><p>Choose what to read.</p></div>
+      ${going ? `<a class="begin" href="#/read/${going.date}/${encodeURIComponent(going.s.id)}"><div>
+          <div class="lab">Continue reading</div><div class="t">${esc(going.s.title)}</div></div><div class="go">${I.right}</div></a>` : ""}
+      ${latest.partial ? `<p class="writing typing">New stories are being written. They'll appear here as they're ready.</p>` : ""}
+      ${all.length ? `<div class="lbar">
+        <div class="lchips">${chip("libGenre", "All", "All", genre === "All")}${present.map(g => chip("libGenre", g, g, genre === g)).join("")}</div>
+        <div class="lsort">${chip("libSort", "rated", "Top rated", sort === "rated")}${chip("libSort", "new", "Newest", sort === "new")}${chip("libSort", "short", "Shortest", sort === "short")}</div>
+      </div>
+      ${list.length ? `<div class="grid">${list.map(x => card(x, genre === "All" ? "" : genre)).join("")}</div>`
+                    : `<div class="empty">Nothing in ${esc(genre)} right now.<br><br><button class="btn" data-lib="libGenre" data-val="All">Show all</button></div>`}`
+      : `<div class="empty">You're all caught up. New stories are written at nine.</div>`}
     </div>`;
 }
 
@@ -193,10 +216,6 @@ async function renderReader(date, id) {
   if (i < 0) { location.hash = "#/"; return; }
   const s = list[i];
   if (isRead(date, s) && justFinished !== pkey(date, s)) { location.replace("#/"); return; }   // read stories never reopen
-  if (!isRead(date, s)) {                                  // no skipping ahead
-    const up = await nextUp();
-    if (up && (up.date !== date || up.s.id !== s.id)) { location.replace(`#/read/${up.date}/${encodeURIComponent(up.s.id)}`); return; }
-  }
   const p = (S.progress[pkey(date, s)] ||= { sec: 1, done: false });
   const newest = Math.max(0, ...Object.entries(S.progress).filter(([k, x]) => k !== pkey(date, s) && !x.done).map(([, x]) => x.t || 0));
   if (!p.done && (p.t || 0) <= newest) touch(p);            // this is now the story you're on: your other device follows
@@ -204,7 +223,7 @@ async function renderReader(date, id) {
   R = { date, iss, s, p, wasDone: !!p.done, next: p.done ? await nextUp() : null, key: pkey(date, s), pos: i + 1, total: list.length, used: new Set() };
   attached = "";
   document.body.classList.add("reading"); wake(true);
-  app.innerHTML = `<div class="bar"><div class="in"><a class="ib" href="#/settings" aria-label="Settings">${I.gear}</a>
+  app.innerHTML = `<div class="bar"><div class="in"><a class="ib" href="#/" aria-label="Library" title="Library">${I.back}</a>
       <div class="mid">${esc(s.topic.name)}</div><div class="right" id="left"></div>
       ${p.done ? "" : `<button class="installbtn" data-act="mark">Mark as read</button>`}</div><div class="prog"><i id="prog"></i></div></div>
     <article class="story">
@@ -248,9 +267,7 @@ function drawBottom() {
     c.innerHTML = `<button class="primary" data-act="finish"><span>Mark as read</span></button>`;
   } else {
     drawEnd();
-    c.innerHTML = R.next ? `<button class="primary" data-go="#/read/${R.next.date}/${encodeURIComponent(R.next.s.id)}"><span>Next: ${esc(R.next.s.title)}</span>${I.right}</button>`
-                : R.iss.partial ? `<button disabled><span class="typing">The next story is being written</span></button>`
-                : `<button data-go="#/"><span>You've read everything</span></button>`;
+    c.innerHTML = `<button class="primary" data-go="#/"><span>Back to the library</span>${I.right}</button>`;
   }
 }
 
@@ -364,9 +381,8 @@ let justFinished = null;                                   // the story you just
 async function finish() { justFinished = R.key; markRead(R.key); R.next = await nextUp(); drawBottom(); setTimeout(() => scrollToEl($("#end")), 60); }
 async function markAndNext() {
   markRead(R.key);
-  const n = await nextUp();
   toast("Marked as read");
-  location.hash = n ? `#/read/${n.date}/${encodeURIComponent(n.s.id)}` : "#/";
+  location.hash = "#/";
 }
 
 // ───────── selection → attach to composer ─────────
@@ -567,10 +583,11 @@ function renderSettings() {
 
 // ───────── one click handler ─────────
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-go],[data-act],[data-askq],[data-set],[data-toggle],[data-fs]");
+  const t = e.target.closest("[data-go],[data-lib],[data-act],[data-askq],[data-set],[data-toggle],[data-fs]");
   if (!t) return;
   const d = t.dataset;
   if (d.go) { location.hash = d.go; return; }
+  if (d.lib) { S.settings[d.lib] = d.val; save(); return renderHome(); }
   if (d.askq) return ask(d.askq);
   if (d.set) { S.settings[d.set] = d.val; save(); applySettings(); return renderSettings(); }
   if (d.toggle) { S.settings[d.toggle] = !S.settings[d.toggle]; save(); applySettings(); return renderSettings(); }
