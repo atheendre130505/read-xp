@@ -3,6 +3,7 @@
 kind = "news"     reporting from established newsrooms (last ~2 days)
 kind = "analysis" long-form explainers, essays and expert writing (last ~7 days)
 kind = "research" new papers, working papers and journal articles (last ~14 days)
+kind = "story"    timeless stories: inventors, founders, turning points in history (last ~60 days)
 
 Every feed is a public RSS/Atom feed (sites without one, like Reuters and National Geographic, come through
 Google News search feeds). A feed that fails on a given day is simply skipped, and paywalled
@@ -161,7 +162,29 @@ TOPICS = [
             ("Stanford Encyclopedia (new & revised)", "https://plato.stanford.edu/rss/sep.xml", "research"),
         ],
     },
+    {
+        "id": "history",
+        "name": "History & Innovators",
+        "stories": 3,
+        # not news: a great story worth retelling, from the people who built things or changed history
+        "pick_rules": """This topic is not news. Shortlist the best STORIES to retell: a person who invented, founded or
+built something and how they did it (their decisions, setbacks and bets); a turning point in history and the people
+behind it (a conqueror, a ruler, an explorer, a scientist, an empire's rise or fall); a company's origin story.
+Prefer stories with a clear arc and a lesson the reader can use: how a decision was made, why something worked or
+failed. Skip trivia, anniversaries with nothing to tell, listicles, quizzes, and travel or curiosity pieces.""",
+        "feeds": [
+            ("Wikipedia · Today's featured article", "https://en.wikipedia.org/w/api.php?action=featuredfeed&feed=featured&feedformat=atom", "story"),
+            ("Acquired (podcast: company histories)", "https://feeds.transistor.fm/acquired", "story"),
+            ("The Generalist (founder profiles)", "https://www.generalist.com/feed", "story"),
+            ("Smithsonian · History", "https://www.smithsonianmag.com/rss/history/", "story"),
+            ("Smithsonian · Innovation", "https://www.smithsonianmag.com/rss/innovation/", "story"),
+            ("History Extra (BBC History Magazine)", "https://www.historyextra.com/feed/", "story"),
+            ("JSTOR Daily", "https://daily.jstor.org/feed/", "story"),
+            ("Medievalists.net", "https://www.medievalists.net/feed/", "story"),
+            ("Roots of Progress (history of inventions)", "https://rootsofprogress.org/feed.xml", "story"),
+        ],
+    },
 ]
 
-MAX_AGE_DAYS = {"news": 2, "analysis": 7, "research": 14}
+MAX_AGE_DAYS = {"news": 2, "analysis": 7, "research": 14, "story": 60}
 MAX_PER_FEED = 25   # newest items taken from each feed (arXiv lists hundreds a day)

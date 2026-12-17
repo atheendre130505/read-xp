@@ -13,8 +13,8 @@ METRICS = {
     "growth": "personal development: does it help the reader grow, decide better or live better",
     "learning": "learning opportunity: a real mechanism, strategy or idea worth understanding",
     "relevance": "relevance to the reader's own life, work, money, health or country (India)",
-    "novelty": "genuinely new: a new development or finding, not a rehash",
-    "solidity": "how definitive and well-sourced it is (rumour or preview = 0, published/decided and confirmed = 10)",
+    "novelty": "genuinely new: a new development or finding, not a rehash (for a history or innovator story: fresh to the reader, a story or angle worth retelling)",
+    "solidity": "how definitive and well-sourced it is (rumour or preview = 0, published/decided and confirmed = 10; for history: well documented = 10)",
 }
 
 RATING_INSTRUCTIONS = "Rate each story 0-10 on each of these, honestly and strictly (5 is ordinary, 9-10 is rare):\n" + \

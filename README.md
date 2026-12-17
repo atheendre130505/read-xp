@@ -16,7 +16,7 @@ bar), and every visit loads the latest version.
      The Atlantic, Quanta, National Geographic, Smithsonian, Nautilus, Aeon, Noema.
    - **Research:** NBER, arXiv, Nature Human Behaviour, Trends in Cognitive Sciences, the Stanford Encyclopedia.
 2. For each topic (Economics & Finance, Business & Companies, Politics & World, Psychology & Mind, Science &
-   Technology, Philosophy & Ideas), Gemini acts as **editor**. It picks the 3–4 most consequential stories, merges
+   Technology, Philosophy & Ideas, History & Innovators), Gemini acts as **editor**. It picks the 3–4 most consequential stories, merges
    coverage of the same event, and includes new research when it's strong. Stories already covered are skipped.
 3. Gemini then acts as **writer**. It reads the full text of the sources and writes a 1,000–1,800-word, story-driven
    piece: a hook, then what happened in order, the mechanism step by step, history and context, what's disputed, and

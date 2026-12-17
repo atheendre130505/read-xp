@@ -12,6 +12,8 @@ What ranks high for them:
 - India's economy and policy: budgets, taxes, welfare, markets
 - business strategy and leadership decisions they can learn from
 - psychology and ideas that help them think, decide and live better
+- stories of people who invented, founded or built things, and great stories from history (e.g. Alexander the
+  Great, an empire's rise and fall, how a company began): how they decided and what can be learned from them
 
 What ranks lower: news that is far from their life with little to learn from (e.g. a US-only public-health
 statistic), single-company drama without a broader lesson, routine market moves.

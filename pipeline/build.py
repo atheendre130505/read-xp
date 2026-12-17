@@ -68,6 +68,9 @@ def read_feed(feed):
             continue
         link = e.get("link") or ""
         title = clean(e.get("title", ""))
+        art = re.search(r'<b><a href="(/wiki/[^"#]+)" title="([^"]+)"', e.get("summary", ""))
+        if "wikipedia.org/wiki/Special:FeedItem" in link and art:   # Today's featured article: point at the article itself
+            link, title = "https://en.wikipedia.org" + art.group(1), html.unescape(art.group(2))
         if not link or not title:
             continue
         out.append({"source": name, "kind": kind, "title": title, "url": link.split("?utm")[0],
@@ -106,16 +109,20 @@ Recently covered (do not repeat unless there is a materially new development):
 
 Shortlist up to {n} of the most important stories for this topic: big stories, and stories with something real to
 learn or use.
-Only definitive, newly reported developments: something actually happened, was decided, announced, published or
-measured. Skip rumours, speculation, previews of things that haven't happened, opinion without news, and follow-ups
-that add nothing new. Also skip: celebrity, sport, routine crime, market-tick noise, listicles, product reviews,
-press-release fluff. Merge items about the same story.
+{rules}
+Merge items about the same story.
 
 If nothing in this list is both important and definitive, return an empty list. That is a good answer.
 
 Return JSON: {{"stories": [{{"ids": [ids of every item about this story, best first, max 4],
 "angle": "the specific question this piece should answer", "why": "one line on why it matters"}}]}}
 ordered most important first."""
+
+
+NEWS_RULES = """Only definitive, newly reported developments: something actually happened, was decided, announced,
+published or measured. Skip rumours, speculation, previews of things that haven't happened, opinion without news, and
+follow-ups that add nothing new. Also skip: celebrity, sport, routine crime, market-tick noise, listicles, product
+reviews, press-release fluff."""
 
 
 def as_id(x):
@@ -128,7 +135,7 @@ def pick(topic, cands, recent, n):
     def prompt(k=len(cands), summary=220, n_recent=40):
         items = "\n".join(f"[{i}] ({c['source']} · {c['kind']} · {c['date']}) {c['title']}"
                           + (f" — {clean(c['summary'], summary)}" if summary else "") for i, c in enumerate(cands[:k]))
-        return PICK_PROMPT.format(topic=topic["name"], today=today_str(), items=items, n=n,
+        return PICK_PROMPT.format(topic=topic["name"], today=today_str(), items=items, n=n, rules=topic.get("pick_rules", NEWS_RULES),
                                   recent="\n".join(f"- {h}" for h in recent[:n_recent]) or "- (none)")
 
     def shrink(max_chars):              # small-request models: fewer candidates (sources take turns, so all stay in)
@@ -185,7 +192,7 @@ def rate(stories):
 
 
 FIELDS = ["Economics & Finance", "Business & Companies", "Politics & World", "Psychology & Mind",
-          "Science & Technology", "Philosophy & Ideas"]
+          "Science & Technology", "Philosophy & Ideas", "History & Innovators"]
 
 CHOOSE_PROMPT = """You are the chief editor of a small daily reader for one serious, curious person. The field editors
 have shortlisted stories. Keep every one that is genuinely important; drop the rest.
@@ -295,6 +302,8 @@ Cover only what the sources give you something real to say about, in a natural o
   Politics/world: a mental model for reading similar events, and what signals to watch.
   Science/technology: what changes in practice, and how to judge similar claims.
   Ideas/philosophy: a question or practice to try on one's own beliefs or decisions.
+  History/innovators: the decision, habit or way of thinking that made the difference, when it would and wouldn't
+  work today, and how the reader could use it in their own work or life.
   These suggestions are yours, as the helper, not the sources': phrase them as suggestions ("One way to use
   this...", "You could try..."), never as reported fact.
 

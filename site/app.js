@@ -133,7 +133,7 @@ const editionName = iss => iss.day ? new Date(iss.day + "T12:00").toLocaleDateSt
 const pkey = (date, s) => `${date}/${s.id}`;
 const isRead = (date, s) => !!S.progress[pkey(date, s)]?.done;
 const outlets = s => s.sources.map(x => x.source.split(" · ")[0]).filter((v, k, a) => a.indexOf(v) === k);
-const kindLabel = k => ({ news: "Report", analysis: "Analysis", research: "New research" }[k] || k);
+const kindLabel = k => ({ news: "Report", analysis: "Analysis", research: "New research", story: "Story" }[k] || k);
 
 // ───────── router ─────────
 async function route() {
