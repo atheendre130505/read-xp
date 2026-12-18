@@ -1,5 +1,135 @@
 [
 {
+"d": "2026-12-18-evening",
+"id": "india-s-global-trade-pivot-three-major-pacts-in-six-days",
+"t": "India’s Global Trade Pivot: Three Major Pacts in Six Days",
+"dek": "India has concluded rapid-fire trade agreements with the US, EU, and Canada, securing preferential access to markets representing half of the world's GDP.",
+"src": [
+"India seals 3 trade pacts with Canada, US, EU in 6 days, covering 50% of global GDP; eyes $30 trillion economy by 2047",
+"India, EU trade deal signed: Key highlights, benefits and how tariffs would change after $25 trillion partnership",
+"India seals 3 trade deals in 6 days, links 30 nations accounting for 50% of global GDP: Piyush Goyal",
+"India to have lower tariffs than peers in US market at all times: Goyal"
+],
+"terms": [
+"Tariff Lines",
+"Interim Trade Agreement",
+"Comparative Advantage",
+"Legal Scrubbing",
+"AYUSH"
+]
+},
+{
+"d": "2026-12-18-evening",
+"id": "pet-scans-spot-aging-cells-ai-generates-biology-leads",
+"t": "PET Scans Spot Aging Cells, AI Generates Biology Leads",
+"dek": "How new imaging and AI tools are revealing senescent cells and proposing genetic discoveries.",
+"src": [
+"PET scans can detect ‘zombie’ cells linked to aging and cancer",
+"Anthropic wants to solve biology. It needs scientists’ help.",
+"Claude mined genetic data for possible discoveries—Anthropic is asking scientists to help test them",
+"Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’"
+],
+"terms": [
+"PET scan",
+"Senescent cell",
+"β‑galactosidase",
+"Genome gazing",
+"Claude conjecture"
+]
+},
+{
+"d": "2026-12-18-evening",
+"id": "ai-speech-test-spots-alzheimer-s-in-under-a-minute",
+"t": "AI Speech Test Spots Alzheimer’s in Under a Minute",
+"dek": "Penn State researchers have built an AI tool that analyzes spoken language to flag early dementia signs quickly and non‑invasively.",
+"src": [
+"AI could spot early signs of Alzheimer’s in under a minute"
+],
+"terms": [
+"biomarker",
+"agentic AI",
+"speech‑based biomarker"
+]
+},
+{
+"d": "2026-12-18-evening",
+"id": "neuroplasticity-new-limits-on-adult-brain-change",
+"t": "Neuroplasticity: New Limits on Adult Brain Change",
+"dek": "Modern studies question how much the adult brain can reorganize after injury or learning.",
+"src": [
+"Writing the next chapter on neuroplasticity"
+],
+"terms": [
+"Neuroplasticity",
+"Cortical reorganization",
+"Constraint‑induced movement therapy",
+"Functional MRI (fMRI)"
+]
+},
+{
+"d": "2026-12-18-evening",
+"id": "ibn-arabi-s-core-metaphysical-contributions",
+"t": "Ibn ʿArabi’s Core Metaphysical Contributions",
+"dek": "How Ibn ʿArabi shaped post‑formative Islamic philosophy through key concepts and texts.",
+"src": [
+"The School of Ibn ʿArabi"
+],
+"terms": [
+"Tajalli",
+"Al‑asma’",
+"Mazhar",
+"Al‑insān al‑kāmil",
+"Khirqa"
+]
+},
+{
+"d": "2026-12-18-evening",
+"id": "modern-teleological-arguments-meet-science",
+"t": "Modern Teleological Arguments Meet Science",
+"dek": "How contemporary design arguments incorporate today’s biological and cosmological knowledge.",
+"src": [
+"Teleological Arguments for God’s Existence"
+],
+"terms": [
+"teleological argument",
+"analogical argument",
+"fine‑tuning",
+"Intelligent Design"
+]
+},
+{
+"d": "2026-12-18-evening",
+"id": "satish-gujral-from-partition-trauma-to-architectural-vision",
+"t": "Satish Gujral: From Partition Trauma to Architectural Vision",
+"dek": "How Gujral turned personal loss and the horrors of Partition into a lifelong artistic and architectural practice.",
+"src": [
+"Satish Gujral and the Making of Modern India"
+],
+"terms": [
+"Partition",
+"Expressionism",
+"Muralists",
+"Mixed media"
+]
+},
+{
+"d": "2026-12-18-evening",
+"id": "why-liability-and-insurance-struggle-with-ai-risks",
+"t": "Why Liability and Insurance Struggle with AI Risks",
+"dek": "An institutional look at how history shows limits to using tort law and insurers to govern fast‑moving AI.",
+"src": [
+"The Limits of Regulating AI Safety Through Liability and Insurance: Lessons From Cybersecurity",
+"AI and 19 Other General Purpose Technologies: A 200-Year Stock Market Perspective"
+],
+"terms": [
+"tort law",
+"actuarial model",
+"general‑purpose technology (GPT)",
+"CAPE",
+"risk attribution"
+]
+},
+{
 "d": "2026-12-17-evening",
 "id": "how-practice-rewires-the-brain-s-physical-insulation",
 "t": "How Practice Rewires the Brain's Physical Insulation",
