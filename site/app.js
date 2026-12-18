@@ -189,10 +189,8 @@ async function renderHome() {
   const going = all.filter(x => (S.progress[pkey(x.date, x.s)]?.sec || 1) > 1)
                    .sort((a, b) => (S.progress[pkey(b.date, b.s)]?.t || 0) - (S.progress[pkey(a.date, a.s)]?.t || 0))[0];
   const chip = (key, val, label, on) => `<button class="lchip${on ? " on" : ""}" data-lib="${key}" data-val="${esc(val)}">${esc(label)}</button>`;
-  app.innerHTML = `<div class="bar"><div class="in"><div class="word">Read</div>
-      <div class="mid"></div><a class="ib" href="#/settings" aria-label="Settings">${I.gear}</a></div></div>
+  app.innerHTML = `<div class="bar"><div class="in"><div class="mid"></div><a class="ib" href="#/settings" aria-label="Settings">${I.gear}</a></div></div>
     <div class="lib">
-      <div class="lhead"><h1>${greeting()}</h1><p>Choose what to read.</p></div>
       ${going ? `<a class="begin" href="#/read/${going.date}/${encodeURIComponent(going.s.id)}"><div>
           <div class="lab">Continue reading</div><div class="t">${esc(going.s.title)}</div></div><div class="go">${I.right}</div></a>` : ""}
       ${latest.partial ? `<p class="writing typing">New stories are being written. They'll appear here as they're ready.</p>` : ""}
