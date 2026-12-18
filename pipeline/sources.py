@@ -8,6 +8,11 @@ kind = "story"    timeless stories: inventors, founders, turning points in histo
 Every feed is a public RSS/Atom feed (sites without one, like Reuters and National Geographic, come through
 Google News search feeds). A feed that fails on a given day is simply skipped, and paywalled
 articles fall back to the summary in the feed. Add a source by appending (name, url, kind) to a topic.
+
+Each topic has two halves, and each night's stories are drawn half from each:
+"feeds"        the mainstream: big newsrooms, major magazines and top journals
+"independent"  original work outside it: independent writers and researchers, small and non-profit outlets, preprints
+               and open journals. These stories are checked for soundness first (validity.py).
 """
 
 TOPICS = [
@@ -42,13 +47,22 @@ TOPICS = [
             ("Project Syndicate", "https://www.project-syndicate.org/rss", "analysis"),
             ("Liberty Street Economics (NY Fed)", "https://libertystreeteconomics.newyorkfed.org/feed/", "analysis"),
             ("FRED Blog (St. Louis Fed)", "https://fredblog.stlouisfed.org/feed/", "analysis"),
-            ("CEPR VoxEU", "https://cepr.org/rss/vox-content", "analysis"),
             ("Bruegel", "https://www.bruegel.org/rss.xml", "analysis"),
+            ("NBER Working Papers", "https://www.nber.org/rss/new.xml", "research"),
+        ],
+        "independent": [
+            ("CEPR VoxEU", "https://cepr.org/rss/vox-content", "analysis"),
             ("Noahpinion", "https://www.noahpinion.blog/feed", "analysis"),
             ("Apricitas Economics", "https://www.apricitas.io/feed", "analysis"),
             ("Marginal Revolution", "https://marginalrevolution.com/feed", "analysis"),
-            ("NBER Working Papers", "https://www.nber.org/rss/new.xml", "research"),
             ("arXiv · General Economics", "https://rss.arxiv.org/rss/econ.GN", "research"),
+            ("Works in Progress", "https://www.worksinprogress.news/feed", "analysis"),
+            ("Construction Physics", "https://www.construction-physics.com/feed", "analysis"),
+            ("The Leap Blog (Indian policy research)", "https://blog.theleapjournal.org/feeds/posts/default", "analysis"),
+            ("Phenomenal World", "https://www.phenomenalworld.org/feed/", "analysis"),
+            ("Conversable Economist", "https://conversableeconomist.com/feed/", "analysis"),
+            ("Asterisk", "https://asteriskmag.com/feed", "analysis"),
+            ("Net Interest", "https://www.netinterest.co/feed", "analysis"),
         ],
     },
     {
@@ -71,9 +85,17 @@ TOPICS = [
             ("Harvard Business Review", "https://feeds.hbr.org/harvardbusiness", "analysis"),
             ("Knowledge at Wharton", "https://knowledge.wharton.upenn.edu/feed/", "analysis"),
             ("MIT Sloan Management Review", "https://sloanreview.mit.edu/feed/", "analysis"),
+            ("The Economist · Business", "https://www.economist.com/business/rss.xml", "analysis"),
+        ],
+        "independent": [
             ("Stratechery", "https://stratechery.com/feed/", "analysis"),
             ("Not Boring", "https://www.notboring.co/feed", "analysis"),
-            ("The Economist · Business", "https://www.economist.com/business/rss.xml", "analysis"),
+            ("The Daily Brief (Zerodha)", "https://thedailybrief.zerodha.com/feed", "analysis"),
+            ("Rest of World", "https://restofworld.org/feed/latest", "analysis"),
+            ("Commoncog", "https://commoncog.com/rss/", "analysis"),
+            ("Platformer", "https://www.platformer.news/rss/", "analysis"),
+            ("BIG by Matt Stoller", "https://www.thebignewsletter.com/feed", "analysis"),
+            ("404 Media", "https://www.404media.co/rss/", "analysis"),
         ],
     },
     {
@@ -99,8 +121,18 @@ TOPICS = [
             ("The Atlantic", "https://www.theatlantic.com/feed/all/", "analysis"),
             ("Foreign Affairs", "https://www.foreignaffairs.com/rss.xml", "analysis"),
             ("Foreign Policy", "https://foreignpolicy.com/feed/", "analysis"),
+        ],
+        "independent": [
             ("ProPublica", "https://feeds.propublica.org/propublica/main", "analysis"),
             ("War on the Rocks", "https://warontherocks.com/feed/", "analysis"),
+            ("Scroll.in", "https://feeds.feedburner.com/ScrollinArticles.rss", "news"),
+            ("The Conversation", "https://theconversation.com/global/articles.atom", "analysis"),
+            ("Bellingcat", "https://www.bellingcat.com/feed/", "analysis"),
+            ("New Lines Magazine", "https://newlinesmag.com/feed/", "analysis"),
+            ("ChinaTalk", "https://www.chinatalk.media/feed", "analysis"),
+            ("Pekingnology", "https://www.pekingnology.com/feed", "analysis"),
+            ("Global Voices", "https://globalvoices.org/feed/", "analysis"),
+            ("Good Authority", "https://goodauthority.org/feed/", "analysis"),
         ],
     },
     {
@@ -113,12 +145,20 @@ TOPICS = [
             ("Neuroscience News", "https://neurosciencenews.com/feed/", "news"),
             ("Psyche", "https://psyche.co/feed", "analysis"),
             ("Greater Good (Berkeley)", "https://greatergood.berkeley.edu/site/rss/articles", "analysis"),
-            ("Behavioral Scientist", "https://behavioralscientist.org/feed/", "analysis"),
             ("Nautilus", "https://nautil.us/feed/", "analysis"),
             ("Nature Human Behaviour", "https://www.nature.com/nathumbehav.rss", "research"),
             ("Trends in Cognitive Sciences", "https://www.cell.com/trends/cognitive-sciences/inpress.rss", "research"),
             ("Psychological Science", "https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=pssa&type=etoc&feed=rss", "research"),
+        ],
+        "independent": [
+            ("Behavioral Scientist", "https://behavioralscientist.org/feed/", "analysis"),
             ("arXiv · Neurons and Cognition", "https://rss.arxiv.org/rss/q-bio.NC", "research"),
+            ("Experimental History", "https://www.experimental-history.com/feed", "analysis"),
+            ("The Transmitter", "https://www.thetransmitter.org/feed/", "analysis"),
+            ("Seeds of Science", "https://www.theseedsofscience.pub/feed", "analysis"),
+            ("The Conversation · Health", "https://theconversation.com/global/health/articles.atom", "analysis"),
+            ("PLOS Mental Health", "https://journals.plos.org/mentalhealth/feed/atom", "research"),
+            ("medRxiv · Psychiatry & Psychology", "https://connect.medrxiv.org/medrxiv_xml.php?subject=psychiatry_and_clinical_psychology", "research"),
         ],
     },
     {
@@ -136,14 +176,27 @@ TOPICS = [
             ("Scientific American", "https://www.scientificamerican.com/platform/syndication/rss/", "news"),
             ("Phys.org", "https://phys.org/rss-feed/", "news"),
             ("NASA", "https://www.nasa.gov/news-release/feed/", "news"),
-            ("Carbon Brief", "https://www.carbonbrief.org/feed/", "analysis"),
             ("The Indian Express · Technology", "https://indianexpress.com/section/technology/feed/", "news"),
             ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index", "news"),
             ("Wired", "https://www.wired.com/feed/rss", "news"),
             ("The Verge", "https://www.theverge.com/rss/index.xml", "news"),
             ("IEEE Spectrum", "https://spectrum.ieee.org/feeds/feed.rss", "analysis"),
             ("MIT Technology Review", "https://www.technologyreview.com/feed/", "analysis"),
+        ],
+        "independent": [
+            ("Carbon Brief", "https://www.carbonbrief.org/feed/", "analysis"),
             ("arXiv · Artificial Intelligence", "https://rss.arxiv.org/rss/cs.AI", "research"),
+            ("Undark", "https://undark.org/feed/", "analysis"),
+            ("Mongabay", "https://news.mongabay.com/feed/", "analysis"),
+            ("Understanding AI", "https://www.understandingai.org/feed", "analysis"),
+            ("Interconnects", "https://www.interconnects.ai/feed", "analysis"),
+            ("Import AI", "https://importai.substack.com/feed", "analysis"),
+            ("Epoch AI", "https://epochai.substack.com/feed", "analysis"),
+            ("Asimov Press", "https://www.asimov.press/feed", "analysis"),
+            ("Retraction Watch", "https://retractionwatch.com/feed/", "analysis"),
+            ("Our World in Data", "https://ourworldindata.org/atom.xml", "analysis"),
+            ("Hannah Ritchie", "https://hannahritchie.substack.com/feed", "analysis"),
+            ("PLOS Biology", "https://journals.plos.org/plosbiology/feed/atom", "research"),
         ],
     },
     {
@@ -153,13 +206,18 @@ TOPICS = [
         "feeds": [
             ("Aeon", "https://aeon.co/feed.rss", "analysis"),
             ("Noema", "https://www.noemamag.com/feed/", "analysis"),
+            ("Big Think", "https://bigthink.com/feed/", "analysis"),
+        ],
+        "independent": [
             ("The Marginalian", "https://www.themarginalian.org/feed/", "analysis"),
             ("The Point", "https://thepointmag.com/feed/", "analysis"),
-            ("Big Think", "https://bigthink.com/feed/", "analysis"),
             ("1000-Word Philosophy", "https://1000wordphilosophy.com/feed/", "analysis"),
             ("The Philosopher's Magazine", "https://www.philosophersmag.com/feed", "analysis"),
             ("Daily Nous", "https://dailynous.com/feed/", "news"),
             ("Stanford Encyclopedia (new & revised)", "https://plato.stanford.edu/rss/sep.xml", "research"),
+            ("Philosophy Now", "https://philosophynow.org/rss", "analysis"),
+            ("Practical Ethics (Oxford)", "https://blog.practicalethics.ox.ac.uk/feed/", "analysis"),
+            ("The Hinternet", "https://www.the-hinternet.com/feed", "analysis"),
         ],
     },
     {
@@ -174,17 +232,27 @@ Prefer stories with a clear arc and a lesson the reader can use: how a decision 
 failed. Skip trivia, anniversaries with nothing to tell, listicles, quizzes, and travel or curiosity pieces.""",
         "feeds": [
             ("Wikipedia · Today's featured article", "https://en.wikipedia.org/w/api.php?action=featuredfeed&feed=featured&feedformat=atom", "story"),
-            ("Acquired (podcast: company histories)", "https://feeds.transistor.fm/acquired", "story"),
-            ("The Generalist (founder profiles)", "https://www.generalist.com/feed", "story"),
             ("Smithsonian · History", "https://www.smithsonianmag.com/rss/history/", "story"),
             ("Smithsonian · Innovation", "https://www.smithsonianmag.com/rss/innovation/", "story"),
             ("History Extra (BBC History Magazine)", "https://www.historyextra.com/feed/", "story"),
             ("JSTOR Daily", "https://daily.jstor.org/feed/", "story"),
+        ],
+        "independent": [
+            ("Acquired (podcast: company histories)", "https://feeds.transistor.fm/acquired", "story"),
+            ("The Generalist (founder profiles)", "https://www.generalist.com/feed", "story"),
             ("Medievalists.net", "https://www.medievalists.net/feed/", "story"),
             ("Roots of Progress (history of inventions)", "https://rootsofprogress.org/feed.xml", "story"),
+            ("Public Domain Review", "https://publicdomainreview.org/rss.xml", "story"),
+            ("Res Obscura", "https://resobscura.substack.com/feed", "story"),
+            ("Contingent Magazine", "https://contingentmagazine.org/feed/", "story"),
+            ("Not Even Past", "https://notevenpast.org/feed/", "story"),
+            ("The Scholar's Stage", "https://scholars-stage.org/feed/", "story"),
+            ("Tontine Coffee-House (history of finance)", "https://tontinecoffeehouse.com/feed/", "story"),
+            ("A Collection of Unmitigated Pedantry", "https://acoup.blog/feed/", "story"),
         ],
     },
 ]
 
 MAX_AGE_DAYS = {"news": 2, "analysis": 7, "research": 14, "story": 60}
+INDIE_AGE_DAYS = {**MAX_AGE_DAYS, "analysis": 14}   # independent writers publish less often
 MAX_PER_FEED = 25   # newest items taken from each feed (arXiv lists hundreds a day)

@@ -8,13 +8,17 @@ It's a laptop app: the "Read" Desktop shortcut opens it in its own window (Brave
 bar), and every visit loads the latest version.
 
 ## Twice a day
-1. **09:00 and 21:00 IST** (a morning and an evening edition): GitHub Actions reads about 110 sources, listed in `pipeline/sources.py`:
+1. **09:00 and 21:00 IST** (a morning and an evening edition): GitHub Actions reads about 165 sources, listed in `pipeline/sources.py`:
    - **Indian:** The Indian Express (incl. Explained), The Economic Times, Business Standard, Mint, The Hindu,
      BusinessLine, Inc42, YourStory.
    - **World:** Reuters, Bloomberg, WSJ, FT, The Economist, BBC, Guardian, NYT, NPR, Al Jazeera, DW, France 24, Politico.
    - **Analysis:** NY Fed, VoxEU, Project Syndicate, Bruegel, Noahpinion, Stratechery, HBR, Foreign Affairs,
      The Atlantic, Quanta, National Geographic, Smithsonian, Nautilus, Aeon, Noema.
    - **Research:** NBER, arXiv, Nature Human Behaviour, Trends in Cognitive Sciences, the Stanford Encyclopedia.
+   - **Half and half:** each topic lists mainstream `feeds` and an `independent` half (independent writers and
+     researchers, small and non-profit outlets, preprints, open journals). Each night's stories aim for half of each.
+   - **Soundness check** (`pipeline/validity.py`): papers are looked up in Crossref (retracted ones are dropped,
+     preprints labelled), and independent stories and papers need an evidence mark of 6/10 before they're written.
 2. For each topic (Economics & Finance, Business & Companies, Politics & World, Psychology & Mind, Science &
    Technology, Philosophy & Ideas, History & Innovators), Gemini acts as **editor**. It picks the 3–4 most consequential stories, merges
    coverage of the same event, and includes new research when it's strong. Stories already covered are skipped.

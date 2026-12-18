@@ -11,6 +11,7 @@ import calendar
 import concurrent.futures as cf
 import datetime as dt
 import html
+import itertools
 import json
 import os
 import re
@@ -36,7 +37,8 @@ import llm  # noqa: E402
 import history  # noqa: E402
 import importance  # noqa: E402
 from reader import PROFILE  # noqa: E402
-from sources import MAX_AGE_DAYS, MAX_PER_FEED, TOPICS  # noqa: E402
+import validity  # noqa: E402
+from sources import INDIE_AGE_DAYS, MAX_AGE_DAYS, MAX_PER_FEED, TOPICS  # noqa: E402
 
 TZ = ZoneInfo(os.environ.get("READ_TZ", "Asia/Kolkata"))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
@@ -52,7 +54,7 @@ def clean(text: str, limit: int = 0) -> str:
     return text[:limit].rsplit(" ", 1)[0] + "…" if limit and len(text) > limit else text
 
 
-def read_feed(feed):
+def read_feed(feed, indie=False):
     name, url, kind = feed
     try:
         r = requests.get(url, headers=UA, timeout=25)
@@ -64,7 +66,7 @@ def read_feed(feed):
     for e in parsed.entries[:MAX_PER_FEED]:
         t = e.get("published_parsed") or e.get("updated_parsed")
         ts = calendar.timegm(t) if t else now - 86400          # undated research listings count as recent
-        if now - ts > MAX_AGE_DAYS[kind] * 86400:
+        if now - ts > (INDIE_AGE_DAYS if indie else MAX_AGE_DAYS)[kind] * 86400:
             continue
         link = e.get("link") or ""
         title = clean(e.get("title", ""))
@@ -73,19 +75,33 @@ def read_feed(feed):
             link, title = "https://en.wikipedia.org" + art.group(1), html.unescape(art.group(2))
         if not link or not title:
             continue
-        out.append({"source": name, "kind": kind, "title": title, "url": link.split("?utm")[0],
+        out.append({"source": name, "kind": kind, "indie": indie, "title": title, "url": link.split("?utm")[0],
                     "summary": clean(e.get("summary", "") or e.get("description", ""), 600),
                     "date": dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m-%d")})
     return out
 
 
-def full_text(item) -> str:
+def extract(url) -> str:
     try:
-        raw = trafilatura.fetch_url(item["url"])
-        text = trafilatura.extract(raw, include_comments=False, include_tables=False, favor_precision=True) if raw else None
+        raw = trafilatura.fetch_url(url)
+        return (trafilatura.extract(raw, include_comments=False, include_tables=False, favor_precision=True) or "").strip() if raw else ""
     except Exception:
-        text = None
-    text = (text or "").strip()
+        return ""
+
+
+def full_text(item) -> str:
+    url, text = item["url"], ""
+    if "arxiv.org/abs/" in url:                               # the paper itself, not just its abstract
+        text = extract(url.replace("/abs/", "/html/"))
+    elif re.search(r"(bio|med)rxiv\.org/content", url):
+        text = extract(url.split("?")[0] + ".full")
+    if len(text) < 2000:
+        text = extract(url) or text
+    if item["kind"] == "research" and len(text) > 8000:       # keep what the authors say are its weak points
+        m = list(re.finditer(r"\blimitations?\b", text[6000:], re.I))
+        if m:
+            at = 6000 + m[-1].start()
+            return text[:6000] + "\n[…]\n" + text[max(6000, at - 200):at + 1500]
     if len(text) < 400:                                       # paywall / blocked: the feed's own summary
         text = item["summary"]
     return text[:8000]                                     # keeps each story within the free per-minute limits
@@ -99,18 +115,23 @@ few stories in a topic are genuinely worth 5-10 minutes of deep reading today.""
 PICK_PROMPT = """Topic: {topic}
 Today: {today}
 
-Below are recent items from reputable sources (news, analysis and new research), as
-[id] (source · kind · date) title — summary
+Below are recent items (news, analysis and new research), as
+[id] (source · group · kind · date) title — summary
+The group is "mainstream" (big newsrooms, major magazines, top journals) or "independent" (original work by
+independent writers and researchers, small or non-profit outlets, preprints and open journals).
 
 {items}
 
 Recently covered (do not repeat unless there is a materially new development):
 {recent}
 
-Shortlist up to {n} of the most important stories for this topic: big stories, and stories with something real to
-learn or use.
+Shortlist the most important stories for this topic: up to {n} led by a mainstream item AND up to {n} led by an
+independent item. Choose big stories, and stories with something real to learn or use.
 {rules}
-Merge items about the same story.
+Independent items need not be breaking news: choose original reporting, data, research or a well-evidenced argument
+that the big outlets don't have. Skip link round-ups, personal updates, teasers for paid posts, unsupported opinion,
+partisan polemic, and papers that are narrow, purely technical or tiny.
+Merge items about the same story, with the one that has the original work or the fullest account first.
 
 If nothing in this list is both important and definitive, return an empty list. That is a good answer.
 
@@ -133,7 +154,7 @@ def as_id(x):
 
 def pick(topic, cands, recent, n):
     def prompt(k=len(cands), summary=220, n_recent=40):
-        items = "\n".join(f"[{i}] ({c['source']} · {c['kind']} · {c['date']}) {c['title']}"
+        items = "\n".join(f"[{i}] ({c['source']} · {'independent' if c.get('indie') else 'mainstream'} · {c['kind']} · {c['date']}) {c['title']}"
                           + (f" — {clean(c['summary'], summary)}" if summary else "") for i, c in enumerate(cands[:k]))
         return PICK_PROMPT.format(topic=topic["name"], today=today_str(), items=items, n=n, rules=topic.get("pick_rules", NEWS_RULES),
                                   recent="\n".join(f"- {h}" for h in recent[:n_recent]) or "- (none)")
@@ -153,7 +174,8 @@ def pick(topic, cands, recent, n):
         if ids:
             used.update(ids)
             picked.append({"items": [cands[i] for i in ids], "angle": s.get("angle", ""), "why": s.get("why", "")})
-    return picked[:n]
+    sides = [[p for p in picked if bool(p["items"][0].get("indie")) == i][:n] for i in (False, True)]
+    return sides[0] + sides[1]
 
 
 # No fixed number and no cap: every story that rates high enough goes in, and the app orders your queue by rating.
@@ -163,29 +185,43 @@ RATE_PROMPT = PROFILE.replace("{", "{{").replace("}", "}}") + """
 
 Each story comes with the opening of its source articles. Read them first and score what the sources actually
 report and support, not the headline's hype (a thin or vague source means lower "solidity" and "learning"). "covered before" lists past stories that share keywords
-with it; if it is really the same story again, "novelty" is low (0-3).
+with it; if it is really the same story again, "novelty" is low (0-3). Score an independent story by the same rules:
+on what it reports, finds or teaches, not on how well known its publisher is.
+
+{trust}
 
 STORIES
 {items}
 
-Return JSON: {{"ratings": [{{"id": story id, "ratings": {shape}}}]}}"""
+Return JSON: {{"ratings": [{{"id": story id, "ratings": {shape}, "trust": 0-10, "concern": "..."}}]}}"""
 
 
-def rate(stories):
-    """The 0-10 ratings on the seven metrics for each story; stories = [(id, text describing it)]."""
+def excerpt(it, text):
+    """What the rater reads of a source: the opening; for a paper also the part on its limitations."""
+    if it["kind"] != "research":
+        return text[:1800 if not it.get("indie") else 2500]
+    head, _, tail = text.partition("[…]")
+    return head[:3000] + (" […] " + tail[:1200] if tail else "")
+
+
+def rate(stories, trust=None):
+    """The 0-10 ratings on the seven metrics for each story; stories = [(id, text describing it)].
+    trust, if given, is filled with {id: (0-10 soundness mark, its main weakness)}."""
     if not stories:
         return {}
     out = {}
     for k in range(0, len(stories), 5):                   # small batches: each story comes with its source texts
         chunk = stories[k:k + 5]
         try:
-            got = llm.generate_json(RATE_PROMPT.format(rules=importance.RATING_INSTRUCTIONS, shape=importance.RATING_JSON,
+            got = llm.generate_json(RATE_PROMPT.format(rules=importance.RATING_INSTRUCTIONS, trust=validity.TRUST_RULES, shape=importance.RATING_JSON,
                                                        items="\n\n".join(f"[{i}] {t}" for i, t in chunk)),
                                     temperature=0.1, tier="best", max_tokens=4000)
             for r in got.get("ratings", []) if isinstance(got, dict) else []:
                 i = as_id(r.get("id"))
                 if i is not None and isinstance(r.get("ratings"), dict):
                     out[i] = {m: r["ratings"].get(m) for m in importance.METRICS}
+                    if trust is not None:
+                        trust[i] = (r.get("trust"), str(r.get("concern") or ""))
         except Exception as e:
             print("  rating failed:", e, flush=True)
     return out
@@ -200,6 +236,7 @@ have shortlisted stories. Keep every one that is genuinely important; drop the r
 - Importance: consequence (how many people, how much money, power or knowledge it changes, and for how long), how much
   there is to understand (a real mechanism, decision or idea), and whether it is definitive, newly reported news.
 - No quotas: several from one field and none from another is fine if that is where the important news is.
+- Judge independent and mainstream stories alike, by their substance: never drop one for coming from a small outlet.
 - Never two about the same event. If two shortlisted items are the same event seen from different fields (e.g. a
   company scandal that is also a geopolitical story), choose it once and merge the other into it.
 - Label each chosen story with every field it genuinely belongs to (1-3), from: {fields}.
@@ -228,7 +265,7 @@ def earlier(s, covered):
 def choose(shortlist, recent, covered=()):
     if not shortlist:
         return []
-    items = "\n".join(f"[{i}] ({s['topic']['name']}) "
+    items = "\n".join(f"[{i}] ({s['topic']['name']} · {'independent' if s['items'][0].get('indie') else 'mainstream'}) "
                       f"{s['items'][0]['title']} | angle: {s['angle']} | why: {s['why']}"
                       + "".join(f"\n      earlier: {x}" for x in earlier(s, covered))
                       for i, s in enumerate(shortlist))
@@ -267,6 +304,8 @@ Rules you never break:
 - Every fact about this event (names, numbers, dates, quotes, what happened) comes ONLY from the source texts, and you
   say who reported it: "The Financial Times reports…", "According to Reuters…", "A new NBER paper finds…".
   Where only one outlet reports something, or it rests on anonymous sources, say so.
+- A source marked independent is one writer's or a small outlet's own work: name them, and keep what they found or
+  documented apart from what they argue. If a paper is marked not yet peer reviewed, say so early, in plain words.
 - Never invent scenes, dialogue, feelings, motives or details. Do not dramatise. No "Picture this", no cliffhangers,
   no breathless adjectives. A calm, warm, plain-spoken tone, like a good teacher explaining the news over coffee.
 - To explain HOW something works, use real examples and case studies from history or other countries (e.g. the 2008
@@ -435,7 +474,8 @@ def write(topic, story, tier="best"):
     if not texts or len(texts) != len(items):
         with cf.ThreadPoolExecutor(4) as ex:
             texts = list(ex.map(full_text, items))
-    blocks = [f"[{i + 1}] {it['source']} ({it['kind']}, {it['date']}): {it['title']}\n{t}"
+    blocks = [f"[{i + 1}] {it['source']} ({'independent ' if it.get('indie') else ''}{it['kind']}, {it['date']}"
+              f"{', ' + it['check'] if it.get('check') else ''}): {it['title']}\n{t}"
               for i, (it, t) in enumerate(zip(items, texts))]
     # the depth of the sources sets the length: about a third of what they contain, 350-1100 words
     src_words = sum(len(t.split()) for t in texts)
@@ -490,6 +530,9 @@ def write(topic, story, tier="best"):
         "title": piece.get("title", items[0]["title"]),
         "dek": piece.get("dek", ""),
         "kind": items[0]["kind"],
+        "indie": bool(items[0].get("indie")),
+        "check": items[0].get("check", ""),               # e.g. "Preprint, not yet peer reviewed"
+        "trust": story.get("trust"),
         "why": story["why"],
         "rating": story.get("rating", {}),
         "score": story.get("score"),
@@ -712,20 +755,26 @@ def main():
             (out_dir / f"{e['date']}.json").unlink(missing_ok=True)
         index_path.write_text(json.dumps(idx[:90], ensure_ascii=False, indent=1), "utf-8")
 
-    # 1. each topic's editor shortlists its two strongest stories (light model)
+    # 1. each topic's editor shortlists its strongest stories: up to two mainstream, two independent (light model)
     shortlist = []
     for topic in TOPICS:
         if wanted and topic["id"] not in wanted:
             continue
         print(f"\n== {topic['name']}", flush=True)
         with cf.ThreadPoolExecutor(10) as ex:
-            cands = [c for batch in ex.map(read_feed, topic["feeds"]) for c in batch]
-        # newest first, then take turns across sources so every outlet gets a voice in the editor's list
-        cands.sort(key=lambda c: c["date"], reverse=True)
-        by_src = {}
-        for c in cands:
-            by_src.setdefault(c["source"], []).append(c)
-        cands = [c for rnd in range(MAX_PER_FEED) for lst in by_src.values() if rnd < len(lst) for c in [lst[rnd]]]
+            main_c = [c for batch in ex.map(read_feed, topic["feeds"]) for c in batch]
+            indie_c = [c for batch in ex.map(lambda f: read_feed(f, True), topic["independent"]) for c in batch]
+        # newest first, taking turns across sources so every outlet gets a voice in the editor's list, and the two
+        # halves alternate, so the list stays half and half however far it is cut
+        n_src, halves = 0, []
+        for half in (main_c, indie_c):
+            half.sort(key=lambda c: c["date"], reverse=True)
+            by_src = {}
+            for c in half:
+                by_src.setdefault(c["source"], []).append(c)
+            n_src += len(by_src)
+            halves.append([lst[rnd] for rnd in range(MAX_PER_FEED) for lst in by_src.values() if rnd < len(lst)])
+        cands = [c for pair in itertools.zip_longest(*halves) for c in pair if c]
         dedup, titles = [], set()
         for c in cands:
             key = re.sub(r"\W+", "", c["title"].lower())[:60]
@@ -733,11 +782,11 @@ def main():
                 titles.add(key)
                 dedup.append(c)
         cands = dedup[:240]
-        print(f"  {len(cands)} candidates from {len(by_src)} sources", flush=True)
+        print(f"  {len(cands)} candidates ({sum(c['indie'] for c in cands)} independent) from {n_src} sources", flush=True)
         if not cands:
             continue
         try:
-            got = pick(topic, cands, recent_heads.get(topic["id"], []) + all_recent, 3)
+            got = pick(topic, cands, recent_heads.get(topic["id"], []) + all_recent, 2)
             print(f"  shortlisted {len(got)}" + ("" if got else " (nothing new and definitive)"), flush=True)
             for s in got:
                 shortlist.append({**s, "topic": topic})
@@ -758,33 +807,47 @@ def main():
         texts = list(ex.map(full_text, [it for s in chosen for it in s["items"]]))
     for s in chosen:
         s["texts"], texts = texts[:len(s["items"])], texts[len(s["items"]):]
+    sound = []
+    for s in chosen:                                      # retracted papers and unreadable sources go before rating
+        why = validity.check_story(s)
+        if why:
+            print(f"  dropped ({why}): {s['items'][0]['title'][:70]}", flush=True)
+        else:
+            sound.append(s)
+    chosen = sound
     desc = [(i, f"({', '.join(s.get('fields') or [s['topic']['name']])}) {s['items'][0]['title']} | angle: {s['angle']}"
                 f" | why: {s['why']}" + "".join(f" | covered before: {x}" for x in earlier(s, covered))
-                + "".join(f"\n  SOURCE {it['source']} ({it['date']}): {it['title']}\n  {' '.join(t.split())[:1800]}"
+                + "".join(f"\n  SOURCE {it['source']} ({'independent, ' if it.get('indie') else ''}{it['kind']}, {it['date']}"
+                          f"{', ' + it['check'] if it.get('check') else ''}): {it['title']}\n  "
+                          f"{excerpt(it, ' '.join(t.split()))}"
                           for it, t in list(zip(s["items"], s["texts"]))[:3]))
             for i, s in enumerate(chosen)]
-    ratings = rate(desc)
+    trust = {}
+    ratings = rate(desc, trust)
     for i, s in enumerate(chosen):
         s["rating"] = ratings.get(i, {})
+        s["trust"], s["concern"] = trust.get(i, (None, ""))
         s["score"] = importance.score(s["rating"], s.get("fields")) if s["rating"] else 0
+    for s in chosen:
+        if s["rating"] and not validity.trusted(s):
+            print(f"  not sound enough (trust {s['trust']}: {s['concern'][:80]}): {s['items'][0]['title'][:70]}", flush=True)
+    chosen = [s for s in chosen if validity.trusted(s)]
     chosen = importance.dedupe(chosen)                    # backstop: never two stories about one event
     for s in chosen:                                      # a merged twin may have brought in psychology/philosophy
         s["score"] = importance.score(s["rating"], s.get("fields")) if s["rating"] else 0
     chosen.sort(key=lambda s: -s["score"])
     print("\nratings (" + " ".join(importance.METRICS) + "):", flush=True)
     for s in chosen:
-        print(f"  {s['score']:4.1f}  {[s['rating'].get(m) for m in importance.METRICS]}  {s['items'][0]['title'][:70]}", flush=True)
-    if a.dry_run:
-        return
-    # a busy night raises tonight's bar (7, then 7.2, then 7.5) so only the strongest get written
-    bar = importance.THRESHOLD
-    for bar in importance.night_bars():
-        if sum(s["score"] >= bar for s in chosen) <= importance.NIGHT_MAX:
-            break
-    chosen = [s for s in chosen if s["score"] >= bar]
+        print(f"  {s['score']:4.1f}  {'indie' if s['items'][0].get('indie') else 'main '}  trust {s['trust']}  {[s['rating'].get(m) for m in importance.METRICS]}  {s['items'][0]['title'][:70]}", flush=True)
+    # half mainstream, half independent; a busy night raises the bar (7, then 7.2, then 7.5) for the fuller half
+    chosen = importance.balance(chosen)
     if a.stories:
         chosen = chosen[:a.stories]
-    print(f"\nchosen {len(chosen)} (bar {bar})", flush=True)
+    print(f"\nchosen {len(chosen)} ({sum(bool(s['items'][0].get('indie')) for s in chosen)} independent)", flush=True)
+    for s in chosen:
+        print(f"  {s['score']:4.1f}  {s['items'][0]['source']}: {s['items'][0]['title'][:80]}", flush=True)
+    if a.dry_run:
+        return
     if not chosen:
         print("nothing important enough this time")
         return

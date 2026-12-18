@@ -14,6 +14,24 @@ def night_bars():
     """Tonight's bar, lowest first: the usual bar, then the raised ones (saved stories are still kept at THRESHOLD)."""
     return [THRESHOLD] + [b for b in RAISED_BARS if b > THRESHOLD]
 
+
+def balance(stories):
+    """Tonight's stories, half mainstream and half independent. Each half gets up to NIGHT_MAX / 2; a half with more
+    passing the bar faces the raised bars. Neither half is padded: one with nothing good enough stays short."""
+    half = max(1, NIGHT_MAX // 2)
+    sides = []
+    for indie in (False, True):
+        side = sorted((s for s in stories if bool(s["items"][0].get("indie")) == indie), key=lambda s: -s["score"])
+        for bar in night_bars():
+            passed = [s for s in side if s["score"] >= bar]
+            if len(passed) <= half:
+                break
+        # a raised bar that would leave this half short still lets its best ones in
+        sides.append(passed if len(passed) >= half else [s for s in side if s["score"] >= THRESHOLD][:half])
+    most = max(half, min(map(len, sides)))                # a truly big night may bring more, but equally from both
+    return sorted((s for side in sides for s in side[:most]), key=lambda s: -s["score"])
+
+
 METRICS = {
     "size": "how big the story is: how many people, how much money, power or knowledge it changes",
     "lasting": "how long it will matter (a day = 0, years = 10)",

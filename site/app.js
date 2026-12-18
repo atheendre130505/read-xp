@@ -134,6 +134,7 @@ const pkey = (date, s) => `${date}/${s.id}`;
 const isRead = (date, s) => !!S.progress[pkey(date, s)]?.done;
 const outlets = s => s.sources.map(x => x.source.split(" · ")[0]).filter((v, k, a) => a.indexOf(v) === k);
 const kindLabel = k => ({ news: "Report", analysis: "Analysis", research: "New research", story: "Story" }[k] || k);
+const origin = s => (s.indie ? "Independent · " : "") + kindLabel(s.kind);
 
 // ───────── router ─────────
 async function route() {
@@ -167,7 +168,7 @@ const card = (x, pick) => {
   const opened = (S.progress[pkey(x.date, x.s)]?.sec || 1) > 1;
   return `<a class="card" href="${href}">
     <div class="cover ${genreClass(g[0])}"><span class="cg">${esc(g[0] || "")}</span>
-      <span class="ck">${esc(kindLabel(x.s.kind))}</span><span class="dur">${x.s.minutes} min</span>
+      <span class="ck">${esc(origin(x.s))}</span><span class="dur">${x.s.minutes} min</span>
       ${opened ? `<i class="bar-in" style="width:${Math.round(100 * Math.min(1, ((S.progress[pkey(x.date, x.s)].sec || 1) - 1) / x.s.sections.length))}%"></i>` : ""}</div>
     <div class="ct">${esc(x.s.title)}</div>
     <div class="cd">${esc(x.s.dek || "")}</div>
@@ -227,7 +228,7 @@ async function renderReader(date, id) {
     <article class="story">
       <div class="kicker">${esc(s.topic.name)}</div>
       <h1>${esc(s.title)}</h1><p class="dek">${esc(s.dek)}</p>
-      <div class="meta">${kindLabel(s.kind)}<i class="dot"></i>${s.minutes} min read<i class="dot"></i>${esc(outlets(s).join(", "))}${s.score ? `<i class="dot"></i><span title="${esc(Object.entries(s.rating || {}).map(([k, v]) => `${k} ${v}`).concat(/Psychology|Philosophy/.test(s.topic?.name || "") ? ["+0.5 psychology/philosophy"] : []).join(" · "))}">Rated ${Number(s.score).toFixed(1)}</span>` : ""}</div>
+      <div class="meta">${esc(origin(s))}<i class="dot"></i>${s.check ? `${esc(s.check)}<i class="dot"></i>` : ""}${s.minutes} min read<i class="dot"></i>${esc(outlets(s).join(", "))}${s.score ? `<i class="dot"></i><span title="${esc(Object.entries(s.rating || {}).map(([k, v]) => `${k} ${v}`).concat(/Psychology|Philosophy/.test(s.topic?.name || "") ? ["+0.5 psychology/philosophy"] : []).join(" · "))}">Rated ${Number(s.score).toFixed(1)}</span>` : ""}</div>
       <div id="thread"></div><div id="end"></div><div class="after"></div>
     </article>
     <div class="dock"><div class="in"><div class="cont" id="cont"></div>
