@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-19-evening",
+ "day": "2026-12-19",
+ "edition": "evening",
+ "generated": "2026-12-20T00:44+05:30",
+ "model": "gemini-3.8-flash",
+ "partial": false,
+ "topics": [
+  {
+   "id": "psych",
+   "name": "Psychology & Mind · Science & Technology",
+   "stories": [
+    {
+     "id": "when-ai-offers-comfort-human-empathy-steps-aside",
+     "title": "When AI Offers Comfort, Human Empathy Steps Aside",
+     "dek": "New research shows people offer less care when they learn an acquaintance confided in a chatbot.",
+     "kind": "news",
+     "indie": false,
+     "check": "",
+     "trust": 8,
+     "why": "Uncovers how relying on synthetic companions subtly alters human-to-human empathy and the dynamics of social support in crisis.",
+     "rating": {
+      "size": 6,
+      "lasting": 7,
+      "growth": 7,
+      "learning": 7,
+      "relevance": 7,
+      "novelty": 7,
+      "solidity": 7
+     },
+     "score": 7.36,
+     "minutes": 2,
+     "words": 375,
+     "sections": [
+      {
+       "heading": "The empathy pullback",
+       "cue": "",
+       "body": "PsyPost reports on four studies published in *Computers in Human Behavior* by Ohio State University researchers Madhulika Shastry and Kurt Gray. They found that when people learn a distressed acquaintance turned to an artificial intelligence chatbot for comfort, they offer less of their own support.\n\nThe authors call this **empathy offloading**: putting less effort into comforting someone once technology seems able to handle it. In one experiment with 737 adults, participants told an overwhelmed student had used an AI chat platform posted indifference scores more than two and a half times as high as those told the student leaned on friends."
+      },
+      {
+       "heading": "Offloading the emotional work",
+       "cue": "Why does knowing someone used AI change our behavior?",
+       "body": "PsyPost notes that offering genuine empathy takes mental effort, citing 2019 research showing people often avoid empathizing because they find it draining. Chatbots, by contrast, offer endless patience at any hour.\n\nIn Shastry and Gray's third experiment with 743 adults, participants told an acquaintance had confided in ChatGPT still felt the same moral duty to help. Yet their **supportive actions dropped**: compared with a group given no prior-support details, they asked fewer questions about the person's feelings (3.15 versus 3.73) and offered fewer specific ways to personally help (0.70 versus 0.98)."
+      },
+      {
+       "heading": "Weighing the evidence",
+       "cue": "What are the limits of the findings?",
+       "body": "The researchers note several caveats. In their third experiment, the behavioral differences between hearing someone turned to AI versus another human were limited. Their fourth experiment was also classified as exploratory because the team accidentally overwrote its advance study plan.\n\nStill, the pattern fits broader trends. PsyPost cites a 2026 *Harvard Business Review* analysis finding therapy and companionship have become generative AI's top use. Earlier 2025 experiments also showed observers rated AI replies as more compassionate than human crisis experts. The concern is that synthetic comfort may inadvertently signal to friends that no human support is needed."
+      },
+      {
+       "heading": "Guarding human support",
+       "cue": "What should I take from this?",
+       "body": "Because these findings come from online experiments involving hypothetical acquaintances, they cannot show how close friendships operate over time. Even so, they suggest two practical habits:\n\n* **If you lean on a chatbot**, treat it as an outlet rather than a substitute for community, and let close friends know you still value their presence.\n* **If a friend mentions confiding in AI**, avoid assuming their emotional needs are covered. Take it as an invitation to ask a direct, concrete question about how they are holding up.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "inadvertently",
+       "hint": "accidentally or unintentionally"
+      },
+      {
+       "word": "acquaintance",
+       "hint": "casual contact"
+      },
+      {
+       "word": "indifference",
+       "hint": "apathy or coldness"
+      },
+      {
+       "word": "hypothetical",
+       "hint": "imagined or theoretical"
+      },
+      {
+       "word": "exploratory",
+       "hint": "preliminary investigation"
+      },
+      {
+       "word": "substitute",
+       "hint": "replacement or backup"
+      },
+      {
+       "word": "confiding",
+       "hint": "trusting with secrets"
+      },
+      {
+       "word": "caveats",
+       "hint": "warnings or limits"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Empathy offloading",
+       "meaning": "The tendency to withhold personal emotional care and effort when an external tool, like AI, appears capable of handling it."
+      },
+      {
+       "term": "Cognitive offloading",
+       "meaning": "Relying on external physical or digital tools to perform tasks that otherwise require mental effort."
+      },
+      {
+       "term": "Reading the Mind in the Eyes Test",
+       "meaning": "A psychological task that measures emotion recognition by asking participants to identify feelings solely from photographs of human eyes."
+      }
+     ],
+     "ask": [
+      "Do close friends and family members offload empathy as easily as casual acquaintances do?",
+      "Does receiving empathy from a chatbot actually reduce emotional distress over the long run?",
+      "Could software design changes prevent people from mistaking an AI chat for genuine social resolution?"
+     ],
+     "sources": [
+      {
+       "title": "Confiding in an AI chatbot during a tough week comes with a hidden social cost, new psychology research suggests",
+       "url": "https://www.psypost.org/confiding-in-an-ai-chatbot-during-a-tough-week-comes-with-a-hidden-social-cost-new-psychology-research-suggests/",
+       "source": "PsyPost",
+       "date": "2026-12-19"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
