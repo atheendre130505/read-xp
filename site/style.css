@@ -84,7 +84,7 @@ svg { display:block; }
 .sec .fx { font-weight:600; color:var(--fg); }
 .sec ul, .sec ol { padding-left:1.25em; margin:0 0 1em; } .sec li { margin:0 0 .4em; }
 .sec blockquote { margin:0 0 1em; padding-left:16px; border-left:3px solid var(--line); color:var(--dim); }
-@keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes rise { from { opacity:0; } to { opacity:1; } }
 body.reading .after { padding-bottom:62vh; }   /* room for any line to be scrolled up into the ruler */
 
 /* conversation under a section, Claude-style: your turn in a soft bubble, the reply as plain prose */

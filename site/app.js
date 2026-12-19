@@ -71,7 +71,7 @@ function applySettings() {
   document.body.classList.toggle("ruler-on", !!st.ruler);
   document.body.classList.toggle("hints", !!st.hints);
   $('meta[name="theme-color"]').setAttribute("content", getComputedStyle(r).getPropertyValue("--bg").trim() || "#faf9f5");
-  setRulerTop();
+  if (!reading()) setRulerTop();
 }
 let toastT;
 function toast(msg, ms = 1800) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ms); }
@@ -238,9 +238,6 @@ async function renderReader(date, id) {
   $("#thread").innerHTML = s.sections.slice(0, p.sec).map((_, k) => sectionHTML(k)).join("");
   bindComposer();
   drawBottom();
-  const firstP = $(".sec p");
-  rulerH = firstP ? parseFloat(getComputedStyle(firstP).lineHeight) : S.settings.fs * 1.7;
-  setRulerTop();
   restorePlace();
 }
 
@@ -285,16 +282,111 @@ const barBottom = () => ($(".bar")?.getBoundingClientRect().bottom || 0);
 const dockTop = () => ($(".dock")?.getBoundingClientRect().top || innerHeight);
 const clampRuler = (top, h = rulerH || S.settings.fs * 1.7) => Math.min(Math.max(barBottom(), top), dockTop() - h - 8);
 const rulerTopPx = () => clampRuler(innerHeight * (S.settings.rulerPos ?? 0.3));
-let rulerH = 0;   // height of the line the ruler sits on (measured from the text)
+let rulerH = 0;    // height of the line the ruler sits on (measured from the text)
+let rulerAt = 0;   // where the ruler is now: its usual spot, or higher up while you're on the first lines of a story
 function setRulerTop(top = rulerTopPx(), h = rulerH) {
   const r = document.documentElement.style;
+  rulerAt = top;
   r.setProperty("--ruler-top", top + "px");
   if (h) r.setProperty("--ruler-h", h + "px");
 }
-addEventListener("resize", setRulerTop);
+
+// ── line by line: the page only ever rests with a whole line in the ruler ──
+const reading = () => !!R && document.body.classList.contains("reading");
+const homeTop = h => S.settings.ruler ? clampRuler(innerHeight * (S.settings.rulerPos ?? 0.3), h) : barBottom() + 6;
+// every line of text in the story, top to bottom: { top (from the top of the page), h }
+function textLines() {
+  const found = [], heights = new Map();
+  for (const root of document.querySelectorAll(".story h1, .story .dek, #thread, #end")) {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) {
+      if (!n.data.trim()) continue;
+      const block = n.parentElement.closest("p, li, blockquote, h1, h3, h4, dt, dd, summary, a, button, small, .cue, .quote, .turn-you, .apply-h") || n.parentElement;
+      if (!heights.has(block)) heights.set(block, parseFloat(getComputedStyle(block).lineHeight) || 0);
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const q of range.getClientRects()) {
+        const h = heights.get(block) || q.height * 1.25;
+        if (q.width < 1 || q.height > h * 1.4) continue;               // the big first letter is not a line
+        found.push({ mid: (q.top + q.bottom) / 2 + scrollY, h });
+      }
+    }
+  }
+  found.sort((a, b) => a.mid - b.mid);
+  const lines = [];
+  for (const f of found) {
+    const last = lines[lines.length - 1];
+    if (last && f.mid - last.mid < Math.min(f.h, last.h) / 2) last.h = Math.max(last.h, f.h);
+    else lines.push(f);
+  }
+  return lines.map(l => ({ top: l.mid - l.h / 2, h: l.h }));
+}
+const nearest = (lines, y) => lines.reduce((b, l, k) => Math.abs(l.top - y) < Math.abs(lines[b].top - y) ? k : b, 0);
+let glide = null;  // the move in progress: { line, raf }
+// brings a line into the ruler. The first lines can't scroll down to it, so there the ruler goes up to them.
+function goToLine(line, instant) {
+  if (!line) return;
+  if (glide) cancelAnimationFrame(glide.raf);
+  const home = homeTop(line.h), max = document.documentElement.scrollHeight - innerHeight;
+  const y = Math.round(Math.min(Math.max(0, line.top - home), max));
+  const from = { y: scrollY, top: rulerAt, h: rulerH || line.h }, to = { y, top: line.top - y, h: line.h };
+  const set = f => {
+    rulerH = from.h + (to.h - from.h) * f;
+    scrollTo({ top: from.y + (to.y - from.y) * f, behavior: "instant" });
+    setRulerTop(from.top + (to.top - from.top) * f, rulerH);
+  };
+  if (instant || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) { glide = null; return set(1); }
+  const t0 = performance.now(), ms = Math.min(420, 110 + Math.abs(to.y - from.y) * .5), g = glide = { line };
+  const tick = now => {
+    const f = Math.min(1, Math.max(0, (now - t0) / ms));
+    set(1 - (1 - f) ** 3);
+    if (f < 1) g.raf = requestAnimationFrame(tick); else glide = null;
+  };
+  g.raf = requestAnimationFrame(tick);
+}
+function stepLines(n) {
+  const lines = textLines();
+  if (!lines.length) return;
+  const k = nearest(lines, glide ? glide.line.top : scrollY + rulerAt);      // quick notches add up
+  goToLine(lines[Math.min(lines.length - 1, Math.max(0, k + n))]);
+}
+// after any other move (scroll bar, Page Down, a resize) settle on the closest line
+function settleOnLine(instant) {
+  if (!reading() || glide) return;
+  const lines = textLines();
+  if (!lines.length) return;
+  const l = lines[nearest(lines, scrollY + rulerAt)];
+  if (Math.abs(l.top - scrollY - rulerAt) > 1 || Math.abs(l.h - rulerH) > 1) goToLine(l, instant);
+}
+let pad = 0, padT, held = false;
+addEventListener("wheel", e => {
+  if (!reading() || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+  const box = e.target.closest?.("textarea");
+  if (box && box.scrollHeight > box.clientHeight + 1) return;
+  e.preventDefault();
+  const w = e.wheelDeltaY || 0;
+  // a mouse wheel: one notch, one line. A touchpad sends a stream of small moves: one line per line's worth.
+  const notch = e.deltaMode !== 0 || (w && Math.abs(w) % 120 === 0 && Math.abs(w + 3 * e.deltaY) > 1);
+  if (notch) { pad = 0; return stepLines(Math.sign(e.deltaY) * Math.max(1, Math.round(Math.abs(w) / 120))); }
+  clearTimeout(padT); padT = setTimeout(() => { pad = 0; }, 250);
+  if (pad * e.deltaY < 0) pad = 0;
+  pad += e.deltaY;
+  const n = Math.trunc(pad / 38);
+  if (n) { pad -= n * 38; stepLines(n); }
+}, { passive: false });
+let settleT;
+const settleSoon = () => { clearTimeout(settleT); settleT = setTimeout(() => { if (!held) settleOnLine(); }, 160); };
+addEventListener("scroll", () => { if (reading() && !glide) settleSoon(); }, { passive: true });
+addEventListener("pointerdown", e => { held = e.clientX < document.documentElement.clientWidth; });   // the scroll bar never reports its release
+for (const t of ["pointerup", "pointercancel", "blur"]) addEventListener(t, () => { held = false; if (reading()) settleSoon(); });
+addEventListener("resize", () => {
+  if (!reading()) return;
+  const lines = textLines();
+  if (lines.length) goToLine(lines[nearest(lines, scrollY + rulerAt)], true);
+});
 function scrollToEl(el) {
-  const y = el.getBoundingClientRect().top + scrollY - rulerTopPx() + 4;
-  scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const y = el.getBoundingClientRect().top + scrollY;
+  goToLine(textLines().find(l => l.top + l.h / 2 >= y));
 }
 // tap a line to move the ruler onto exactly that line (anywhere on screen); scrolling then carries the text through it
 function lineRectAt(x, y) {
@@ -318,15 +410,16 @@ document.addEventListener("click", e => {
   const line = lineRectAt(e.clientX, e.clientY);
   const lh = line?.h || S.settings.fs * 1.7;
   const top = clampRuler(line ? line.top : e.clientY - lh / 2, lh);
-  rulerH = lh;
   S.settings.rulerPos = top / innerHeight;
-  save(); setRulerTop(top, lh);
+  save();
+  const lines = textLines();
+  if (lines.length) goToLine(lines[nearest(lines, scrollY + (line ? line.top : top))]);
 });
 
 // Remember exactly where you are (which beat, how far into it, measured at the ruler line) so reopening the
 // app puts you back on the same line, whatever the screen size.
 function placeNow() {
-  const y = rulerTopPx() + 2;
+  const y = rulerAt + 2;
   const blocks = [...document.querySelectorAll("#thread .sec, #thread .cue, #thread .qa")];
   let best = null;
   for (const el of blocks) { const r = el.getBoundingClientRect(); if (r.top <= y) best = el; else break; }
@@ -345,7 +438,7 @@ addEventListener("scroll", () => {
 function setPlace() {
   if (!R || !document.body.classList.contains("reading") || Date.now() < (R.settle || 0)) return;
   const pl = placeNow(), old = R.p.place;
-  if (old && old.k === pl.k && Math.abs(old.f - pl.f) < 0.02) return;
+  if (old && old.k === pl.k && Math.abs(old.f - pl.f) < 0.002) return;
   R.p.place = pl; save(); touch(R.p);
 }
 const leaving = () => setPlace();
@@ -354,10 +447,12 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 function restorePlace() {
   const pl = R.p.place;
   R.settle = Date.now() + 1500;
-  if (!pl || pl.k < 0) return;
-  const sec = $(`[data-sec="${pl.k}"]`);
-  if (!sec) return;
-  const go = () => { const r = sec.getBoundingClientRect(); scrollTo(0, Math.max(0, scrollY + r.top + r.height * pl.f - rulerTopPx() - 2)); };
+  const sec = pl && pl.k >= 0 && $(`[data-sec="${pl.k}"]`);
+  const go = () => {
+    if (!reading()) return;
+    const lines = textLines(), r = sec && sec.getBoundingClientRect();
+    if (lines.length) goToLine(lines[sec ? nearest(lines, scrollY + r.top + r.height * pl.f - 2) : 0], true);   // a new story starts on its title
+  };
   go();
   document.fonts?.ready.then(go);                       // fonts change line breaks; settle once they load
 }
@@ -602,6 +697,7 @@ document.addEventListener("click", e => {
 });
 addEventListener("keydown", e => {   // laptop: Space or → continues
   if (!R || /TEXTAREA|INPUT/.test(document.activeElement?.tagName)) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); return stepLines(e.key === "ArrowDown" ? 1 : -1); }
   if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); if (R.p.sec < R.s.sections.length) cont(); else if (!R.p.done) finish(); }
 });
 
