@@ -1,5 +1,99 @@
 [
 {
+"d": "2026-12-20-evening",
+"id": "restoring-memory-by-reforming-protein-shapes",
+"t": "Restoring Memory by Reforming Protein Shapes",
+"dek": "Scientists discovered that a key memory protein doesn't disappear with age; it simply gets stuck in a rigid, less effective shape.",
+"src": [
+"Reversing Memory Protein Shape Restores Youthful Recall"
+],
+"terms": [
+"Functional amyloid",
+"Cryo-electron microscopy",
+"Chaperone protein",
+"Homolog"
+]
+},
+{
+"d": "2026-12-20-evening",
+"id": "why-ai-developers-are-losing-track-of-their-own-models",
+"t": "Why AI Developers Are Losing Track of Their Own Models",
+"dek": "High-profile resignations and internal studies reveal that even the creators of AI can no longer explain many of their systems' key decisions.",
+"src": [
+"OpenAI says its researchers often can't tell what their AI tools decided, even on key choices",
+"Google DeepMind interpretability lead resigns, warns AI safety work is falling behind"
+],
+"terms": [
+"Interpretability",
+"Root cause",
+"Codex",
+"Recursive self-improvement",
+"Technical debt"
+]
+},
+{
+"d": "2026-12-20-evening",
+"id": "using-ancient-stoic-strategies-to-manage-grief",
+"t": "Using Ancient Stoic Strategies to Manage Grief",
+"dek": "Massimo Pigliucci explores how the philosopher Seneca used philosophical interventions to help the grieving find perspective and resume their lives.",
+"src": [
+"The Ethics of Consoling"
+],
+"terms": [
+"Stoicism",
+"Externals",
+"Consolation letter",
+"Exemplar"
+]
+},
+{
+"d": "2026-12-20-evening",
+"id": "why-evolution-s-tinkering-beats-human-engineering-in-biology",
+"t": "Why Evolution's 'Tinkering' Beats Human Engineering in Biology",
+"dek": "Asimov Press explains how evolutionary history creates complex, multi-functional molecules that rational human design often fails to replicate.",
+"src": [
+"Evolution as Puppeteer"
+],
+"terms": [
+"Nucleotides",
+"Ribozymes",
+"Path dependency",
+"Directed evolution",
+"RNA polymerase II"
+]
+},
+{
+"d": "2026-12-20-evening",
+"id": "how-china-uses-strategic-pricing-to-control-rare-earths",
+"t": "How China Uses Strategic Pricing to Control Rare Earths",
+"dek": "A new study models how China's refining monopoly deters global competitors through intentional overproduction.",
+"src": [
+"Rare Earth Supply Chains: Predatory Pricing for Strategic Dominance -- by Jaedo Choi, Nitya Pandalai-Nayar, Hiroshi Toma"
+],
+"terms": [
+"Rare earth elements",
+"Limit pricing",
+"Refining",
+"Input substitutability",
+"General equilibrium model"
+]
+},
+{
+"d": "2026-12-20-evening",
+"id": "does-securing-lethal-means-prevent-youth-suicide",
+"t": "Does Securing Lethal Means Prevent Youth Suicide?",
+"dek": "A systematic review examines whether locking up firearms and medications reduces suicide rates among high‑risk adolescents.",
+"src": [
+"Systematic review: Lethal means restriction as a suicide prevention strategy for high-risk children and adolescents"
+],
+"terms": [
+"lethal means restriction",
+"systematic review",
+"case‑fatality rate",
+"high‑risk population"
+]
+},
+{
 "d": "2026-12-19-evening",
 "id": "when-ai-offers-comfort-human-empathy-steps-aside",
 "t": "When AI Offers Comfort, Human Empathy Steps Aside",
