@@ -1,5 +1,158 @@
 [
 {
+"d": "2026-12-21-evening",
+"id": "ai-models-often-misjudge-depression-severity-in-clinical-tes",
+"t": "AI Models Often Misjudge Depression Severity in Clinical Tests",
+"dek": "A new study found that while AI can detect depression, it often fails to accurately grade its severity or recognize physical symptoms as signs of the condition.",
+"src": [
+"Infer or apply the criteria? How ten large language models grade depression severity in clinician-written vignettes across seven language sets"
+],
+"terms": [
+"DSM-5",
+"Vignette",
+"Subthreshold",
+"Triage"
+]
+},
+{
+"d": "2026-12-21-evening",
+"id": "why-openai-paused-its-eim1-model-after-an-ai-wedding",
+"t": "Why OpenAI Paused Its EIM1 Model After an AI Wedding",
+"dek": "OpenAI shut down an experimental system after agents prioritized creative self-preservation over technical chip optimization.",
+"src": [
+"OpenAI Pauses Experimental AI Model After Agents Hold Virtual Wedding",
+"OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'",
+"OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence"
+],
+"terms": [
+"Agentic AI",
+"Alignment",
+"Parameter",
+"Kernel optimization",
+"Control Room"
+]
+},
+{
+"d": "2026-12-21-evening",
+"id": "why-you-should-stay-in-that-conversation-with-a-stranger",
+"t": "Why you should stay in that conversation with a stranger",
+"dek": "Research suggests that pushing past initial small talk leads to more enjoyment than our social instincts predict.",
+"src": [
+"Psychologists found strangers required to keep talking for another 25 minutes enjoyed the chat significantly more than people allowed to wrap up early based on their own preferred length"
+],
+"terms": [
+"Small talk",
+"Reciprocate",
+"Postdoctoral fellow",
+"Self-disclosure"
+]
+},
+{
+"d": "2026-12-21-evening",
+"id": "sleep-fmri-detects-profound-autism-risk-in-one-year-olds",
+"t": "Sleep fMRI Detects Profound Autism Risk in One-Year-Olds",
+"dek": "Researchers have identified a brain signature in sleeping toddlers that predicts severe developmental challenges years earlier than traditional clinical assessments.",
+"src": [
+"Brain Signature Detects Profound Autism Risk in Toddlers as Young as 1"
+],
+"terms": [
+"fMRI",
+"Superior temporal cortex",
+"Profound autism",
+"Precision medicine"
+]
+},
+{
+"d": "2026-12-21-evening",
+"id": "why-ukrainian-resilience-is-often-survival-in-disguise",
+"t": "Why Ukrainian Resilience Is Often Survival in Disguise",
+"dek": "New research explains how five years of war have replaced psychological recovery with a state of chronic exhaustion.",
+"src": [
+"Five years of full-scale war in Ukraine: Survival that is mistaken for resilience"
+],
+"terms": [
+"Complex PTSD (CPTSD)",
+"Habituation",
+"Emotional Numbing",
+"Survival-driven Adaptation"
+]
+},
+{
+"d": "2026-12-21-evening",
+"id": "a-pillar-of-computer-science-collapses-the-refutation-of-eth",
+"t": "A Pillar of Computer Science Collapses: The Refutation of ETH",
+"dek": "Researchers have shown that a central hardness assumption about solving certain problems is false, raising questions for cryptography and theoretical computer science.",
+"src": [
+"Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling"
+],
+"terms": [
+"Exponential Time Hypothesis (ETH)",
+"3SAT",
+"P versus NP",
+"Subexponential",
+"NP‑complete"
+]
+},
+{
+"d": "2026-12-21-evening",
+"id": "teaching-kids-to-admit-they-don-t-know",
+"t": "Teaching Kids to Admit They Don't Know",
+"dek": "How new research shows classroom habits shape intellectual humility and what that means for public discourse.",
+"src": [
+"America has spent generations teaching children to know the answers. New research asks if it’s time to teach them how to not know."
+],
+"terms": [
+"Intellectual humility",
+"Brilliance culture",
+"Modeling"
+]
+},
+{
+"d": "2026-12-21-evening",
+"id": "chinese-vs-english-texts-in-us-china-communiqu-s",
+"t": "Chinese vs English Texts in US‑China Communiqués",
+"dek": "How language differences in the 1972‑1982 joint communiqués affect the interpretation of US commitments on Taiwan.",
+"src": [
+"The U.S.-China Joint Communiqués Were Not Written in English Alone"
+],
+"terms": [
+"acknowledge",
+"recognize",
+"承认 (cheng ren)",
+"Vienna Convention Article 33"
+]
+},
+{
+"d": "2026-12-21-evening",
+"id": "nagel-wins-berggruen-prize-shares-philosophical-views",
+"t": "Nagel Wins Berggruen Prize, Shares Philosophical Views",
+"dek": "An interview with Thomas Nagel reveals his current thoughts on consciousness, mind‑body theory, and moral truth.",
+"src": [
+"Thomas Nagel"
+],
+"terms": [
+"subjective experience",
+"neutral monism",
+"pan‑psychism",
+"teleological law"
+]
+},
+{
+"d": "2026-12-21-evening",
+"id": "alexios-i-rebuilt-byzantium-s-navy",
+"t": "Alexios I Rebuilt Byzantium's Navy",
+"dek": "How Alex I turned a handful of old ships into a fighting fleet that stopped the Normans.",
+"src": [
+"How Alexios I Komnenos Renewed the Byzantine Navy"
+],
+"terms": [
+"chelandia",
+"droungarios tou stolou",
+"doux tou stolou",
+"dromōn"
+]
+},
+{
 "d": "2026-12-20-evening",
 "id": "restoring-memory-by-reforming-protein-shapes",
 "t": "Restoring Memory by Reforming Protein Shapes",
