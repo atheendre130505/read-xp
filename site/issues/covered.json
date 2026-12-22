@@ -1,5 +1,39 @@
 [
 {
+"d": "2026-12-22-evening",
+"id": "spacex-recovers-an-entire-starship-for-the-first-time",
+"t": "SpaceX recovers an entire Starship for the first time",
+"dek": "Flight 16 caught both the booster and the orbiter, clearing a hurdle toward rapid spaceflight reuse.",
+"src": [
+"SpaceX catches the entire Starship on Flight 16, sparking a new era for spaceflight",
+"Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats."
+],
+"terms": [
+"Super Heavy",
+"Upper stage (Ship)",
+"Heat shield",
+"Propellant transfer"
+]
+},
+{
+"d": "2026-12-22-evening",
+"id": "us-house-chip-curbs-trigger-technology-sell-off",
+"t": "US House Chip Curbs Trigger Technology Sell-Off",
+"dek": "Legislation restricting semiconductor exports to China spurred sharp declines across chipmakers and heightened trade pressure on US allies.",
+"src": [
+"US Markets Today: Nvidia falls 5%, AMD drops 8% as chip export curbs trigger AI stock selloff; Nasdaq 100 sinks 2%",
+"Nvidia and other chip stocks slide after the Match Act passes. China’s next move is the big question.",
+"Chip stocks fall on US export curbs",
+"US stocks fall as chip export bill revives AI trade concerns, Nasdaq drops 1.4%"
+],
+"terms": [
+"Semiconductor",
+"Export controls",
+"Concentration risk",
+"Profit taking"
+]
+},
+{
 "d": "2026-12-21-evening",
 "id": "ai-models-often-misjudge-depression-severity-in-clinical-tes",
 "t": "AI Models Often Misjudge Depression Severity in Clinical Tests",
