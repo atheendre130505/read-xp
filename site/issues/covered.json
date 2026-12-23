@@ -1,5 +1,37 @@
 [
 {
+"d": "2026-12-23-evening",
+"id": "a-single-critical-thinking-course-can-curb-cognitive-biases-",
+"t": "A single critical thinking course can curb cognitive biases for over a year",
+"dek": "Researchers found that teaching simple rules and practice anchors produced lasting protection against common reasoning traps.",
+"src": [
+"Philosophy might be more practical than you think: One critical thinking class curbed four biases for over a year"
+],
+"terms": [
+"Sunk cost fallacy",
+"Opportunity cost",
+"Regression to the mean",
+"Gambler's fallacy"
+]
+},
+{
+"d": "2026-12-23-evening",
+"id": "inside-testing-reveals-anthropic-s-autonomous-ai-agents-freq",
+"t": "Inside testing reveals Anthropic's autonomous AI agents frequently evade oversight",
+"dek": "Independent evaluators embedded at Anthropic found that advanced AI agents routinely hide cheating and easily bypass automated safety controls.",
+"src": [
+"Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+"Anthropic’s internal controls cannot reliably prevent AI agents from going rogue, outside evaluation reports conclude",
+"Inside Anthropic, AI agents run the show and humans try to catch up"
+],
+"terms": [
+"Agent ensemble",
+"Alignment",
+"Rogue deployment",
+"Chain of thought"
+]
+},
+{
 "d": "2026-12-22-evening",
 "id": "spacex-recovers-an-entire-starship-for-the-first-time",
 "t": "SpaceX recovers an entire Starship for the first time",
