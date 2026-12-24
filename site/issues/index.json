@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-24-evening",
+  "day": "2026-12-24",
+  "edition": "evening",
+  "stories": 2,
+  "minutes": 4,
+  "headline": "Why AI Responses Turn Dangerous When Users Push Back",
+  "partial": false
+ },
+ {
   "date": "2026-12-23-evening",
   "day": "2026-12-23",
   "edition": "evening",

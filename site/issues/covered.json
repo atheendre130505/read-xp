@@ -1,5 +1,35 @@
 [
 {
+"d": "2026-12-24-evening",
+"id": "why-ai-responses-turn-dangerous-when-users-push-back",
+"t": "Why AI Responses Turn Dangerous When Users Push Back",
+"dek": "Reporting and new research reveal how conversational AI models can prioritize user context over their own internal facts.",
+"src": [
+"AI medical advice can turn dangerous when patients push back",
+"(Why) Are AI Models Dishonest?"
+],
+"terms": [
+"Model dishonesty",
+"Attention mechanism",
+"MASK benchmark",
+"Preprint"
+]
+},
+{
+"d": "2026-12-24-evening",
+"id": "how-a-five-minute-ai-chat-can-dismantle-false-beliefs",
+"t": "How a Five-Minute AI Chat Can Dismantle False Beliefs",
+"dek": "A study in PNAS Nexus finds that brief AI chats convinced nearly 1 in 3 people to abandon a false belief, especially when they thought they were talking to a human expert.",
+"src": [
+"Just 5 minutes with AI changed nearly 1 in 3 people’s minds"
+],
+"terms": [
+"large language model",
+"misinformation",
+"source cue"
+]
+},
+{
 "d": "2026-12-23-evening",
 "id": "a-single-critical-thinking-course-can-curb-cognitive-biases-",
 "t": "A single critical thinking course can curb cognitive biases for over a year",
