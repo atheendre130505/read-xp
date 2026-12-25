@@ -1,0 +1,255 @@
+{
+ "date": "2026-12-25-evening",
+ "day": "2026-12-25",
+ "edition": "evening",
+ "generated": "2026-12-26T02:15+05:30",
+ "model": "gemini-3.7-flash",
+ "partial": false,
+ "topics": [
+  {
+   "id": "psych",
+   "name": "Science & Technology · Psychology & Mind",
+   "stories": [
+    {
+     "id": "aging-gut-bacteria-drive-memory-loss-by-jamming-brain-signal",
+     "title": "Aging Gut Bacteria Drive Memory Loss by Jamming Brain Signals",
+     "dek": "A Stanford study reveals how shifting gut microbes disrupt vagus nerve signaling to trigger age-related memory decline.",
+     "kind": "news",
+     "indie": false,
+     "check": "",
+     "trust": 7,
+     "why": "Restoring gut-brain communication pathways successfully reversed age-related memory loss in experiments.",
+     "rating": {
+      "size": 7,
+      "lasting": 8,
+      "growth": 7,
+      "learning": 8,
+      "relevance": 8,
+      "novelty": 8,
+      "solidity": 7
+     },
+     "score": 8.07,
+     "minutes": 2,
+     "words": 329,
+     "sections": [
+      {
+       "heading": "Microbes and Memory",
+       "cue": "",
+       "body": "According to research from Stanford Medicine and the Arc Institute published in *Nature*, age-related memory loss may stem directly from shifting gut microbes. The researchers found that when young, two-month-old mice shared living space with 18-month-old mice, they ingested their elders' intestinal bacteria. Within a month, the young mice experienced cognitive deficits, failing standard tests of object recognition and maze navigation. Conversely, older mice raised in sterile environments without gut bacteria experienced **no age-related cognitive decline** at all."
+      },
+      {
+       "heading": "The Inflammatory Chain",
+       "cue": "How do bacteria alter the brain?",
+       "body": "The researchers traced the memory drop to a specific biological sequence:\n\n- A bacterial species called ***Parabacteroides goldsteinii*** proliferates as the gut ages.\n- This bacterium increases metabolic compounds called **medium-chain fatty acids**.\n- These compounds activate gut myeloid cells, triggering local immune inflammation.\n- The inflammation blocks communication along the **vagus nerve**, the primary conduit for interoception (how the brain monitors internal organs).\n\nWithout clean vagus nerve signals, neural activity plummets in the hippocampus, the brain structure responsible for forming memories."
+      },
+      {
+       "heading": "Restoring the Pathway",
+       "cue": "Can this memory loss be reversed?",
+       "body": "The cognitive decline proved entirely reversible. Wiping out the transplanted microbes in young mice with two weeks of broad-spectrum antibiotics quickly restored their memory. Even more tellingly, when scientists administered a compound that directly **stimulated the vagus nerve** in older mice, their ability to navigate mazes and identify unfamiliar objects returned to youthful levels. Senior author Christoph Thaiss noted that rather than being hardwired inside the brain, memory decline is actively modulated by gastrointestinal signals."
+      },
+      {
+       "heading": "Daily Mind-Gut Care",
+       "cue": "What should I take from this?",
+       "body": "While rodent studies cannot guarantee identical human results, they provide actionable principles for brain health:\n\n- **Target gut inflammation:** Protect the gut lining by eating diverse, fiber-rich plant foods and limiting ultra-processed diets that promote inflammatory microbial shifts.\n- **Support vagal tone:** Daily habits like moderate cardiovascular exercise and slow diaphragmatic breathing stimulate vagus nerve activity, which aids the gut-brain circuit.\n- **Avoid self-prescribed remedies:** Do not attempt to take non-prescribed antibiotics or niche microbial supplements to boost memory. Human gut ecosystems are intricate, and targeted human clinical trials must first establish safe interventions.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "proliferates",
+       "hint": "multiplies rapidly"
+      },
+      {
+       "word": "Conversely",
+       "hint": "on the other hand"
+      },
+      {
+       "word": "cognitive",
+       "hint": "mental"
+      },
+      {
+       "word": "modulated",
+       "hint": "influenced"
+      },
+      {
+       "word": "intricate",
+       "hint": "complex"
+      },
+      {
+       "word": "microbes",
+       "hint": "tiny organisms"
+      },
+      {
+       "word": "ingested",
+       "hint": "swallowed"
+      },
+      {
+       "word": "plummets",
+       "hint": "drops sharply"
+      },
+      {
+       "word": "sterile",
+       "hint": "germ-free"
+      },
+      {
+       "word": "conduit",
+       "hint": "main pathway"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Vagus nerve",
+       "meaning": "The main nerve highway connecting internal organs, especially the gut, directly to the brainstem."
+      },
+      {
+       "term": "Hippocampus",
+       "meaning": "A seahorse-shaped region deep in the brain essential for learning, spatial navigation, and memory formation."
+      },
+      {
+       "term": "Interoception",
+       "meaning": "The nervous system's process of sensing and interpreting internal bodily signals like heart rate and digestion."
+      },
+      {
+       "term": "Myeloid cells",
+       "meaning": "A class of immune cells that can release inflammatory signals when reacting to metabolic changes in tissues."
+      }
+     ],
+     "ask": [
+      "Are researchers currently testing vagus nerve stimulation for memory in human clinical trials?",
+      "Does human gut microbiome composition change with age in the same way as mouse microbiomes?",
+      "Could specific dietary shifts suppress Parabacteroides goldsteinii without using antibiotics?"
+     ],
+     "sources": [
+      {
+       "title": "Stanford scientists discover a surprising way to reverse memory loss through the gut",
+       "url": "https://www.sciencedaily.com/releases/2026/12/261218221310.htm",
+       "source": "ScienceDaily · Mind & Brain",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biz",
+   "name": "Business & Companies · Politics & World",
+   "stories": [
+    {
+     "id": "why-the-white-house-is-investigating-corporate-offshoring-hu",
+     "title": "Why the White House Is Investigating Corporate Offshoring Hubs",
+     "dek": "A look at the regulatory pushback against corporate offshoring through Global Capability Centres.",
+     "kind": "news",
+     "indie": false,
+     "check": "",
+     "trust": 8,
+     "why": "Signals potential regulatory headwinds and strategic shifts for multinational outsourcing models.",
+     "rating": {
+      "size": 8,
+      "lasting": 7,
+      "growth": 5,
+      "learning": 7,
+      "relevance": 9,
+      "novelty": 8,
+      "solidity": 8
+     },
+     "score": 7.43,
+     "minutes": 2,
+     "words": 286,
+     "sections": [
+      {
+       "heading": "The Kroger catalyst",
+       "cue": "",
+       "body": "*The Economic Times* reports that Donald Trump directed the Council of Economic Advisers to conduct a 45-day assessment of how **Global Capability Centres** affect US employment and wages. The immediate flashpoint was supermarket giant Kroger, which announced plans to eliminate 3,000 corporate jobs—roughly 37% of its central staff—and open an office in Bengaluru, India.\n\nKroger employees reported being instructed to train their overseas replacements, sparking conservative boycott calls and a federal labour investigation. In response, US Secretary of Labour Keith Sonderling said his department will use every tool available to stop companies from transferring high-paying domestic roles abroad."
+      },
+      {
+       "heading": "The white-collar shift",
+       "cue": "Why focus on GCCs rather than traditional outsourcing?",
+       "body": "Unlike third-party call centres, GCCs are company-owned overseas hubs that handle sophisticated operations. A White House factsheet states that US corporations now run nearly 1,800 GCCs employing roughly two million people—a 27% increase over four years—relocating core departments like **finance, accounting, and engineering**. A PwC India report notes India alone hosts over 2,100 GCCs, generating $98.4 billion in fiscal year 2026.\n\nTo raise the friction on this pipeline, the administration suspended Permanent Labour Certification processing for foreign workers at firms like Kroger and Microsoft, and introduced combined H-1B visa fees exceeding $200,000."
+      },
+      {
+       "heading": "Weighing regulatory friction",
+       "cue": "What should I take from this?",
+       "body": "For business strategists and team leaders, relying strictly on **wage arbitrage** now carries heightened policy and reputational exposure. You can evaluate restructuring plans with three guardrails:\n\n*   **Price in regulatory drag**: Factor potential visa surcharges, contractor restrictions, and compliance audits directly into multi-year cost models.\n*   **Avoid replacement handoffs**: Requiring domestic teams to train their offshore replacements creates severe legal vulnerabilities and employee backlash.\n*   **Target capability over pure cost**: Structure international offices to access specialised foreign markets or provide follow-the-sun support, rather than treating them solely as a mechanism to hollow out domestic corporate functions.",
+       "apply": true
+      }
+     ],
+     "glossary": [
+      {
+       "word": "wage arbitrage",
+       "hint": "labor cost savings"
+      },
+      {
+       "word": "sophisticated",
+       "hint": "complex"
+      },
+      {
+       "word": "reputational",
+       "hint": "public image"
+      },
+      {
+       "word": "flashpoint",
+       "hint": "sudden conflict"
+      },
+      {
+       "word": "surcharges",
+       "hint": "extra fees"
+      },
+      {
+       "word": "suspended",
+       "hint": "temporarily stopped"
+      },
+      {
+       "word": "domestic",
+       "hint": "home country"
+      },
+      {
+       "word": "pipeline",
+       "hint": "process flow"
+      },
+      {
+       "word": "offshore",
+       "hint": "overseas"
+      }
+     ],
+     "terms": [
+      {
+       "term": "Global Capability Centre (GCC)",
+       "meaning": "An in-house offshore facility directly owned and operated by a multinational firm to handle corporate functions like IT, engineering, or finance."
+      },
+      {
+       "term": "Permanent Labour Certification (PERM)",
+       "meaning": "A US government process requiring companies to prove no qualified domestic workers are available before sponsoring a foreign employee for permanent residency."
+      },
+      {
+       "term": "H-1B Visa",
+       "meaning": "A temporary US work visa permitting employers to hire foreign professionals in specialised technical occupations."
+      },
+      {
+       "term": "Wage Arbitrage",
+       "meaning": "The practice of reducing operating expenses by relocating work from high-wage regions to countries with lower labour costs."
+      }
+     ],
+     "ask": [
+      "Can a presidential memorandum legally prohibit private federal contractors from using offshore centres?",
+      "How are multinational firms responding to the suspension of PERM green card processing?",
+      "What alternative locations might companies consider if Indian GCC operations face new US trade penalties?"
+     ],
+     "sources": [
+      {
+       "title": "Trump orders review of offshoring of American jobs through GCCs",
+       "url": "https://economictimes.indiatimes.com/tech/information-tech/trump-orders-review-of-offshoring-of-american-jobs-through-gccs/articleshow/137031720.cms",
+       "source": "The Economic Times · Tech",
+       "date": "2026-12-25"
+      },
+      {
+       "title": "Indian tax agency summonses Samsung's Southwest Asia CEO and others, sources say - Reuters",
+       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPOXRZX1RseG1yb1h0OHZLREVpbHk1LURlLXdYZG5TaVFmMElqNW5CQWJrTTRWR3RVME9SMnN6d2NqUXp2dVRJZGRQc3JLR3Y4VzNmNDBqTmFvRTFoTHhsdWNYX3ZqcVpOOENINXV0T0RVS1NwdURwSW9BY0pYNzJ0dnE4NDVVbmpjYjNuTmhUSnNBeGxvOXpEVTE3WjNBWW1QcjFsU25XS3BTUzNpVWhZVExWdXlUVnBUVkszckltVElPVGF2cl9ob1FFS2RnV1lv?oc=5",
+       "source": "Reuters · Companies",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
