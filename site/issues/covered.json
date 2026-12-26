@@ -1,5 +1,36 @@
 [
 {
+"d": "2026-12-26-evening",
+"id": "a-solar-implant-in-the-eye-restores-lost-visual-acuity",
+"t": "A Solar Implant in the Eye Restores Lost Visual Acuity",
+"dek": "How a tiny photovoltaic chip under the retina bypasses dead photoreceptors to restore sight in macular degeneration patients.",
+"src": [
+"A tiny solar panel in the eye can restore sight after vision loss"
+],
+"terms": [
+"Macula",
+"Photoreceptors",
+"Visual acuity",
+"Retina"
+]
+},
+{
+"d": "2026-12-26-evening",
+"id": "softbank-pauses-sb-energy-ipo-amid-rising-debt-costs",
+"t": "SoftBank Pauses SB Energy IPO Amid Rising Debt Costs",
+"dek": "High borrowing costs and strict financing conditions have forced SoftBank to halt its energy unit's listing, testing a $500 billion US AI infrastructure push.",
+"src": [
+"Masayoshi Son’s $500 billion data centre bet tested by unit IPO pause",
+"SoftBank hits pause on SB Energy IPO as Masayoshi Son’s $500 billion AI dream runs into a funding hurdle"
+],
+"terms": [
+"Initial Public Offering (IPO)",
+"Investment-Grade Debt",
+"Credit Guarantee",
+"Gigawatt"
+]
+},
+{
 "d": "2026-12-25-evening",
 "id": "aging-gut-bacteria-drive-memory-loss-by-jamming-brain-signal",
 "t": "Aging Gut Bacteria Drive Memory Loss by Jamming Brain Signals",
